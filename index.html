@@ -4,685 +4,1011 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1b2a44">
-<title>那天是星期几 · 历史一刻</title>
+<title>年度专注与目标看板</title>
 <style>
   :root {
+    --paper: #f7f3ea;
+    --card: #fffdf8;
+    --card-2: #fbf7ef;
+    --ink: #1f2b40;
+    --ink-soft: #3d4c66;
+    --muted: #6d7789;
+    --line: #e4dccd;
+    --soft: #f2eadc;
     --navy: #1b2a44;
     --navy-2: #27406a;
     --accent: #d9863a;
     --accent-deep: #b96520;
-    --paper: #f7f3ea;
-    --card: #fffdf8;
-    --ink: #1f2b40;
-    --muted: #6d7789;
-    --line: #e6dfd2;
-    --soft: #f3ece0;
+    --accent-soft: #fbe9d5;
+    --green: #3f8f6b;
+    --green-soft: #e2f2e9;
+    --red: #c65d57;
+    --red-soft: #fae8e6;
+    --bar: #e6a35e;
+    --bar-strong: #d9863a;
+    --shadow: rgba(31, 43, 64, .14);
+    --sketch: 14px 16px 13px 15px / 15px 13px 16px 14px;
+  }
+  [data-theme="dark"] {
+    --paper: #111722;
+    --card: #1b2231;
+    --card-2: #212a3c;
+    --ink: #eef2f8;
+    --ink-soft: #d3dceb;
+    --muted: #96a3b8;
+    --line: #334057;
+    --soft: #263146;
+    --navy: #0c111b;
+    --navy-2: #182338;
+    --accent: #f0a45e;
+    --accent-deep: #d4843e;
+    --accent-soft: #3a2d24;
+    --green: #66c89e;
+    --green-soft: #1f3a32;
+    --red: #ec7d76;
+    --red-soft: #3d2628;
+    --bar: #d98f52;
+    --bar-strong: #f0a45e;
+    --shadow: rgba(0, 0, 0, .35);
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body { margin: 0; padding: 0; width: 100%; overflow-x: hidden; }
+  html, body { margin: 0; padding: 0; max-width: 100%; overflow-x: hidden; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
     color: var(--ink);
     background: var(--paper);
+    background-image:
+      radial-gradient(var(--line) .7px, transparent .7px);
+    background-size: 22px 22px;
     min-height: 100vh;
+    line-height: 1.55;
+    transition: background-color .25s, color .25s;
   }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px 56px; }
+
+  /* 顶部 */
   .hero {
-    background:
-      radial-gradient(circle at 82% 12%, rgba(217, 134, 58, .28), transparent 46%),
-      radial-gradient(circle at 12% 88%, rgba(90, 140, 210, .22), transparent 50%),
-      linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 100%);
-    color: #fff;
-    padding: calc(26px + env(safe-area-inset-top)) 18px 32px;
-    text-align: center;
-  }
-  .kicker {
-    display: inline-block;
-    font-size: 11px;
-    letter-spacing: .18em;
-    font-weight: 700;
-    color: #f6d2a8;
-    border: 1px solid rgba(246, 210, 168, .4);
-    border-radius: 999px;
-    padding: 4px 12px;
-    margin-bottom: 12px;
-  }
-  h1 {
-    margin: 0;
-    font-size: 28px;
-    line-height: 1.25;
-    letter-spacing: .04em;
-    font-weight: 800;
-  }
-  .sub {
-    margin: 9px auto 0;
-    max-width: 320px;
-    font-size: 13px;
-    line-height: 1.6;
-    color: rgba(255, 255, 255, .78);
-  }
-  .app {
-    max-width: 460px;
-    margin: -16px auto 0;
-    padding: 0 15px calc(28px + env(safe-area-inset-bottom));
     position: relative;
-  }
-  .panel, .result {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    box-shadow: 0 8px 26px rgba(27, 42, 68, .07);
-  }
-  .panel { padding: 18px 16px 16px; margin-bottom: 14px; }
-  .field-label {
-    display: block;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--navy);
-    margin-bottom: 9px;
-  }
-  .input-row {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    border: 1.5px solid #d9d0c0;
-    border-radius: 12px;
-    background: #fff;
-    padding: 0 12px;
-    min-height: 52px;
-    transition: border-color .15s, box-shadow .15s;
-  }
-  .input-row:focus-within {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(217, 134, 58, .16);
-  }
-  .cal-icon { flex: 0 0 auto; color: var(--accent-deep); display: flex; }
-  #dateInput {
-    flex: 1 1 auto;
-    min-width: 0;
-    border: 0;
-    outline: 0;
-    background: transparent;
-    font-size: 16px;
-    color: var(--ink);
-    font-family: inherit;
-    font-variant-numeric: tabular-nums;
-    padding: 12px 0;
-  }
-  #dateInput::placeholder { color: #a5aab4; }
-  .quick {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 12px 0 14px;
-  }
-  .chip {
-    min-height: 44px;
-    padding: 0 12px;
-    border-radius: 11px;
-    border: 1px solid var(--line);
-    background: var(--soft);
-    color: var(--navy);
-    font-size: 13px;
-    font-weight: 600;
-    font-family: inherit;
-    cursor: pointer;
-    font-variant-numeric: tabular-nums;
-  }
-  .chip:active { background: #e9dfd0; transform: scale(.98); }
-  .primary-btn {
-    width: 100%;
-    min-height: 54px;
-    border: 0;
-    border-radius: 13px;
-    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-deep) 100%);
+    margin: 14px 0 20px;
+    padding: 24px 22px 22px;
+    border-radius: var(--sketch);
+    background:
+      radial-gradient(circle at 88% 10%, rgba(217, 134, 58, .30), transparent 42%),
+      radial-gradient(circle at 10% 92%, rgba(90, 140, 210, .22), transparent 48%),
+      linear-gradient(155deg, var(--navy) 0%, var(--navy-2) 100%);
     color: #fff;
-    font-size: 17px;
-    font-weight: 800;
-    letter-spacing: .08em;
-    font-family: inherit;
-    cursor: pointer;
-    box-shadow: 0 6px 16px rgba(185, 101, 32, .26);
+    overflow: hidden;
+    box-shadow: 0 6px 20px var(--shadow);
   }
-  .primary-btn:active { transform: translateY(1px); box-shadow: 0 3px 9px rgba(185, 101, 32, .22); }
-  .result { padding: 20px 16px 18px; overflow: hidden; }
-  .result.hidden { display: none; }
-  .date-line {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 14px;
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1px dashed rgba(255, 255, 255, .22);
+    border-radius: 12px 15px 13px 16px / 14px 12px 16px 13px;
+    pointer-events: none;
   }
-  .date-main {
-    font-size: 23px;
-    font-weight: 800;
-    color: var(--navy);
-    letter-spacing: .01em;
-    font-variant-numeric: tabular-nums;
-    line-height: 1.3;
+  .hero-top { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; justify-content: space-between; position: relative; z-index: 1; }
+  .kicker {
+    display: inline-block; font-size: 11px; letter-spacing: .16em; font-weight: 700;
+    color: #f7d3aa; border: 1px solid rgba(247, 211, 170, .45);
+    border-radius: 999px; padding: 3px 11px; margin-bottom: 8px;
   }
-  .weekday {
-    display: inline-block;
-    background: var(--navy);
-    color: #fff;
-    font-size: 14px;
-    font-weight: 700;
-    padding: 5px 11px;
-    border-radius: 999px;
+  h1 { margin: 0; font-size: clamp(22px, 4.6vw, 30px); line-height: 1.25; letter-spacing: .03em; font-weight: 800; }
+  .hero-sub { margin: 7px 0 0; font-size: 13px; color: rgba(255, 255, 255, .78); }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .btn {
+    appearance: none; border: 1.6px solid var(--ink); color: var(--ink);
+    background: var(--card); border-radius: 10px 12px 10px 11px / 11px 10px 12px 10px;
+    padding: 8px 13px; font-size: 13px; font-weight: 700; cursor: pointer;
+    box-shadow: 2px 2px 0 var(--ink-soft); font-family: inherit;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    transition: transform .12s, box-shadow .12s, background .15s;
     white-space: nowrap;
   }
-  .rule { height: 1px; background: var(--line); margin: 0 0 15px; }
-  .section-label {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    font-size: 13px;
-    font-weight: 800;
-    color: var(--accent-deep);
-    letter-spacing: .06em;
-    margin-bottom: 9px;
+  .btn:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink-soft); }
+  .btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink-soft); }
+  .btn:disabled { opacity: .72; cursor: default; transform: none; box-shadow: 2px 2px 0 var(--ink-soft); }
+  .btn-ghost { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .55); color: #fff; box-shadow: 2px 2px 0 rgba(0, 0, 0, .2); }
+  .btn-ghost:hover { box-shadow: 3px 3px 0 rgba(0, 0, 0, .2); }
+  .btn-accent { background: var(--accent); border-color: var(--accent-deep); color: #fff; box-shadow: 2px 2px 0 var(--accent-deep); }
+  .btn-accent:hover { box-shadow: 3px 3px 0 var(--accent-deep); }
+  .btn-accent:disabled { background: var(--green); border-color: var(--green); color: #fff; }
+  .btn-danger { background: var(--red-soft); color: var(--red); border-color: var(--red); }
+  .btn-sm { padding: 5px 10px; font-size: 12px; box-shadow: 1.5px 1.5px 0 var(--ink-soft); }
+  .btn-sm:hover { box-shadow: 2.5px 2.5px 0 var(--ink-soft); }
+
+  /* 工具栏 */
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    margin: 0 0 18px; padding: 12px 14px;
+    background: var(--card); border: 1.6px solid var(--line);
+    border-radius: var(--sketch); box-shadow: 2px 3px 0 var(--shadow);
   }
-  .section-label::before {
-    content: "";
-    width: 4px;
-    height: 15px;
-    border-radius: 2px;
-    background: var(--accent);
+  .toolbar .spacer { flex: 1 1 12px; }
+  .toolbar-label { font-size: 12px; color: var(--muted); margin-right: 2px; }
+
+  /* 卡片与区块 */
+  .card {
+    background: var(--card); border: 1.6px solid var(--line);
+    border-radius: var(--sketch); box-shadow: 3px 4px 0 var(--shadow);
+    padding: 18px; margin-bottom: 20px;
   }
-  .event-year {
-    display: inline-block;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--navy);
-    background: var(--soft);
-    border-radius: 6px;
-    padding: 3px 8px;
-    margin-bottom: 9px;
-    font-variant-numeric: tabular-nums;
+  .sec-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .sec-title { display: flex; align-items: center; gap: 9px; margin: 0; font-size: 18px; font-weight: 800; letter-spacing: .02em; }
+  .sec-no {
+    display: inline-grid; place-items: center; width: 26px; height: 26px; flex: none;
+    border: 1.6px solid var(--ink); border-radius: 9px 11px 10px 12px / 11px 9px 12px 10px;
+    background: var(--accent-soft); color: var(--accent-deep); font-size: 13px; font-weight: 800;
+    transform: rotate(-4deg);
   }
-  .event-text {
-    margin: 0 0 12px;
-    font-size: 16px;
-    line-height: 1.75;
-    color: var(--ink);
-    word-break: break-word;
+  [data-theme="dark"] .sec-no { color: var(--accent); }
+  .sec-hint { font-size: 12px; color: var(--muted); }
+
+  /* 指标卡 */
+  .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .metric {
+    background: var(--card-2); border: 1.6px solid var(--line);
+    border-radius: var(--sketch); padding: 14px 14px 12px; position: relative; overflow: hidden;
+    box-shadow: 2px 2px 0 var(--shadow);
   }
-  .source {
-    font-size: 12px;
-    color: var(--muted);
-    border-top: 1px dashed var(--line);
-    padding-top: 10px;
-    word-break: break-word;
+  .metric::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+    background: var(--accent); opacity: .85;
   }
-  .notice {
-    display: inline-block;
-    font-size: 12px;
-    font-weight: 700;
-    color: #8a4b12;
-    background: #fff0dc;
-    border: 1px solid #f4d4ac;
-    border-radius: 8px;
-    padding: 5px 10px;
-    margin-bottom: 14px;
-    line-height: 1.45;
+  .metric:nth-child(2)::before { background: var(--green); }
+  .metric:nth-child(3)::before { background: #5b86c9; }
+  .metric:nth-child(4)::before { background: #a16bb5; }
+  .metric-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .metric-val { font-size: clamp(20px, 3.4vw, 27px); font-weight: 800; line-height: 1.3; margin: 3px 0 2px; letter-spacing: -.01em; }
+  .metric-val small { font-size: 12px; font-weight: 700; color: var(--muted); margin-left: 3px; }
+  .metric-note { font-size: 11px; color: var(--muted); }
+
+  /* 手绘 SVG 图表 */
+  .chart-box {
+    border: 1.5px dashed var(--line); border-radius: 12px;
+    background: var(--card-2); padding: 8px 6px 4px;
   }
-  .hint {
-    margin: 12px 0 0;
-    font-size: 12px;
-    line-height: 1.6;
-    color: var(--muted);
+  .chart-svg { display: block; width: 100%; height: auto; }
+  .chart-foot { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 10px; font-size: 12px; color: var(--muted); }
+  .chart-foot b { color: var(--ink); }
+  .legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--bar); border: 1.3px solid var(--ink); margin-right: 5px; vertical-align: -1px; }
+
+  /* 筛选栏 */
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; }
+  select, input[type="text"], input[type="number"], textarea {
+    font-family: inherit; font-size: 13px; color: var(--ink); background: var(--card);
+    border: 1.5px solid var(--line); border-radius: 9px; padding: 8px 10px;
+    outline: none; max-width: 100%;
   }
-  .empty-mark, .err-mark {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 22px;
-    font-weight: 800;
-    margin: 2px 0 10px;
+  select:focus, input:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .filters select { min-width: 130px; }
+
+  /* 目标列表 */
+  .goal-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .goal {
+    border: 1.5px solid var(--line); border-radius: var(--sketch);
+    background: var(--card-2); padding: 13px 14px; box-shadow: 2px 2px 0 var(--shadow);
+    display: flex; flex-direction: column; gap: 8px; min-width: 0;
   }
-  .empty-mark { background: var(--soft); color: var(--accent-deep); }
-  .err-mark { background: #fdece8; color: #c0452e; }
-  .state-title { font-size: 17px; font-weight: 800; color: var(--navy); margin: 0 0 6px; }
-  .state-desc { font-size: 14px; line-height: 1.7; color: var(--muted); margin: 0; word-break: break-word; }
-  .result.is-error { border-color: #f0c8be; }
-  .result.is-fallback { border-color: #f0d5b2; }
-  footer {
-    text-align: center;
-    font-size: 11px;
-    color: #8b94a3;
-    margin-top: 18px;
-    line-height: 1.6;
+  .goal-top { display: flex; gap: 8px; align-items: flex-start; justify-content: space-between; }
+  .goal-name { font-weight: 800; font-size: 15px; word-break: break-word; margin: 0; }
+  .goal.done .goal-name { text-decoration: line-through; text-decoration-color: var(--muted); }
+  .goal-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag {
+    font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent-deep); border: 1px solid var(--line);
+  }
+  [data-theme="dark"] .tag { color: var(--accent); }
+  .tag-due { background: var(--soft); color: var(--muted); }
+  .tag-done { background: var(--green-soft); color: var(--green); }
+  .goal-actions { display: flex; gap: 6px; flex: none; }
+  .icon-btn {
+    border: 1.4px solid var(--line); background: var(--card); color: var(--muted);
+    border-radius: 8px; padding: 3px 8px; font-size: 12px; cursor: pointer; font-family: inherit;
+  }
+  .icon-btn:hover { border-color: var(--ink); color: var(--ink); }
+  .icon-btn.del:hover { border-color: var(--red); color: var(--red); background: var(--red-soft); }
+  .progress-row { display: flex; align-items: center; gap: 9px; }
+  .bar-track { flex: 1; height: 10px; border: 1.4px solid var(--ink-soft); border-radius: 999px; background: var(--soft); overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width .25s; }
+  .goal.done .bar-fill { background: var(--green); }
+  .progress-num { font-size: 12px; font-weight: 800; min-width: 38px; text-align: right; }
+  .goal-note { font-size: 12px; color: var(--muted); word-break: break-word; margin: 0; }
+
+  /* 月度明细 */
+  .table-wrap { width: 100%; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; table-layout: fixed; }
+  th, td { padding: 9px 8px; border-bottom: 1.4px dashed var(--line); text-align: left; }
+  th { font-size: 12px; color: var(--muted); font-weight: 700; border-bottom: 2px solid var(--line); white-space: nowrap; }
+  td input[type="number"] { width: 100%; min-width: 0; padding: 6px 7px; text-align: right; }
+  .month-name { font-weight: 800; white-space: nowrap; }
+  .rate-cell { font-weight: 800; white-space: nowrap; }
+  .mini-bar { height: 7px; background: var(--soft); border: 1px solid var(--line); border-radius: 999px; margin-top: 5px; overflow: hidden; }
+  .mini-bar i { display: block; height: 100%; background: var(--bar-strong); border-radius: 999px; }
+  .tfoot-row td { border-bottom: none; border-top: 2px solid var(--line); font-weight: 800; background: var(--card-2); }
+  tbody tr:last-child td { border-bottom: none; }
+
+  /* 空状态 */
+  .empty {
+    text-align: center; padding: 30px 16px; border: 1.6px dashed var(--line);
+    border-radius: 12px; background: var(--card-2); color: var(--muted);
+  }
+  .empty-icon { font-size: 30px; line-height: 1; margin-bottom: 8px; opacity: .75; }
+  .empty p { margin: 0 0 12px; font-size: 13px; }
+  .hidden { display: none !important; }
+
+  /* 弹窗 */
+  .modal-mask {
+    position: fixed; inset: 0; z-index: 90; background: rgba(12, 17, 27, .6);
+    display: flex; align-items: center; justify-content: center; padding: 16px;
+    backdrop-filter: blur(2px);
+  }
+  .modal {
+    width: 100%; max-width: 460px; max-height: 90vh; overflow-y: auto;
+    background: var(--card); border: 2px solid var(--ink);
+    border-radius: var(--sketch); box-shadow: 6px 7px 0 var(--shadow);
+    padding: 20px; color: var(--ink);
+  }
+  .modal h3 { margin: 0 0 14px; font-size: 18px; font-weight: 800; }
+  .form-grid { display: grid; gap: 12px; }
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field label { font-size: 12px; font-weight: 700; color: var(--ink-soft); }
+  .field input, .field select, .field textarea { width: 100%; }
+  .field textarea { resize: vertical; min-height: 62px; }
+  .range-row { display: flex; align-items: center; gap: 10px; }
+  .range-row input[type="range"] { flex: 1; accent-color: var(--accent); }
+  .range-row input[type="number"] { width: 76px; text-align: right; }
+  .modal-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .confirm-text { margin: 0 0 6px; font-size: 14px; line-height: 1.7; white-space: pre-line; }
+  .confirm-sub { margin: 0; font-size: 12px; color: var(--muted); }
+
+  /* 提示条 */
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px);
+    background: var(--navy); color: #fff; border: 1.5px solid rgba(255,255,255,.35);
+    border-radius: 12px; padding: 10px 18px; font-size: 13px; font-weight: 700;
+    box-shadow: 0 8px 24px var(--shadow); z-index: 120; opacity: 0;
+    pointer-events: none; transition: opacity .2s, transform .2s; max-width: calc(100vw - 32px); text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .toast.err { background: var(--red); }
+
+  .page-foot { text-align: center; font-size: 12px; color: var(--muted); margin-top: 22px; }
+  .print-only { display: none; }
+
+  @media (max-width: 860px) {
+    .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .goal-list { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 680px) {
+    .wrap { padding: 0 12px 40px; }
+    .hero { padding: 20px 16px; margin-top: 10px; }
+    .hero-actions { width: 100%; }
+    .hero-actions .btn { flex: 1 1 auto; }
+    .card { padding: 14px 12px; }
+    .toolbar { padding: 10px; gap: 7px; }
+    .toolbar .btn { flex: 1 1 calc(50% - 7px); }
+    .toolbar .spacer { display: none; }
+    /* 月度表在手机端转为卡片，杜绝横向滚动 */
+    table, thead, tbody, tfoot, tr, td { display: block; width: 100%; }
+    thead { display: none; }
+    tbody tr {
+      border: 1.5px solid var(--line); border-radius: var(--sketch);
+      background: var(--card-2); padding: 10px 12px; margin-bottom: 10px;
+      box-shadow: 2px 2px 0 var(--shadow);
+    }
+    tbody td {
+      border: none; padding: 5px 0; display: flex; align-items: center;
+      justify-content: space-between; gap: 12px;
+    }
+    tbody td::before {
+      content: attr(data-label); font-size: 12px; color: var(--muted); font-weight: 700; flex: none;
+    }
+    tbody td.month-cell { border-bottom: 1.4px dashed var(--line); padding-bottom: 8px; margin-bottom: 3px; }
+    tbody td.month-cell::before { content: none; }
+    tbody td input[type="number"] { width: 46%; max-width: 130px; }
+    tbody td.rate-cell { flex-wrap: wrap; }
+    tbody td.rate-cell .mini-bar { width: 46%; max-width: 130px; margin-top: 0; }
+    .tfoot-row {
+      border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px;
+      display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px;
+    }
+    .tfoot-row td { width: auto; padding: 0; border: none; background: none; }
+    .tfoot-row td::before { content: attr(data-label) "："; color: var(--muted); font-weight: 700; }
+    .tfoot-row td:first-child::before { content: none; }
+  }
+  @media print {
+    :root { --paper: #fff; --card: #fff; --card-2: #fff; --ink: #111; --ink-soft: #222; --muted: #555; --line: #bbb; --soft: #f3f3f3; --shadow: transparent; }
+    body { background: #fff !important; font-size: 11px; }
+    .wrap { max-width: none; padding: 0; }
+    .hero { background: #fff !important; color: #111 !important; border: 1.5px solid #333; box-shadow: none; margin: 0 0 12px; padding: 12px 14px; }
+    .hero::after, .hero-sub, .toolbar, .hero-actions, .goal-actions, .btn, .modal-mask, .toast, .filters { display: none !important; }
+    .kicker { color: #333; border-color: #999; }
+    h1 { color: #111; }
+    .card, .metric, .goal, tbody tr { box-shadow: none !important; break-inside: avoid; page-break-inside: avoid; background: #fff !important; }
+    .metrics { grid-template-columns: repeat(4, 1fr); }
+    .goal-list { grid-template-columns: repeat(2, 1fr); }
+    .chart-box { background: #fff; }
+    .print-only { display: block; font-size: 10px; color: #555; margin-bottom: 6px; }
+    .chart-foot, .sec-hint { color: #444; }
+    tbody td input[type="number"] { border: none; background: transparent; text-align: right; padding: 0; }
+    table { table-layout: auto; }
   }
 </style>
 </head>
 <body>
-<header class="hero">
-  <div class="kicker">日历 · 历史一刻</div>
-  <h1>那天是星期几</h1>
-  <p class="sub">输入日期，查看星期几与那天的一件大事</p>
-</header>
+<div class="wrap">
 
-<main class="app">
-  <section class="panel" aria-label="日期查询">
-    <label class="field-label" for="dateInput">输入日期</label>
-    <div class="input-row">
-      <span class="cal-icon" aria-hidden="true">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="5" width="18" height="16" rx="2"></rect>
-          <line x1="16" y1="3" x2="16" y2="7"></line>
-          <line x1="8" y1="3" x2="8" y2="7"></line>
-          <line x1="3" y1="10" x2="21" y2="10"></line>
-        </svg>
-      </span>
-      <input id="dateInput" type="text" inputmode="numeric" autocomplete="off" placeholder="例如 2024-02-29" aria-label="日期，格式 年-月-日">
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <span class="kicker">YEARLY FOCUS · 手账式目标看板</span>
+        <h1>年度专注与目标看板</h1>
+        <p class="hero-sub" id="heroSub">把每一小时的专注，慢慢画成一整年的形状</p>
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn-accent" id="checkinBtn" type="button">今日打卡</button>
+        <button class="btn btn-ghost" id="themeBtn" type="button">暗色模式</button>
+        <button class="btn btn-ghost" id="printBtn" type="button">打印 / 存 PDF</button>
+      </div>
     </div>
-    <div class="quick" id="quick">
-      <button type="button" class="chip" data-fill="today">今天</button>
-      <button type="button" class="chip" data-fill="1949-10-01">1949-10-01</button>
-      <button type="button" class="chip" data-fill="2024-02-29">2024-02-29</button>
-      <button type="button" class="chip" data-fill="2025-02-29">2025-02-29</button>
+  </header>
+
+  <div class="toolbar">
+    <span class="toolbar-label">数据管理</span>
+    <button class="btn btn-sm" id="addGoalTopBtn" type="button">＋ 新增目标</button>
+    <button class="btn btn-sm" id="sampleBtn" type="button">填充示例数据</button>
+    <span class="spacer"></span>
+    <button class="btn btn-sm" id="exportBtn" type="button">导出 JSON</button>
+    <button class="btn btn-sm" id="importBtn" type="button">导入恢复</button>
+    <input type="file" id="importFile" accept=".json,application/json" class="hidden">
+  </div>
+
+  <div class="print-only" id="printStamp"></div>
+
+  <section class="card" aria-label="年度总览">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-no">1</span>年度总览</h2>
+      <span class="sec-hint">12 个月完成率 · 手绘柱状图</span>
     </div>
-    <button id="queryBtn" class="primary-btn" type="button">查一查</button>
+
+    <div class="metrics" id="metrics"></div>
+
+    <div class="chart-box">
+      <svg id="chart" class="chart-svg" viewBox="0 0 760 286" role="img" aria-label="12个月完成率柱状图"></svg>
+    </div>
+    <div class="chart-foot" id="chartFoot"></div>
   </section>
 
-  <section id="result" class="result hidden" aria-live="polite"></section>
+  <section class="card" aria-label="目标管理">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-no">2</span>年度目标管理</h2>
+      <button class="btn btn-sm btn-accent" id="addGoalBtn" type="button">＋ 新增目标</button>
+    </div>
 
-  <footer>
-    内置 <span id="eventCount">0</span> 条精确日期历史大事 · 纯本地离线可开 · 星期按本地日期计算
-  </footer>
-</main>
+    <div class="filters">
+      <label class="toolbar-label" for="filterCat">分类筛选</label>
+      <select id="filterCat" aria-label="按分类筛选"><option value="all">全部分类</option></select>
+      <label class="toolbar-label" for="sortProgress">进度排序</label>
+      <select id="sortProgress" aria-label="按进度排序">
+        <option value="default">添加顺序</option>
+        <option value="asc">进度升序</option>
+        <option value="desc">进度降序</option>
+      </select>
+      <span class="sec-hint" id="goalCount"></span>
+    </div>
+    <div id="goalList" class="goal-list"></div>
+  </section>
+
+  <section class="card" aria-label="月度明细">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-no">3</span>12 个月月度明细</h2>
+      <span class="sec-hint">修改后自动刷新图表与指标卡 · 自动保存</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:12%">月份</th>
+            <th style="width:21%">计划完成数</th>
+            <th style="width:21%">完成数</th>
+            <th style="width:23%">专注时长(小时)</th>
+            <th style="width:23%">完成率</th>
+          </tr>
+        </thead>
+        <tbody id="monthBody"></tbody>
+        <tfoot id="monthFoot"></tfoot>
+      </table>
+    </div>
+  </section>
+
+  <p class="page-foot">所有数据仅保存在本机浏览器 localStorage · 断网可用 · 建议定期导出 JSON 备份</p>
+</div>
+
+<div id="modalRoot"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function () {
   'use strict';
 
-  // 每条记录格式：[完整年, 月, 日, 事件一句话, 来源名称]
-  // 优先收录中国与世界重大事件，日期均按公历核准。
-  var EVENTS = [
-    // 1月
-    [1863,1,1,'美国《解放黑人奴隶宣言》正式生效，宣布叛乱各州的奴隶获得自由','美国国家档案馆'],
-    [1912,1,1,'中华民国临时政府在南京成立，孙中山就任临时大总统','《中华民国史》'],
-    [1919,1,18,'巴黎和会在法国凡尔赛宫开幕','《大英百科全书》'],
-    [1945,1,27,'苏联红军解放奥斯威辛集中营，此日后来被定为国际大屠杀纪念日','联合国'],
-    [1953,1,1,'中国开始执行发展国民经济第一个五年计划','中国政府网'],
-    [1964,1,27,'中国与法国正式建立外交关系，法国成为首个与中国建交的西方大国','外交部'],
-    [1973,1,27,'《巴黎和平协定》签署，越南战争实现停火','《大英百科全书》'],
-    [1979,1,1,'中华人民共和国与美利坚合众国正式建立外交关系','外交部'],
-    [1986,1,28,'美国挑战者号航天飞机升空后爆炸，7名宇航员遇难','NASA'],
-    [1992,1,1,'《中华人民共和国未成年人保护法》正式施行','中国人大网'],
-    [1995,1,1,'世界贸易组织（WTO）正式成立','WTO官网'],
-    [1999,1,1,'欧元正式诞生，作为记账货币在欧盟成员国启用','欧洲中央银行'],
-    [2002,1,1,'欧元纸币与硬币正式流通，成为欧元区法定货币','欧洲中央银行'],
-    [2005,1,14,'欧洲惠更斯号探测器成功登陆土卫六，完成人类首次外太阳系天体软着陆','ESA / NASA'],
-    [2006,1,1,'《农业税条例》废止，中国全面取消农业税','中国政府网'],
-    [2008,1,1,'《中华人民共和国劳动合同法》正式施行','中国人大网'],
-    [2009,1,20,'贝拉克·奥巴马就任美国第44任总统','美国白宫'],
-    [2017,1,20,'唐纳德·特朗普就任美国第45任总统','美国白宫'],
-    [2019,1,3,'嫦娥四号探测器成功着陆月球背面冯·卡门撞击坑，实现人类首次月背软着陆','国家航天局 / 新华社'],
-    [2020,1,23,'武汉开始实施离汉通道管控，抗击新冠疫情进入关键阶段','新华网'],
-    [2021,1,1,'《中华人民共和国民法典》正式施行','中国人大网'],
-    [2021,1,20,'乔·拜登就任美国第46任总统','美国白宫'],
-    [2022,1,1,'《区域全面经济伙伴关系协定》（RCEP）正式生效','中国政府网'],
+  var DATA_KEY = 'yearly-focus-dashboard-v1';
+  var THEME_KEY = 'yearly-focus-dashboard-theme';
+  var MONTHS = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
 
-    // 2月
-    [1809,2,12,'查尔斯·达尔文与亚伯拉罕·林肯同日诞生','《大英百科全书》'],
-    [1904,2,8,'日军突袭旅顺口，日俄战争爆发','《大英百科全书》'],
-    [1912,2,12,'清帝溥仪颁布退位诏书，清朝统治结束','《中国近代史》'],
-    [1930,2,18,'天文学家克莱德·汤博发现冥王星','国际天文学联合会'],
-    [1945,2,4,'雅尔塔会议在苏联克里米亚开幕','《大英百科全书》'],
-    [1945,2,19,'美军开始登陆硫磺岛，硫磺岛战役打响','美国海军陆战队'],
-    [1946,2,14,'世界首台通用电子计算机 ENIAC 在美国宾夕法尼亚大学公开亮相','宾夕法尼亚大学'],
-    [1952,2,6,'伊丽莎白二世继位为英国女王','英国王室'],
-    [1956,2,14,'苏联共产党第二十次代表大会在莫斯科开幕','《大英百科全书》'],
-    [1962,2,20,'约翰·格伦乘友谊7号飞船完成美国首次载人绕地球飞行','NASA'],
-    [1972,2,21,'美国总统尼克松抵达北京，开始访华行程','外交部'],
-    [1972,2,28,'中美双方在上海发表《联合公报》（上海公报）','外交部'],
-    [1986,2,20,'苏联和平号空间站核心舱发射入轨','NASA'],
-    [1989,2,15,'苏联军队全部撤出阿富汗','《大英百科全书》'],
-    [1990,2,11,'纳尔逊·曼德拉结束27年牢狱生涯获释出狱','《大英百科全书》'],
-    [2003,2,1,'美国哥伦比亚号航天飞机返航途中解体，7名宇航员遇难','NASA'],
-    [2004,2,4,'社交网站 Facebook 正式上线','维基百科'],
-    [2008,2,29,'北京首都国际机场3号航站楼正式投入运营','新华社 / 首都国际机场'],
-    [2012,2,29,'世界最高自立式电视塔东京晴空塔竣工，高634米','维基百科 / 东武铁道'],
-    [2016,2,11,'LIGO 宣布首次直接探测到引力波，印证广义相对论预言','LIGO / 加州理工学院'],
-    [2016,2,29,'莱昂纳多·迪卡普里奥凭《荒野猎人》获奥斯卡最佳男主角','奥斯卡金像奖官网'],
-    [2021,2,10,'天问一号探测器成功进入火星停泊轨道','国家航天局'],
-    [2021,2,18,'美国毅力号火星车成功着陆火星耶泽罗撞击坑','NASA'],
-    [2022,2,4,'北京冬季奥林匹克运动会开幕','北京冬奥组委 / 新华社'],
-
-    // 3月
-    [1861,3,4,'亚伯拉罕·林肯就任美国第16任总统','美国白宫'],
-    [1871,3,18,'巴黎公社起义爆发，巴黎民众建立自治政权','《大英百科全书》'],
-    [1871,3,28,'巴黎公社正式宣告成立','《大英百科全书》'],
-    [1876,3,7,'亚历山大·贝尔获得电话发明专利','美国专利商标局'],
-    [1876,3,10,'贝尔拨通世界上第一通电话，说出“沃森先生，请过来”','美国国会图书馆'],
-    [1879,3,14,'阿尔伯特·爱因斯坦诞生','《大英百科全书》'],
-    [1883,3,14,'卡尔·马克思在伦敦逝世','《大英百科全书》'],
-    [1889,3,31,'埃菲尔铁塔在巴黎建成落成','维基百科'],
-    [1930,3,13,'洛厄尔天文台正式公布发现冥王星','维基百科'],
-    [1933,3,4,'富兰克林·罗斯福就任美国第32任总统','美国白宫'],
-    [1954,3,1,'美国在比基尼环礁进行氢弹试验（城堡行动）','美国能源部'],
-    [1957,3,25,'欧洲六国签署《罗马条约》，建立欧洲经济共同体','欧盟官网'],
-    [1965,3,18,'苏联宇航员列昂诺夫完成人类首次太空行走','NASA'],
-    [1968,3,27,'首位进入太空的人类宇航员加加林因飞机事故遇难','NASA'],
-    [1979,3,28,'美国三里岛核电站发生部分堆芯熔毁事故','美国核管理委员会'],
-    [2011,3,11,'日本发生9.0级东日本大地震并引发海啸与福岛核事故','日本气象厅 / 新华社'],
-    [2014,3,8,'马来西亚航空 MH370 航班失联','马来西亚交通部 / 新华社'],
-    [2019,3,10,'埃塞俄比亚航空 ET302 航班坠毁，波音737 MAX 随后全球停飞','新华社'],
-
-    // 4月
-    [1789,4,30,'乔治·华盛顿就任美国第一任总统','美国白宫'],
-    [1896,4,6,'首届现代奥林匹克运动会在希腊雅典开幕','国际奥委会'],
-    [1906,4,18,'美国旧金山发生里氏7.9级大地震并引发大火','美国地质调查局'],
-    [1912,4,15,'泰坦尼克号邮轮在北大西洋撞冰山沉没','英国贸易委员会调查报告'],
-    [1949,4,23,'中国人民解放军占领南京','《中国人民解放军战史》'],
-    [1953,4,25,'沃森和克里克在《自然》杂志发表 DNA 双螺旋结构论文','《自然》杂志'],
-    [1961,4,12,'尤里·加加林乘东方1号飞船成为首位进入太空的人类','NASA'],
-    [1970,4,24,'中国第一颗人造地球卫星“东方红一号”发射成功','国家航天局 / 新华社'],
-    [1981,4,12,'美国哥伦比亚号航天飞机首次发射升空','NASA'],
-    [1986,4,26,'苏联切尔诺贝利核电站发生严重爆炸泄漏事故','国际原子能机构'],
-    [1990,4,24,'哈勃空间望远镜由发现号航天飞机发射入轨','NASA'],
-    [1994,4,20,'中国实现与国际互联网全功能连接','中国互联网络信息中心（CNNIC）'],
-    [2003,4,14,'人类基因组计划宣布完成人类基因组序列测定','美国国家人类基因组研究所'],
-    [2010,4,14,'青海玉树发生7.1级强烈地震','中国地震台网 / 新华社'],
-    [2019,4,10,'事件视界望远镜公布人类首张黑洞照片','事件视界望远镜（EHT）合作组'],
-    [2021,4,29,'中国空间站天和核心舱发射成功','国家航天局 / 新华社'],
-    [2024,4,25,'神舟十八号载人飞船发射成功','中国载人航天工程办公室'],
-    [2025,4,24,'神舟二十号载人飞船发射成功','中国载人航天工程办公室'],
-
-    // 5月
-    [1869,5,10,'美国横贯大陆铁路在犹他州普罗蒙托里角接轨通车','美国国家公园管理局'],
-    [1927,5,20,'查尔斯·林白从纽约起飞，开始首次单人不停顿飞越大西洋','美国国家航空航天博物馆'],
-    [1937,5,6,'德国兴登堡号飞艇在美国新泽西州着陆时起火爆炸','《大英百科全书》'],
-    [1945,5,8,'德国无条件投降生效，欧洲战场第二次世界大战胜利结束','联合国'],
-    [1951,5,23,'中央人民政府与西藏地方政府签订《十七条协议》，西藏实现和平解放','中国政府网'],
-    [1953,5,29,'埃德蒙·希拉里与丹增·诺盖首次登顶珠穆朗玛峰','《大英百科全书》'],
-    [1961,5,5,'艾伦·谢泼德乘自由7号飞船成为首位进入太空的美国人','NASA'],
-    [1961,5,25,'美国总统肯尼迪提出在1970年前实现载人登月的国家目标','NASA'],
-    [2008,5,12,'四川汶川发生里氏8.0级特大地震','中国地震台网 / 新华社'],
-    [2010,5,1,'中国2010年上海世界博览会开幕','上海世博会组委会'],
-    [2021,5,15,'天问一号着陆巡视器成功着陆火星，祝融号火星车驶上火星表面','国家航天局'],
-    [2023,5,30,'神舟十六号载人飞船发射成功','中国载人航天工程办公室'],
-    [2024,5,3,'嫦娥六号探测器发射成功，开启人类首次月球背面采样返回任务','国家航天局'],
-
-    // 6月
-    [1942,6,4,'中途岛海战爆发，太平洋战争出现转折','美国海军历史与遗产司令部'],
-    [1963,6,16,'瓦莲京娜·捷列什科娃成为首位进入太空的女性','NASA'],
-    [1944,6,6,'盟军在法国诺曼底登陆，开辟欧洲第二战场','《大英百科全书》'],
-    [1965,6,3,'爱德华·怀特完成美国首次太空行走','NASA'],
-    [1967,6,17,'中国第一颗氢弹爆炸成功','中国政府网 / 新华社'],
-    [1983,6,18,'萨莉·莱德成为首位进入太空的美国女性','NASA'],
-    [2012,6,16,'神舟九号载人飞船发射，刘洋成为中国首位进入太空的女航天员','中国载人航天工程办公室'],
-    [2012,6,24,'蛟龙号载人潜水器在马里亚纳海沟下潜突破7000米深度','国家海洋局 / 新华社'],
-    [2013,6,11,'神舟十号载人飞船发射成功','中国载人航天工程办公室'],
-    [2020,6,23,'北斗三号最后一颗全球组网卫星发射成功，北斗全球系统完成组网','中国卫星导航系统管理办公室 / 新华社'],
-    [2021,6,17,'神舟十二号发射，航天员首次进驻中国空间站','中国载人航天工程办公室'],
-    [2022,6,5,'神舟十四号载人飞船发射成功','中国载人航天工程办公室'],
-    [2024,6,25,'嫦娥六号返回器携带月球背面样品在内蒙古安全着陆','国家航天局 / 新华社'],
-
-    // 7月
-    [1687,7,5,'艾萨克·牛顿《自然哲学的数学原理》出版','《大英百科全书》'],
-    [1776,7,4,'美国大陆会议通过《独立宣言》，宣布脱离英国独立','美国国家档案馆'],
-    [1789,7,14,'巴黎民众攻占巴士底狱，法国大革命爆发','《大英百科全书》'],
-    [1930,7,13,'首届国际足联世界杯在乌拉圭蒙得维的亚开幕','国际足联'],
-    [1937,7,7,'卢沟桥事变爆发，中国全民族抗战开始','中国人民抗日战争纪念馆'],
-    [1953,7,27,'朝鲜停战协定在板门店签署','中国政府网 /《大英百科全书》'],
-    [1969,7,20,'阿波罗11号登月，尼尔·阿姆斯特朗成为首位踏上月球的人类','NASA'],
-    [1976,7,20,'美国海盗1号探测器成功着陆火星','NASA'],
-    [1976,7,28,'河北唐山发生7.8级强烈地震','中国地震台网 / 新华社'],
-    [1984,7,29,'许海峰夺得中国奥运史上第一枚金牌','国际奥委会 / 中国奥委会'],
-    [1996,7,5,'克隆羊“多莉”在英国爱丁堡大学罗斯林研究所诞生','罗斯林研究所'],
-    [1997,7,1,'香港回归祖国，中华人民共和国香港特别行政区成立','中国政府网'],
-    [2001,7,13,'北京获得2008年夏季奥运会举办权','国际奥委会'],
-    [2006,7,1,'青藏铁路全线建成通车','中国政府网 / 新华社'],
-    [2012,7,27,'伦敦夏季奥林匹克运动会开幕','国际奥委会'],
-    [2015,7,14,'美国新视野号探测器飞掠冥王星，传回清晰近照','NASA'],
-    [2020,7,23,'中国首次火星探测任务“天问一号”探测器发射成功','国家航天局'],
-    [2021,7,23,'2020年东京奥运会开幕（因疫情延期至2021年举行）','国际奥委会'],
-    [2024,7,26,'巴黎夏季奥林匹克运动会开幕','国际奥委会'],
-
-    // 8月
-    [1883,8,27,'印度尼西亚喀拉喀托火山剧烈喷发','《大英百科全书》'],
-    [1945,8,6,'美国向日本广岛投下第一颗原子弹','美国能源部'],
-    [1945,8,9,'美国向日本长崎投下第二颗原子弹','美国能源部'],
-    [1945,8,15,'日本宣布无条件投降，抗日战争取得胜利','新华社 / 日本国立国会图书馆'],
-    [1975,8,20,'美国海盗1号火星探测器发射升空','NASA'],
-    [1977,8,20,'美国旅行者2号探测器发射升空','NASA'],
-    [1989,8,25,'旅行者2号飞掠海王星，传回海王星近距影像','NASA'],
-    [2006,8,24,'国际天文学联合会通过新定义，冥王星被划为矮行星','国际天文学联合会'],
-    [2008,8,8,'北京夏季奥林匹克运动会开幕','国际奥委会 / 北京奥组委'],
-    [2012,8,6,'美国好奇号火星车成功着陆火星盖尔撞击坑','NASA'],
-    [2016,8,5,'里约热内卢夏季奥运会开幕','国际奥委会'],
-    [2016,8,16,'中国墨子号量子科学实验卫星发射成功','中国科学院 / 新华社'],
-
-    // 9月
-    [1923,9,1,'日本关东大地震发生','日本气象厅'],
-    [1928,9,28,'亚历山大·弗莱明发现青霉素','《大英百科全书》'],
-    [1931,9,18,'九一八事变爆发，日本关东军侵占中国东北','《中国抗日战争史》'],
-    [1939,9,1,'德国入侵波兰，第二次世界大战全面爆发','《大英百科全书》'],
-    [1945,9,2,'日本正式签署投降书，第二次世界大战结束','联合国 / 美国国家档案馆'],
-    [1945,9,9,'中国战区受降仪式在南京举行','中国第二历史档案馆'],
-    [1954,9,20,'第一届全国人民代表大会第一次会议通过《中华人民共和国宪法》','中国人大网'],
-    [1972,9,29,'中日邦交正常化，两国签署《中日联合声明》','外交部'],
-    [1977,9,5,'美国旅行者1号探测器发射升空','NASA'],
-    [1990,9,22,'北京第十一届亚洲运动会开幕','北京亚运会组委会'],
-    [2008,9,25,'神舟七号载人飞船发射成功','中国载人航天工程办公室'],
-    [2008,9,27,'航天员翟志刚完成中国首次太空行走','中国载人航天工程办公室'],
-    [2011,9,29,'中国第一个目标飞行器天宫一号发射成功','中国载人航天工程办公室'],
-    [2016,9,15,'中国天宫二号空间实验室发射成功','中国载人航天工程办公室'],
-
-    // 10月
-    [1886,10,28,'美国自由女神像正式揭幕','美国国家公园管理局'],
-    [1911,10,10,'武昌起义爆发，辛亥革命拉开序幕','《中国近代史》'],
-    [1929,10,24,'纽约证券交易所股价暴跌，“黑色星期四”拉开大萧条序幕','《大英百科全书》'],
-    [1945,10,24,'《联合国宪章》生效，联合国正式成立','联合国'],
-    [1945,10,25,'中国战区台湾省受降仪式在台北举行，台湾光复','中国政府网'],
-    [1947,10,14,'查克·耶格尔驾驶 X-1 试验机首次突破音障','NASA'],
-    [1949,10,1,'中华人民共和国中央人民政府成立，开国大典在北京天安门广场举行','中国政府网'],
-    [1957,10,4,'苏联成功发射人类第一颗人造地球卫星“斯普特尼克1号”','NASA'],
-    [1964,10,16,'中国第一颗原子弹在罗布泊爆炸成功','中国政府网 / 新华社'],
-    [1966,10,27,'中国首次导弹核武器试验取得成功','中国政府网'],
-    [1971,10,25,'联合国大会第26届会议恢复中华人民共和国在联合国的一切合法权利','联合国'],
-    [2003,10,15,'神舟五号载人飞船发射成功，杨利伟成为中国首位航天员','中国载人航天工程办公室'],
-    [2005,10,12,'神舟六号载人飞船发射成功','中国载人航天工程办公室'],
-    [2007,10,24,'中国首颗探月卫星嫦娥一号发射成功','国家航天局'],
-    [2012,10,11,'莫言获得诺贝尔文学奖，成为首位获此奖的中国籍作家','瑞典学院'],
-    [2015,10,5,'屠呦呦获得诺贝尔生理学或医学奖，以表彰其发现青蒿素','瑞典卡罗林斯卡学院'],
-    [2016,10,17,'神舟十一号载人飞船发射成功','中国载人航天工程办公室'],
-    [2021,10,16,'神舟十三号载人飞船发射成功','中国载人航天工程办公室'],
-    [2023,10,26,'神舟十七号载人飞船发射成功','中国载人航天工程办公室'],
-    [2024,10,30,'神舟十九号载人飞船发射成功','中国载人航天工程办公室'],
-
-    // 11月
-    [1755,11,1,'葡萄牙里斯本发生强烈地震并引发海啸与大火','《大英百科全书》'],
-    [1783,11,21,'蒙哥尔菲兄弟完成人类首次热气球载人自由飞行','《大英百科全书》'],
-    [1859,11,24,'查尔斯·达尔文《物种起源》正式出版','《大英百科全书》'],
-    [1872,11,30,'英格兰与苏格兰举行首场国际足球比赛','国际足联'],
-    [1895,11,8,'威廉·伦琴发现 X 射线','《大英百科全书》'],
-    [1918,11,11,'第一次世界大战停战协定在法国贡比涅森林签署','《大英百科全书》'],
-    [1945,11,20,'纽伦堡国际军事法庭开庭，审判纳粹战犯','维基百科'],
-    [1956,11,22,'墨尔本奥运会开幕，奥运会首次在大洋洲举办','国际奥委会'],
-    [1969,11,19,'美国阿波罗12号任务登月，宇航员踏上月球表面','NASA'],
-    [1989,11,9,'柏林墙开放，两德统一进程启动','《大英百科全书》'],
-    [1999,11,20,'中国神舟一号无人试验飞船发射成功','中国载人航天工程办公室'],
-    [2020,11,24,'嫦娥五号探测器发射成功，执行月球采样返回任务','国家航天局'],
-    [2022,11,29,'神舟十五号载人飞船发射成功','中国载人航天工程办公室'],
-
-    // 12月
-    [1791,12,15,'美国《权利法案》正式获得批准生效','美国国家档案馆'],
-    [1895,12,28,'卢米埃尔兄弟在巴黎首次公开放映电影，电影由此诞生','法国电影资料馆'],
-    [1901,12,10,'第一届诺贝尔奖在瑞典斯德哥尔摩颁发','诺贝尔基金会'],
-    [1903,12,17,'莱特兄弟完成人类首次有动力、可操纵的持续飞行','NASA / 史密森尼学会'],
-    [1937,12,13,'侵华日军攻陷南京，南京大屠杀开始','侵华日军南京大屠杀遇难同胞纪念馆'],
-    [1941,12,7,'日本偷袭美国珍珠港海军基地，太平洋战争爆发','美国海军历史与遗产司令部'],
-    [1948,12,10,'联合国大会通过《世界人权宣言》','联合国'],
-    [1968,12,24,'阿波罗8号进入月球轨道，宇航员拍下著名照片《地出》','NASA'],
-    [1991,12,26,'苏联最高苏维埃宣布苏联停止存在','《大英百科全书》'],
-    [1999,12,20,'澳门回归祖国，中华人民共和国澳门特别行政区成立','中国政府网'],
-    [2001,12,11,'中国正式加入世界贸易组织（WTO）','商务部 / WTO官网'],
-    [2004,12,26,'印度洋发生9.1级大地震并引发特大海啸','美国地质调查局'],
-    [2013,12,14,'嫦娥三号探测器成功着陆月球虹湾地区','国家航天局'],
-    [2021,12,25,'詹姆斯·韦布空间望远镜发射升空','NASA / ESA']
-  ];
-
-  var WEEKDAYS = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
-  var input = document.getElementById('dateInput');
-  var button = document.getElementById('queryBtn');
-  var result = document.getElementById('result');
-  var quick = document.getElementById('quick');
-  document.getElementById('eventCount').textContent = String(EVENTS.length);
-
-  function isLeap(y) {
-    return (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
-  }
-
-  function daysInMonth(y, m) {
-    return [31, isLeap(y) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1];
-  }
-
-  function parseDate(raw) {
-    var s = String(raw || '').trim().replace(/\s+/g, '');
-    var m = s.match(/^(\d{4})[-/.年](\d{1,2})[-/.月](\d{1,2})日?$/);
-    if (!m) {
-      return { ok: false, msg: '请用「年-月-日」格式输入，例如 2024-02-29（也支持 2024/2/29、2024年2月29日）。' };
-    }
-    var y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
-    if (y < 1000 || y > 9999) {
-      return { ok: false, msg: '年份请在 1000 至 9999 之间，例如 1949-10-01。' };
-    }
-    if (mo < 1 || mo > 12) {
-      return { ok: false, msg: mo + ' 月不存在哦，月份应在 1 至 12 之间。' };
-    }
-    if (d < 1) {
-      return { ok: false, msg: '日期从 1 日开始，请检查后重新输入。' };
-    }
-    var max = daysInMonth(y, mo);
-    if (d > max) {
-      if (mo === 2 && d === 29) {
-        return { ok: false, msg: y + ' 年不是闰年，2 月只有 28 天，没有 2 月 29 日。闰年需能被 4 整除且不能被 100 整除，或能被 400 整除。' };
-      }
-      return { ok: false, msg: y + ' 年 ' + mo + ' 月只有 ' + max + ' 天，没有 ' + d + ' 日，请核对后重填。' };
-    }
-    return { ok: true, y: y, m: mo, d: d };
-  }
-
-  function pad2(n) { return n < 10 ? '0' + n : String(n); }
-  function fmt(y, m, d) { return y + '年' + m + '月' + d + '日'; }
-  function fmtInput(y, m, d) { return y + '-' + pad2(m) + '-' + pad2(d); }
-  function escapeHtml(s) {
-    return String(s).replace(/[&<>"']/g, function (c) {
+  /* ---------- 工具 ---------- */
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
-
-  // 用本地 Date 构造函数避免 UTC 换算导致的日期与星期错位
-  function weekdayOf(y, m, d) {
-    return WEEKDAYS[new Date(y, m - 1, d).getDay()];
+  function clampNum(v, min, max, fallback) {
+    var n = Number(v);
+    if (!isFinite(n)) n = fallback;
+    n = Math.min(max, Math.max(min, n));
+    return n;
+  }
+  function fmtHours(h) {
+    return (Math.round(h * 10) / 10).toString();
+  }
+  function dateKey(d) {
+    var y = d.getFullYear(), m = String(d.getMonth() + 1).padStart(2, '0'), dd = String(d.getDate()).padStart(2, '0');
+    return y + '-' + m + '-' + dd;
+  }
+  function shiftDate(key, offsetDays) {
+    var p = key.split('-');
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    d.setDate(d.getDate() + offsetDays);
+    return dateKey(d);
+  }
+  function toast(msg, isErr) {
+    var el = $('toast');
+    el.textContent = msg;
+    el.className = 'toast show' + (isErr ? ' err' : '');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.className = 'toast'; }, 2600);
   }
 
-  function dateHead(p) {
-    return '<div class="date-line"><span class="date-main">' + fmt(p.y, p.m, p.d) +
-      '</span><span class="weekday">' + weekdayOf(p.y, p.m, p.d) + '</span></div><div class="rule"></div>';
+  /* ---------- 状态 ---------- */
+  function blankState() {
+    return {
+      version: 1,
+      goals: [],
+      months: Array.from({ length: 12 }, function () { return { plan: 0, done: 0, hours: 0 }; }),
+      checkins: []
+    };
   }
-
-  function showError(msg) {
-    result.className = 'result is-error';
-    result.innerHTML = '<div class="err-mark" aria-hidden="true">!</div>' +
-      '<div class="state-title">这个日期需要调整一下</div>' +
-      '<p class="state-desc">' + escapeHtml(msg) + '</p>';
-  }
-
-  function showExact(p, e) {
-    result.className = 'result is-exact';
-    result.innerHTML = dateHead(p) +
-      '<div class="section-label">那天的大事</div>' +
-      '<div class="event-year">' + e[0] + ' 年 · 当日发生</div>' +
-      '<p class="event-text">' + escapeHtml(e[3]) + '</p>' +
-      '<div class="source">来源：' + escapeHtml(e[4]) + '</div>';
-  }
-
-  function showFallback(p, e) {
-    result.className = 'result is-fallback';
-    result.innerHTML = dateHead(p) +
-      '<div class="notice">历史上的今天 · 非输入年份发生</div>' +
-      '<div class="section-label">同月日的一件大事</div>' +
-      '<div class="event-year">该事件发生于 ' + fmt(e[0], e[1], e[2]) + '</div>' +
-      '<p class="event-text">' + escapeHtml(e[3]) + '</p>' +
-      '<div class="source">来源：' + escapeHtml(e[4]) + '</div>' +
-      '<p class="hint">' + fmt(p.y, p.m, p.d) + ' 当天暂未收录专属大事；上方为 ' + p.m + ' 月 ' + p.d +
-      ' 日的历史事件，年份已如实标注，并非发生于你输入的年份。</p>';
-  }
-
-  function showEmpty(p) {
-    result.className = 'result is-empty';
-    result.innerHTML = dateHead(p) +
-      '<div class="empty-mark" aria-hidden="true">✦</div>' +
-      '<div class="state-title">暂无收录</div>' +
-      '<p class="state-desc">这一天还没有收录确切的历史大事，换个日期试试吧。</p>';
-  }
-
-  function query(raw) {
-    var p = parseDate(raw);
-    if (!p.ok) { showError(p.msg); return; }
-
-    var exact = null;
-    for (var i = 0; i < EVENTS.length; i++) {
-      var e = EVENTS[i];
-      if (e[0] === p.y && e[1] === p.m && e[2] === p.d) { exact = e; break; }
+  function validState(obj) {
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return false;
+    if (!Array.isArray(obj.goals)) return false;
+    if (!Array.isArray(obj.months) || obj.months.length !== 12) return false;
+    for (var i = 0; i < obj.goals.length; i++) {
+      var g = obj.goals[i];
+      if (!g || typeof g !== 'object') return false;
+      if (typeof g.name !== 'string' || g.name.trim() === '') return false;
+      if (typeof g.category !== 'string') return false;
+      if (!Number.isInteger(Number(g.dueMonth)) || Number(g.dueMonth) < 1 || Number(g.dueMonth) > 12) return false;
+      if (!isFinite(Number(g.progress)) || Number(g.progress) < 0 || Number(g.progress) > 100) return false;
     }
-    if (exact) { showExact(p, exact); return; }
-
-    var sameMD = [];
-    for (var j = 0; j < EVENTS.length; j++) {
-      var c = EVENTS[j];
-      if (c[1] === p.m && c[2] === p.d && c[0] !== p.y) sameMD.push(c);
+    for (var j = 0; j < 12; j++) {
+      var m = obj.months[j];
+      if (!m || typeof m !== 'object') return false;
+      if (!isFinite(Number(m.plan)) || Number(m.plan) < 0) return false;
+      if (!isFinite(Number(m.done)) || Number(m.done) < 0) return false;
+      if (!isFinite(Number(m.hours)) || Number(m.hours) < 0) return false;
     }
-    if (sameMD.length) {
-      sameMD.sort(function (a, b) {
-        var pa = a[0] <= p.y ? 0 : 1, pb = b[0] <= p.y ? 0 : 1;
-        if (pa !== pb) return pa - pb;
-        return Math.abs(a[0] - p.y) - Math.abs(b[0] - p.y);
-      });
-      showFallback(p, sameMD[0]);
+    var ci = obj.checkins === undefined ? [] : obj.checkins;
+    if (!Array.isArray(ci)) return false;
+    for (var k = 0; k < ci.length; k++) {
+      if (typeof ci[k] !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(ci[k])) return false;
+    }
+    return true;
+  }
+  function normalizeState(obj) {
+    var s = blankState();
+    s.goals = obj.goals.map(function (g, i) {
+      return {
+        id: g.id ? String(g.id) : ('g-' + Date.now() + '-' + i),
+        name: String(g.name).trim(),
+        category: String(g.category || '未分类').trim() || '未分类',
+        dueMonth: Math.round(clampNum(g.dueMonth, 1, 12, 12)),
+        progress: clampNum(g.progress, 0, 100, 0),
+        note: g.note == null ? '' : String(g.note)
+      };
+    });
+    s.months = obj.months.map(function (m) {
+      return {
+        plan: clampNum(m.plan, 0, 1e7, 0),
+        done: clampNum(m.done, 0, 1e7, 0),
+        hours: clampNum(m.hours, 0, 1e7, 0)
+      };
+    });
+    s.checkins = Array.from(new Set((obj.checkins || []))).sort();
+    return s;
+  }
+  function load() {
+    try {
+      var raw = localStorage.getItem(DATA_KEY);
+      if (!raw) return blankState();
+      var parsed = JSON.parse(raw);
+      return validState(parsed) ? normalizeState(parsed) : blankState();
+    } catch (e) {
+      return blankState();
+    }
+  }
+  function save() {
+    try {
+      localStorage.setItem(DATA_KEY, JSON.stringify(state));
+      return true;
+    } catch (e) {
+      toast('保存失败：浏览器存储空间不可用', true);
+      return false;
+    }
+  }
+  var state = load();
+
+  /* ---------- 主题 ---------- */
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    $('themeBtn').textContent = t === 'dark' ? '亮色模式' : '暗色模式';
+    try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
+  }
+  var savedTheme = 'light';
+  try { savedTheme = localStorage.getItem(THEME_KEY) || 'light'; } catch (e) {}
+  applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
+
+  /* ---------- 计算 ---------- */
+  function monthRate(m) { return m.plan > 0 ? (m.done / m.plan) * 100 : 0; }
+  function totalHours() { return state.months.reduce(function (a, m) { return a + Number(m.hours || 0); }, 0); }
+  function streakDays() {
+    var set = new Set(state.checkins);
+    var today = dateKey(new Date());
+    var cursor = null;
+    if (set.has(today)) cursor = today;
+    else if (set.has(shiftDate(today, -1))) cursor = shiftDate(today, -1);
+    if (!cursor) return 0;
+    var n = 0;
+    while (set.has(cursor)) {
+      n++;
+      cursor = shiftDate(cursor, -1);
+    }
+    return n;
+  }
+  function goalStats() {
+    var done = state.goals.filter(function (g) { return Number(g.progress) >= 100; }).length;
+    var active = state.goals.filter(function (g) { return Number(g.progress) < 100; }).length;
+    var rate = state.goals.length ? Math.round((done / state.goals.length) * 100) : 0;
+    return { done: done, active: active, rate: rate, total: state.goals.length };
+  }
+
+  /* ---------- 手绘 SVG 图表 ---------- */
+  function jitter(seed) {
+    var x = Math.sin(seed * 12.9898 + 78.233) * 43758.5453;
+    return (x - Math.floor(x)) * 2 - 1;
+  }
+  function sketchPath(x, y, w, h, seed) {
+    // 手绘感：四角与边中点带微小确定性抖动，轻微倾斜
+    var j = function (k) { return jitter(seed * 31 + k); };
+    var x1 = x + j(1) * 1.6, y1 = y + j(2) * 1.6;
+    var x2 = x + w + j(3) * 1.6, y2 = y + j(4) * 1.6;
+    var x3 = x + w + j(5) * 1.6, y3 = y + h + j(6) * 1.6;
+    var x4 = x + j(7) * 1.6, y4 = y + h + j(8) * 1.6;
+    var topM = ' Q ' + ((x1 + x2) / 2 + j(9) * 1.4).toFixed(1) + ' ' + ((y1 + y2) / 2 + j(10) * 1.4).toFixed(1) + ' ' + x2.toFixed(1) + ' ' + y2.toFixed(1);
+    var rightM = ' Q ' + ((x2 + x3) / 2 + j(11) * 1.4).toFixed(1) + ' ' + ((y2 + y3) / 2 + j(12) * 1.4).toFixed(1) + ' ' + x3.toFixed(1) + ' ' + y3.toFixed(1);
+    var botM = ' Q ' + ((x3 + x4) / 2 + j(13) * 1.4).toFixed(1) + ' ' + ((y3 + y4) / 2 + j(14) * 1.4).toFixed(1) + ' ' + x4.toFixed(1) + ' ' + y4.toFixed(1);
+    var leftM = ' Q ' + ((x4 + x1) / 2 + j(15) * 1.4).toFixed(1) + ' ' + ((y4 + y1) / 2 + j(16) * 1.4).toFixed(1) + ' ' + x1.toFixed(1) + ' ' + y1.toFixed(1);
+    return 'M ' + x1.toFixed(1) + ' ' + y1.toFixed(1) + topM + rightM + botM + leftM + ' Z';
+  }
+  function renderChart() {
+    var W = 760, H = 286, padL = 46, padR = 16, padT = 34, padB = 42;
+    var plotW = W - padL - padR, plotH = H - padT - padB;
+    var baseY = padT + plotH;
+    var slot = plotW / 12, barW = Math.min(slot * 0.56, 40);
+    var parts = [];
+    parts.push('<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="6" stroke="var(--ink)" stroke-opacity=".16" stroke-width="1.2"/></pattern></defs>');
+
+    // 手绘风格网格线与刻度
+    [0, 25, 50, 75, 100].forEach(function (pct, idx) {
+      var gy = baseY - (pct / 100) * plotH;
+      var mid = padL + plotW / 2 + jitter(idx + 71) * 5;
+      var d = 'M ' + padL + ' ' + gy.toFixed(1) + ' Q ' + mid.toFixed(1) + ' ' + (gy + jitter(idx + 88) * 2.2).toFixed(1) + ' ' + (W - padR) + ' ' + (gy + jitter(idx + 91) * 1.6).toFixed(1);
+      parts.push('<path d="' + d + '" fill="none" stroke="var(--line)" stroke-width="' + (pct === 0 ? 2.2 : 1.2) + '" stroke-dasharray="' + (pct === 0 ? 'none' : '5 5') + '" stroke-linecap="round"/>');
+      parts.push('<text x="' + (padL - 8) + '" y="' + (gy + 4).toFixed(1) + '" text-anchor="end" font-size="11" font-weight="600" fill="var(--muted)">' + pct + '%</text>');
+    });
+    // 手绘纵轴
+    parts.push('<path d="M ' + padL + ' ' + (padT - 6) + ' Q ' + (padL - 1.5) + ' ' + (padT + plotH / 2).toFixed(1) + ' ' + padL + ' ' + (baseY + 3) + '" fill="none" stroke="var(--ink-soft)" stroke-width="1.8" stroke-linecap="round"/>');
+
+    var rates = [];
+    state.months.forEach(function (m, i) {
+      var rate = monthRate(m);
+      rates.push(rate);
+      var cx = padL + slot * i + slot / 2;
+      var bx = cx - barW / 2;
+      var h = (Math.min(rate, 100) / 100) * plotH;
+      var by = baseY - h;
+      var seed = i + 3;
+
+      if (h >= 2) {
+        var d1 = sketchPath(bx, by, barW, h, seed);
+        var d2 = sketchPath(bx + 1.2, by + 1, barW - 1.4, h - 1, seed + 40);
+        parts.push('<path d="' + d1 + '" style="fill:var(--bar);fill-opacity:.72"/>');
+        parts.push('<path d="' + d1 + '" fill="url(#hatch)" opacity=".8"/>');
+        parts.push('<path d="' + d2 + '" fill="none" stroke="var(--ink)" stroke-opacity=".22" stroke-width="1"/>');
+        parts.push('<path d="' + d1 + '" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linejoin="round"/>');
+      } else {
+        parts.push('<path d="M ' + (bx + 2) + ' ' + (baseY - 2) + ' Q ' + cx + ' ' + (baseY - 4) + ' ' + (bx + barW - 2) + ' ' + (baseY - 2) + '" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" opacity=".6"/>');
+      }
+      var labelY = Math.max(padT - 10, by - 8);
+      parts.push('<text x="' + cx.toFixed(1) + '" y="' + labelY.toFixed(1) + '" text-anchor="middle" font-size="' + (W < 500 ? 10 : 11) + '" font-weight="800" fill="var(--ink)">' + Math.round(rate) + '%</text>');
+      parts.push('<text x="' + cx.toFixed(1) + '" y="' + (baseY + 22) + '" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink-soft)">' + MONTHS[i] + '</text>');
+    });
+    $('chart').innerHTML = parts.join('');
+
+    var sumRate = rates.reduce(function (a, b) { return a + b; }, 0);
+    var avg = Math.round(sumRate / 12);
+    var bestIdx = rates.indexOf(Math.max.apply(null, rates));
+    var activeMonths = rates.filter(function (r) { return r > 0; }).length;
+    $('chartFoot').innerHTML =
+      '<span><i class="legend-dot"></i>月完成率 = 完成数 ÷ 计划数（计划数为 0 时记 0%）</span>' +
+      '<span>全年平均 <b>' + avg + '%</b></span>' +
+      '<span>最高月份 <b>' + (Math.max.apply(null, rates) > 0 ? MONTHS[bestIdx] + '（' + Math.round(rates[bestIdx]) + '%）' : '暂无数据') + '</b></span>' +
+      '<span>有记录月份 <b>' + activeMonths + ' / 12</b></span>';
+  }
+
+  /* ---------- 指标卡 ---------- */
+  function renderMetrics() {
+    var g = goalStats(), h = fmtHours(totalHours()), streak = streakDays();
+    var today = dateKey(new Date());
+    var checked = state.checkins.indexOf(today) >= 0;
+    $('checkinBtn').textContent = checked ? '✓ 今日已打卡' : '今日打卡';
+    $('checkinBtn').disabled = checked;
+    $('heroSub').textContent = checked
+      ? '今天已打卡 · 已连续坚持 ' + streak + ' 天'
+      : '把每一小时的专注，慢慢画成一整年的形状';
+
+    var cards = [
+      { label: '年度累计专注时长', val: h, unit: '小时', note: '12 个月专注时长之和 · 日均 ' + fmtHours(totalHours() / 365) + ' 小时' },
+      { label: '连续打卡天数', val: streak, unit: '天', note: checked ? '今日已打卡，连续记录中' : (state.checkins.indexOf(shiftDate(today, -1)) >= 0 ? '今日未打卡，连续天数暂不清零' : '点击右上角「今日打卡」开始记录') },
+      { label: '目标达成率', val: g.rate, unit: '%', note: g.total ? (g.done + ' / ' + g.total + ' 个目标进度达 100%') : '暂无目标，先添加一个吧' },
+      { label: '进行中目标数', val: g.active, unit: '个', note: '进度小于 100% 的目标 · 共 ' + g.total + ' 个' }
+    ];
+    $('metrics').innerHTML = cards.map(function (c) {
+      return '<div class="metric"><div class="metric-label">' + c.label + '</div>' +
+        '<div class="metric-val">' + esc(c.val) + '<small>' + esc(c.unit) + '</small></div>' +
+        '<div class="metric-note">' + esc(c.note) + '</div></div>';
+    }).join('');
+  }
+
+  /* ---------- 目标管理 ---------- */
+  function categories() {
+    var set = new Set(state.goals.map(function (g) { return g.category; }));
+    return Array.from(set).sort();
+  }
+  function renderFilterOptions() {
+    var sel = $('filterCat'), cur = sel.value;
+    var cats = categories();
+    var html = '<option value="all">全部分类</option>' + cats.map(function (c) {
+      return '<option value="' + esc(c) + '">' + esc(c) + '</option>';
+    }).join('');
+    sel.innerHTML = html;
+    sel.value = cats.indexOf(cur) >= 0 ? cur : 'all';
+  }
+  function renderGoals() {
+    renderFilterOptions();
+    var cat = $('filterCat').value, sort = $('sortProgress').value;
+    var list = state.goals.filter(function (g) { return cat === 'all' || g.category === cat; });
+    if (sort === 'asc') list.sort(function (a, b) { return a.progress - b.progress; });
+    else if (sort === 'desc') list.sort(function (a, b) { return b.progress - a.progress; });
+
+    $('goalCount').textContent = '显示 ' + list.length + ' / ' + state.goals.length + ' 个目标';
+    if (!state.goals.length) {
+      $('goalList').innerHTML = '<div class="empty" style="grid-column:1/-1"><div class="empty-icon">✎</div><p>还没有年度目标，写下第一个想完成的目标吧</p><button class="btn btn-sm btn-accent" type="button" data-act="add">＋ 新增目标</button></div>';
       return;
     }
-    showEmpty(p);
+    if (!list.length) {
+      $('goalList').innerHTML = '<div class="empty" style="grid-column:1/-1"><div class="empty-icon">⌕</div><p>当前分类下暂无目标，试试切换分类或新增目标</p></div>';
+      return;
+    }
+    $('goalList').innerHTML = list.map(function (g) {
+      var p = Math.round(clampNum(g.progress, 0, 100, 0));
+      var done = p >= 100;
+      return '<article class="goal' + (done ? ' done' : '') + '">' +
+        '<div class="goal-top"><div><h3 class="goal-name">' + esc(g.name) + '</h3>' +
+        '<div class="goal-meta" style="margin-top:6px"><span class="tag">' + esc(g.category) + '</span>' +
+        '<span class="tag tag-due">截止 ' + g.dueMonth + '月</span>' +
+        (done ? '<span class="tag tag-done">✓ 已达成</span>' : '') + '</div></div>' +
+        '<div class="goal-actions"><button class="icon-btn" type="button" data-act="edit" data-id="' + esc(g.id) + '">编辑</button>' +
+        '<button class="icon-btn del" type="button" data-act="del" data-id="' + esc(g.id) + '">删除</button></div></div>' +
+        '<div class="progress-row"><div class="bar-track"><div class="bar-fill" style="width:' + p + '%"></div></div><span class="progress-num">' + p + '%</span></div>' +
+        (g.note ? '<p class="goal-note">备注：' + esc(g.note) + '</p>' : '') +
+        '</article>';
+    }).join('');
   }
 
-  function fillToday() {
-    var t = new Date();
-    input.value = fmtInput(t.getFullYear(), t.getMonth() + 1, t.getDate());
+  /* ---------- 月度明细 ---------- */
+  function renderMonths() {
+    var rows = state.months.map(function (m, i) {
+      var rate = monthRate(m);
+      return '<tr data-i="' + i + '">' +
+        '<td class="month-cell" data-label="月份"><span class="month-name">' + MONTHS[i] + '</span></td>' +
+        '<td data-label="计划完成数"><input type="number" min="0" step="1" inputmode="numeric" data-field="plan" data-i="' + i + '" value="' + m.plan + '" aria-label="' + MONTHS[i] + '计划完成数"></td>' +
+        '<td data-label="完成数"><input type="number" min="0" step="1" inputmode="numeric" data-field="done" data-i="' + i + '" value="' + m.done + '" aria-label="' + MONTHS[i] + '完成数"></td>' +
+        '<td data-label="专注时长(小时)"><input type="number" min="0" step="0.5" inputmode="decimal" data-field="hours" data-i="' + i + '" value="' + m.hours + '" aria-label="' + MONTHS[i] + '专注时长"></td>' +
+        '<td class="rate-cell" data-label="完成率"><span class="rate-text">' + Math.round(rate) + '%</span>' +
+        '<div class="mini-bar"><i style="width:' + Math.min(rate, 100) + '%"></i></div></td></tr>';
+    }).join('');
+    $('monthBody').innerHTML = rows;
+
+    var planSum = state.months.reduce(function (a, m) { return a + Number(m.plan || 0); }, 0);
+    var doneSum = state.months.reduce(function (a, m) { return a + Number(m.done || 0); }, 0);
+    var totalRate = planSum > 0 ? Math.round((doneSum / planSum) * 100) : 0;
+    $('monthFoot').innerHTML = '<tr class="tfoot-row">' +
+      '<td data-label="合计">全年合计</td>' +
+      '<td data-label="计划完成数">' + planSum + '</td>' +
+      '<td data-label="完成数">' + doneSum + '</td>' +
+      '<td data-label="专注时长(小时)">' + fmtHours(totalHours()) + ' 小时</td>' +
+      '<td data-label="年度完成率">' + totalRate + '%</td></tr>';
+  }
+  function refreshOverview() {
+    save();
+    renderMetrics();
+    renderChart();
+    var planSum = state.months.reduce(function (a, m) { return a + Number(m.plan || 0); }, 0);
+    var doneSum = state.months.reduce(function (a, m) { return a + Number(m.done || 0); }, 0);
+    $('monthFoot').innerHTML = '<tr class="tfoot-row">' +
+      '<td data-label="合计">全年合计</td>' +
+      '<td data-label="计划完成数">' + planSum + '</td>' +
+      '<td data-label="完成数">' + doneSum + '</td>' +
+      '<td data-label="专注时长(小时)">' + fmtHours(totalHours()) + ' 小时</td>' +
+      '<td data-label="年度完成率">' + (planSum > 0 ? Math.round((doneSum / planSum) * 100) : 0) + '%</td></tr>';
   }
 
-  button.addEventListener('click', function () { query(input.value); });
-  input.addEventListener('keydown', function (ev) {
-    if (ev.key === 'Enter') { ev.preventDefault(); query(input.value); }
+  /* ---------- 弹窗 ---------- */
+  function closeModal() { $('modalRoot').innerHTML = ''; }
+  function openModal(html) {
+    $('modalRoot').innerHTML = '<div class="modal-mask" id="modalMask"><div class="modal" role="dialog" aria-modal="true">' + html + '</div></div>';
+    $('modalMask').addEventListener('click', function (e) { if (e.target === $('modalMask')) closeModal(); });
+  }
+  function confirmDialog(title, text, sub, okText, danger) {
+    return new Promise(function (resolve) {
+      openModal(
+        '<h3>' + esc(title) + '</h3>' +
+        '<p class="confirm-text">' + esc(text) + '</p>' +
+        (sub ? '<p class="confirm-sub">' + esc(sub) + '</p>' : '') +
+        '<div class="modal-actions"><button class="btn btn-sm" type="button" data-res="0">取消</button>' +
+        '<button class="btn btn-sm ' + (danger ? 'btn-danger' : 'btn-accent') + '" type="button" data-res="1">' + esc(okText) + '</button></div>'
+      );
+      $('modalRoot').querySelectorAll('[data-res]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var ok = b.getAttribute('data-res') === '1';
+          closeModal();
+          resolve(ok);
+        });
+      });
+    });
+  }
+  function goalDialog(goalId) {
+    var g = goalId ? state.goals.find(function (x) { return x.id === goalId; }) : null;
+    var cur = g || { name: '', category: '学习', dueMonth: new Date().getMonth() + 1, progress: 0, note: '' };
+    var catList = Array.from(new Set(['学习', '工作', '健康', '生活', '其他'].concat(categories(), [cur.category])));
+    openModal(
+      '<h3>' + (g ? '编辑年度目标' : '新增年度目标') + '</h3>' +
+      '<form id="goalForm" class="form-grid">' +
+      '<div class="field"><label for="fName">目标名称 *</label><input id="fName" type="text" maxlength="60" required value="' + esc(cur.name) + '" placeholder="例如：读完 12 本专业书"></div>' +
+      '<div class="field"><label for="fCat">分类</label><input id="fCat" type="text" list="catOptions" maxlength="20" value="' + esc(cur.category) + '" placeholder="选择或输入分类"><datalist id="catOptions">' +
+      catList.map(function (c) { return '<option value="' + esc(c) + '"></option>'; }).join('') + '</datalist></div>' +
+      '<div class="field"><label for="fDue">截止月份</label><select id="fDue">' +
+      MONTHS.map(function (m, i) { return '<option value="' + (i + 1) + '"' + (Number(cur.dueMonth) === i + 1 ? ' selected' : '') + '>' + m + '</option>'; }).join('') +
+      '</select></div>' +
+      '<div class="field"><label for="fProg">进度百分比（0–100）</label><div class="range-row">' +
+      '<input id="fRange" type="range" min="0" max="100" step="1" value="' + Math.round(cur.progress) + '">' +
+      '<input id="fProg" type="number" min="0" max="100" step="1" value="' + Math.round(cur.progress) + '"></div></div>' +
+      '<div class="field"><label for="fNote">备注</label><textarea id="fNote" maxlength="300" placeholder="记录关键节点、衡量标准或心得">' + esc(cur.note) + '</textarea></div>' +
+      '<div class="modal-actions"><button class="btn btn-sm" type="button" id="cancelGoal">取消</button>' +
+      '<button class="btn btn-sm btn-accent" type="submit">' + (g ? '保存修改' : '添加目标') + '</button></div>' +
+      '</form>'
+    );
+    var range = $('fRange'), num = $('fProg');
+    range.addEventListener('input', function () { num.value = range.value; });
+    num.addEventListener('input', function () {
+      if (num.value !== '') range.value = clampNum(num.value, 0, 100, 0);
+    });
+    $('cancelGoal').addEventListener('click', closeModal);
+    $('goalForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = $('fName').value.trim();
+      if (!name) { toast('请填写目标名称', true); $('fName').focus(); return; }
+      var item = {
+        id: g ? g.id : ('g-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7)),
+        name: name,
+        category: $('fCat').value.trim() || '未分类',
+        dueMonth: Math.round(clampNum($('fDue').value, 1, 12, 12)),
+        progress: clampNum($('fProg').value, 0, 100, 0),
+        note: $('fNote').value.trim()
+      };
+      if (g) {
+        var idx = state.goals.findIndex(function (x) { return x.id === g.id; });
+        if (idx >= 0) state.goals[idx] = item;
+      } else {
+        state.goals.push(item);
+      }
+      save();
+      closeModal();
+      renderGoals();
+      renderMetrics();
+      renderChart();
+      toast(g ? '目标已更新' : '目标已添加');
+    });
+    setTimeout(function () { var el = $('fName'); if (el) el.focus(); }, 30);
+  }
+
+  /* ---------- 示例数据 ---------- */
+  function fillSample() {
+    confirmDialog('填充示例数据', '示例数据将覆盖当前所有目标、12 个月明细与打卡记录，是否继续？',
+      '建议先「导出 JSON」备份现有数据。', '确认覆盖并填充', true).then(function (ok) {
+      if (!ok) return;
+      var goals = [
+        { name: '读完 12 本专业书并输出读书笔记', category: '学习', dueMonth: 12, progress: 100, note: '每月一本，笔记已归档' },
+        { name: '完成年度核心项目上线', category: '工作', dueMonth: 10, progress: 85, note: '剩余验收与文档收尾' },
+        { name: '坚持每周三次力量训练', category: '健康', dueMonth: 12, progress: 68, note: '已连续 3 个月稳定执行' },
+        { name: '累计专注 1000 小时', category: '专注', dueMonth: 12, progress: 74, note: '使用番茄钟记录' },
+        { name: '整理家庭年度收支与旅行计划', category: '生活', dueMonth: 11, progress: 40, note: '待补齐票据与预算' }
+      ].map(function (g, i) { g.id = 'sample-' + i; return g; });
+      var plans = [20, 24, 28, 30, 26, 32, 30, 28, 34, 36, 32, 38];
+      var dones = [16, 22, 25, 28, 20, 30, 27, 26, 31, 34, 29, 35];
+      var hours = [62, 70, 78, 84, 72, 90, 86, 80, 94, 98, 88, 102];
+      var checkins = [];
+      for (var d = 0; d < 9; d++) checkins.push(shiftDate(dateKey(new Date()), -d));
+      state = {
+        version: 1,
+        goals: goals,
+        months: plans.map(function (p, i) { return { plan: p, done: dones[i], hours: hours[i] }; }),
+        checkins: checkins
+      };
+      save();
+      renderAll();
+      toast('已填充示例数据');
+    });
+  }
+
+  /* ---------- 导入导出 ---------- */
+  function exportJSON() {
+    var payload = {
+      app: '年度专注与目标看板',
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      goals: state.goals,
+      months: state.months,
+      checkins: state.checkins
+    };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = '年度专注与目标看板-' + dateKey(new Date()) + '.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    toast('JSON 已导出');
+  }
+  function handleImport(file) {
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var parsed;
+      try {
+        parsed = JSON.parse(String(reader.result));
+      } catch (e) {
+        toast('导入失败：不是有效的 JSON 文件，现有数据未改动', true);
+        return;
+      }
+      if (!validState(parsed)) {
+        toast('导入失败：数据结构不符合看板格式，现有数据未改动', true);
+        return;
+      }
+      var next = normalizeState(parsed);
+      confirmDialog('确认导入恢复', '将用文件中的 ' + next.goals.length + ' 个目标、12 个月明细与 ' + next.checkins.length + ' 条打卡记录覆盖当前数据，是否继续？',
+        '现有数据会被替换，建议先导出备份。', '确认导入', true).then(function (ok) {
+        if (!ok) return;
+        state = next;
+        save();
+        renderAll();
+        toast('导入成功，数据已恢复');
+      });
+    };
+    reader.onerror = function () { toast('导入失败：文件读取出错，现有数据未改动', true); };
+    reader.readAsText(file, 'utf-8');
+  }
+
+  /* ---------- 总渲染 ---------- */
+  function renderAll() {
+    renderMetrics();
+    renderChart();
+    renderGoals();
+    renderMonths();
+    var now = new Date();
+    $('printStamp').textContent = '年度专注与目标看板 · 打印于 ' + dateKey(now) + ' · 累计专注 ' + fmtHours(totalHours()) + ' 小时';
+  }
+
+  /* ---------- 事件绑定 ---------- */
+  $('themeBtn').addEventListener('click', function () {
+    var cur = document.documentElement.getAttribute('data-theme');
+    applyTheme(cur === 'dark' ? 'light' : 'dark');
   });
-  quick.addEventListener('click', function (ev) {
-    var btn = ev.target.closest('button[data-fill]');
+  $('printBtn').addEventListener('click', function () {
+    $('printStamp').textContent = '年度专注与目标看板 · 打印于 ' + dateKey(new Date()) + ' · 累计专注 ' + fmtHours(totalHours()) + ' 小时';
+    window.print();
+  });
+  $('checkinBtn').addEventListener('click', function () {
+    var today = dateKey(new Date());
+    if (state.checkins.indexOf(today) >= 0) return;
+    state.checkins.push(today);
+    state.checkins.sort();
+    save();
+    renderMetrics();
+    toast('打卡成功！已连续 ' + streakDays() + ' 天');
+  });
+  $('addGoalBtn').addEventListener('click', function () { goalDialog(null); });
+  $('addGoalTopBtn').addEventListener('click', function () { goalDialog(null); });
+  $('sampleBtn').addEventListener('click', fillSample);
+  $('exportBtn').addEventListener('click', exportJSON);
+  $('importBtn').addEventListener('click', function () { $('importFile').value = ''; $('importFile').click(); });
+  $('importFile').addEventListener('change', function (e) { handleImport(e.target.files && e.target.files[0]); });
+  $('filterCat').addEventListener('change', renderGoals);
+  $('sortProgress').addEventListener('change', renderGoals);
+
+  $('goalList').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-act]');
     if (!btn) return;
-    var v = btn.getAttribute('data-fill');
-    if (v === 'today') fillToday();
-    else input.value = v;
-    query(input.value);
-    input.blur();
+    var act = btn.getAttribute('data-act');
+    if (act === 'add') { goalDialog(null); return; }
+    var id = btn.getAttribute('data-id');
+    if (act === 'edit') { goalDialog(id); return; }
+    if (act === 'del') {
+      var g = state.goals.find(function (x) { return x.id === id; });
+      if (!g) return;
+      confirmDialog('删除目标', '确定要删除「' + g.name + '」吗？', '删除后不可恢复，如需留存请先导出 JSON。', '确认删除', true).then(function (ok) {
+        if (!ok) return;
+        state.goals = state.goals.filter(function (x) { return x.id !== id; });
+        save();
+        renderGoals();
+        renderMetrics();
+        renderChart();
+        toast('目标已删除');
+      });
+    }
   });
 
-  fillToday();
-  query(input.value);
+  $('monthBody').addEventListener('input', function (e) {
+    var inp = e.target;
+    if (!inp || !inp.matches('input[data-field]')) return;
+    var i = Number(inp.getAttribute('data-i'));
+    var field = inp.getAttribute('data-field');
+    if (!state.months[i]) return;
+    var v = inp.value === '' ? 0 : clampNum(inp.value, 0, 1e7, 0);
+    state.months[i][field] = field === 'hours' ? Math.round(v * 10) / 10 : Math.round(v);
+    var rate = monthRate(state.months[i]);
+    var cell = inp.closest('tr').querySelector('.rate-cell');
+    if (cell) {
+      cell.querySelector('.rate-text').textContent = Math.round(rate) + '%';
+      cell.querySelector('.mini-bar i').style.width = Math.min(rate, 100) + '%';
+    }
+    refreshOverview();
+  });
+  $('monthBody').addEventListener('blur', function (e) {
+    var inp = e.target;
+    if (!inp || !inp.matches('input[data-field]')) return;
+    inp.value = state.months[Number(inp.getAttribute('data-i'))][inp.getAttribute('data-field')];
+  }, true);
 
-  // 支持 ?d=YYYY-MM-DD 直接打开查询结果，便于核对与分享
-  var paramD = new URLSearchParams(window.location.search).get('d');
-  if (paramD) { input.value = paramD; query(paramD); }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeModal();
+  });
 
-  // 布局自检标记（不影响页面正常使用）
-  document.body.setAttribute('data-check',
-    'vw=' + window.innerWidth + ',sw=' + document.documentElement.scrollWidth +
-    ',btnH=' + Math.round(button.getBoundingClientRect().height) +
-    ',chipH=' + Math.round(quick.querySelector('.chip').getBoundingClientRect().height));
+  renderAll();
 })();
 </script>
 </body>
