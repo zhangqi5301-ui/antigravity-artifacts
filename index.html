@@ -2,523 +2,516 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#fff6ea">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>今天吃什么 · 随机抽取器</title>
 <style>
   :root {
-    --bg-top: #fff8ee;
-    --bg-bottom: #ffe9d2;
-    --ink: #4a2c1d;
-    --ink-soft: #8b6a55;
-    --card: #fffdf9;
-    --accent: #ff6238;
-    --accent-2: #ff3f5a;
-    --line: #f3dfc8;
-    --chip: #fff1de;
+    --bg1: #fff8ef;
+    --bg2: #ffe7cf;
+    --accent: #f26430;
+    --accent2: #ff9a44;
+    --ink: #35261c;
+    --muted: #8a7465;
+    --card: #ffffff;
+    --line: #f2e2d2;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body { margin: 0; padding: 0; min-height: 100%; }
+  html, body { margin: 0; padding: 0; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-    color: var(--ink);
-    background:
-      radial-gradient(circle at 12% 8%, rgba(255, 196, 128, .35), transparent 42%),
-      radial-gradient(circle at 90% 30%, rgba(255, 138, 101, .22), transparent 40%),
-      linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
-    background-attachment: fixed;
     min-height: 100vh;
+    background: linear-gradient(170deg, var(--bg1) 0%, var(--bg2) 100%);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+    display: flex;
+    justify-content: center;
   }
   .app {
-    max-width: 460px;
-    margin: 0 auto;
-    padding: calc(22px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom));
+    width: 100%;
+    max-width: 480px;
+    padding: 24px 18px 40px;
     display: flex;
     flex-direction: column;
     align-items: center;
   }
-  header { text-align: center; margin-bottom: 16px; }
+  header { text-align: center; margin-bottom: 18px; }
   .kicker {
-    display: inline-block;
-    font-size: 11px;
-    letter-spacing: .16em;
+    font-size: 12px;
+    letter-spacing: 3px;
     color: var(--accent);
-    background: #fff0e2;
-    border: 1px solid #ffd8bc;
-    border-radius: 999px;
-    padding: 4px 12px;
-    margin-bottom: 10px;
-    font-weight: 600;
+    font-weight: 700;
   }
   h1 {
-    margin: 0;
+    margin: 6px 0 4px;
     font-size: 30px;
-    line-height: 1.2;
-    letter-spacing: .04em;
+    letter-spacing: 1px;
     font-weight: 800;
   }
-  h1 span {
-    background: linear-gradient(180deg, transparent 62%, #ffd0a8 62%);
-    padding: 0 2px;
-  }
-  .subtitle { margin: 7px 0 0; font-size: 13px; color: var(--ink-soft); }
+  .sub { margin: 0; font-size: 13px; color: var(--muted); }
 
-  .tabs {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
+  .cats {
     width: 100%;
-    margin-bottom: 18px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 4px 2px 10px;
+    scrollbar-width: none;
   }
-  .tab {
-    appearance: none;
+  .cats::-webkit-scrollbar { display: none; }
+  .cat {
+    flex: 0 0 auto;
     border: 1px solid var(--line);
-    background: rgba(255, 253, 249, .85);
-    color: var(--ink-soft);
-    font: 600 13px/1 inherit;
-    padding: 9px 14px;
-    min-height: 36px;
+    background: rgba(255,255,255,.75);
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 14px;
     border-radius: 999px;
     cursor: pointer;
-    transition: background .18s, color .18s, border-color .18s, transform .12s;
-    touch-action: manipulation;
+    transition: all .18s ease;
   }
-  .tab:active { transform: scale(.95); }
-  .tab.active {
+  .cat.active {
     background: var(--ink);
     border-color: var(--ink);
-    color: #fffaf2;
-    box-shadow: 0 4px 12px rgba(74, 44, 29, .18);
+    color: #fff;
   }
 
-  .stage {
-    position: relative;
+  .draw-wrap {
     width: 100%;
-    min-height: 196px;
-    background: var(--card);
-    border: 1px solid #f7e4cc;
-    border-radius: 26px;
-    box-shadow: 0 14px 36px rgba(168, 92, 45, .10), 0 2px 6px rgba(168, 92, 45, .05);
-    padding: 22px 18px 20px;
     display: flex;
-    flex-direction: column;
-    align-items: center;
     justify-content: center;
-    text-align: center;
-    overflow: hidden;
+    margin: 6px 0 20px;
   }
-  .stage::before {
-    content: "";
-    position: absolute;
-    width: 220px;
-    height: 220px;
+  #drawBtn {
+    width: 158px;
+    height: 158px;
+    border: none;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(255, 198, 138, .24), transparent 68%);
-    top: -110px;
-    right: -70px;
-    pointer-events: none;
-  }
-  .cat-tag {
-    display: none;
-    font-size: 12px;
-    font-weight: 700;
-    color: #c94e1f;
-    background: #fff0df;
-    border-radius: 999px;
-    padding: 5px 13px;
-    margin-bottom: 14px;
-  }
-  .cat-tag.show { display: inline-block; }
-  .dish {
-    margin: 0;
-    font-size: clamp(28px, 8.2vw, 40px);
+    background: linear-gradient(145deg, var(--accent2), var(--accent));
+    color: #fff;
+    font-size: 26px;
     font-weight: 800;
-    line-height: 1.28;
-    letter-spacing: .02em;
-    word-break: break-all;
-    min-height: 1.28em;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    letter-spacing: 2px;
+    box-shadow: 0 12px 28px rgba(242,100,48,.32), inset 0 2px 6px rgba(255,255,255,.35);
+    cursor: pointer;
+    transition: transform .12s ease, box-shadow .12s ease;
   }
-  .dish.placeholder { font-size: 22px; color: #b39076; font-weight: 600; }
-  .dish.rolling { color: var(--accent); }
-  .line {
-    margin: 14px 0 0;
-    font-size: 13px;
-    line-height: 1.6;
-    color: var(--ink-soft);
-    max-width: 300px;
-    min-height: 2em;
+  #drawBtn:active {
+    transform: scale(.94);
+    box-shadow: 0 5px 14px rgba(242,100,48,.28);
   }
-  .line.pop { animation: pop .32s ease-out; }
+  #drawBtn.spin { animation: pop .35s ease; }
   @keyframes pop {
-    from { opacity: 0; transform: translateY(6px); }
+    0% { transform: scale(1); }
+    45% { transform: scale(1.08) rotate(-4deg); }
+    100% { transform: scale(1); }
+  }
+  .count {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: -10px;
+    margin-bottom: 16px;
+  }
+
+  .card {
+    width: 100%;
+    background: var(--card);
+    border-radius: 20px;
+    border: 1px solid var(--line);
+    box-shadow: 0 8px 26px rgba(120,74,40,.08);
+    padding: 20px 18px 22px;
+    display: none;
+  }
+  .card.show { display: block; animation: rise .28s ease; }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(10px); }
     to { opacity: 1; transform: translateY(0); }
   }
-
-  .draw-btn {
-    appearance: none;
-    width: 100%;
-    max-width: 340px;
-    min-height: 78px;
-    margin: 20px 0 22px;
-    border: none;
-    border-radius: 24px;
-    background: linear-gradient(135deg, #ff8a3d 0%, var(--accent) 52%, var(--accent-2) 100%);
-    color: #fff;
-    font: 800 25px/1 inherit;
-    letter-spacing: .08em;
-    cursor: pointer;
-    box-shadow: 0 12px 26px rgba(255, 79, 71, .34), inset 0 1px 0 rgba(255, 255, 255, .35);
-    transition: transform .12s ease, box-shadow .12s ease;
-    touch-action: manipulation;
-  }
-  .draw-btn:active, .draw-btn.pressed {
-    transform: translateY(3px) scale(.985);
-    box-shadow: 0 6px 14px rgba(255, 79, 71, .28), inset 0 1px 0 rgba(255, 255, 255, .3);
-  }
-  .draw-btn.busy { opacity: .92; }
-
-  .history {
-    width: 100%;
-    background: rgba(255, 253, 249, .72);
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    padding: 14px 16px;
-  }
-  .history h2 {
-    margin: 0 0 10px;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--ink-soft);
-    letter-spacing: .06em;
-    display: flex;
-    align-items: center;
-    gap: 7px;
-  }
-  .history h2::before {
-    content: "";
-    width: 4px;
-    height: 14px;
-    border-radius: 2px;
-    background: var(--accent);
-  }
-  .history ul { list-style: none; margin: 0; padding: 0; }
-  .history li {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 9px 0;
-    border-top: 1px dashed #f0dcc5;
-    font-size: 14px;
-  }
-  .history li:first-child { border-top: none; }
-  .h-name { font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .h-cat {
-    flex: none;
+  .badge {
+    display: inline-block;
     font-size: 11px;
-    color: #b4693c;
-    background: var(--chip);
+    font-weight: 700;
+    color: var(--accent);
+    background: #fff0e5;
+    padding: 4px 10px;
     border-radius: 999px;
-    padding: 3px 9px;
+    margin-bottom: 8px;
   }
-  .empty-hint { margin: 0; font-size: 12px; color: #b99b84; padding: 4px 0; }
-
-  #confetti {
-    position: fixed;
-    inset: 0;
+  .dish {
+    margin: 0 0 16px;
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+  .sec-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--ink);
+    margin: 0 0 8px;
+    padding-left: 9px;
+    border-left: 3px solid var(--accent);
+  }
+  .ingredients {
+    font-size: 14px;
+    line-height: 1.75;
+    color: #5a4638;
+    margin: 0 0 18px;
+    background: #fffaf4;
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  ol.steps {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #4a382b;
+  }
+  ol.steps li { margin-bottom: 7px; }
+  ol.steps li::marker { color: var(--accent); font-weight: 800; }
+  .empty {
     width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 10;
+    text-align: center;
+    font-size: 14px;
+    color: var(--muted);
+    padding: 26px 10px;
+    background: rgba(255,255,255,.55);
+    border: 1px dashed #e9d5c2;
+    border-radius: 18px;
   }
-  @media (max-height: 700px) {
-    .app { padding-top: calc(14px + env(safe-area-inset-top)); }
-    header { margin-bottom: 12px; }
-    .tabs { margin-bottom: 12px; }
-    .stage { min-height: 172px; padding: 16px; }
-    .draw-btn { margin: 14px 0 16px; min-height: 70px; }
+  footer {
+    margin-top: 22px;
+    font-size: 11px;
+    color: #a48f7e;
+    text-align: center;
   }
 </style>
 </head>
 <body>
-<canvas id="confetti" aria-hidden="true"></canvas>
-<main class="app">
+<div class="app">
   <header>
-    <div class="kicker">46 道菜 · 选择困难终结器</div>
-    <h1>今天<span>吃什么</span></h1>
-    <p class="subtitle">别纠结了，交给随机来定</p>
+    <div class="kicker">MENU PICKER</div>
+    <h1>今天吃什么</h1>
+    <p class="sub">46 道菜 · 主要食材与做法一次给全</p>
   </header>
 
-  <nav class="tabs" id="tabs" aria-label="菜品分类">
-    <button class="tab active" type="button" data-cat="全部" aria-pressed="true">全部</button>
-    <button class="tab" type="button" data-cat="家常菜" aria-pressed="false">家常菜</button>
-    <button class="tab" type="button" data-cat="面食" aria-pressed="false">面食</button>
-    <button class="tab" type="button" data-cat="火锅烧烤" aria-pressed="false">火锅烧烤</button>
-    <button class="tab" type="button" data-cat="快餐小吃" aria-pressed="false">快餐小吃</button>
-    <button class="tab" type="button" data-cat="轻食" aria-pressed="false">轻食</button>
-  </nav>
+  <div class="cats" id="cats"></div>
 
-  <section class="stage" aria-live="polite" aria-atomic="true">
-    <div class="cat-tag" id="catTag"></div>
-    <h2 class="dish placeholder" id="dish">点一下，开饭有答案</h2>
-    <p class="line" id="line">选个分类，或者直接全部混抽</p>
+  <div class="draw-wrap">
+    <button id="drawBtn" type="button">抽一下</button>
+  </div>
+  <div class="count" id="count">内置 46 道菜 · 连续两次不重复</div>
+
+  <div class="empty" id="empty">点上方「抽一下」，马上决定今天吃什么</div>
+
+  <section class="card" id="card" aria-live="polite">
+    <span class="badge" id="badge"></span>
+    <h2 class="dish" id="dish"></h2>
+    <div class="sec-title">主要食材</div>
+    <p class="ingredients" id="ingredients"></p>
+    <div class="sec-title">制作步骤</div>
+    <ol class="steps" id="steps"></ol>
   </section>
 
-  <button class="draw-btn" id="drawBtn" type="button">抽一下</button>
-
-  <section class="history">
-    <h2>最近抽到</h2>
-    <ul id="historyList"></ul>
-    <p class="empty-hint" id="emptyHint">还没有抽过，先来一下吧</p>
-  </section>
-</main>
+  <footer>家常菜 · 面食 · 火锅烧烤 · 快餐小吃 · 轻食</footer>
+</div>
 
 <script>
-(function () {
-  'use strict';
+const DISHES = [
+  {cat:"家常菜", name:"番茄炒蛋", ing:"番茄 2 个、鸡蛋 3 个、葱花、盐、白糖、食用油", steps:[
+    "番茄洗净切块，鸡蛋加少许盐打散备用。",
+    "热锅倒油，倒入蛋液炒至凝固后盛出。",
+    "锅中留底油下番茄块翻炒出汁，加少许白糖和盐调味。",
+    "倒回炒好的鸡蛋翻匀，撒葱花出锅。"]},
+  {cat:"家常菜", name:"红烧肉", ing:"五花肉 500 克、冰糖、生抽、老抽、料酒、姜片、八角、葱段", steps:[
+    "五花肉切方块，冷水下锅加姜片、料酒焯水，捞出洗净沥干。",
+    "锅内少油下冰糖小火炒至枣红色，放入肉块翻炒上色。",
+    "加生抽、老抽、八角、葱姜和没过肉的热水，大火烧开转小火炖 50 分钟。",
+    "开盖大火收汁至浓稠亮泽即可装盘。"]},
+  {cat:"家常菜", name:"青椒肉丝", ing:"猪里脊 250 克、青椒 3 个、蒜末、生抽、淀粉、料酒、盐", steps:[
+    "里脊切细丝，加生抽、料酒、淀粉抓匀腌 10 分钟；青椒切丝。",
+    "热锅滑油下肉丝快速划散至变白，盛出备用。",
+    "锅中爆香蒜末，下青椒丝大火翻炒至断生。",
+    "倒回肉丝，加盐和少许生抽炒匀出锅。"]},
+  {cat:"家常菜", name:"糖醋排骨", ing:"肋排 500 克、姜片、料酒、冰糖、香醋、生抽、熟白芝麻", steps:[
+    "排骨冷水下锅加姜片、料酒焯水，捞出洗净。",
+    "碗内调汁：生抽 2 勺、香醋 3 勺、冰糖 2 勺、清水 4 勺搅匀。",
+    "锅中少油煸香排骨，倒入料汁烧开后转小火焖 30 分钟。",
+    "开盖大火收汁至均匀裹住排骨，撒白芝麻装盘。"]},
+  {cat:"家常菜", name:"宫保鸡丁", ing:"鸡腿肉 300 克、花生米、干辣椒、花椒、葱段、生抽、香醋、白糖、淀粉", steps:[
+    "鸡肉切丁加生抽、淀粉抓匀；生抽、香醋、白糖、淀粉与清水调成宫保汁。",
+    "热油把花生米炸脆捞出控油。",
+    "锅中爆香干辣椒和花椒，下鸡丁炒散至变色。",
+    "倒入宫保汁大火收浓，加葱段和花生米翻匀出锅。"]},
+  {cat:"家常菜", name:"鱼香肉丝", ing:"猪里脊 250 克、木耳、胡萝卜、青椒、泡椒、蒜末、姜末、糖醋汁", steps:[
+    "里脊切丝加盐、料酒、淀粉腌好；木耳、胡萝卜、青椒切丝。",
+    "生抽、香醋、白糖、淀粉加清水调成鱼香汁。",
+    "热锅下肉丝滑炒至发白盛出，爆香泡椒、姜末、蒜末。",
+    "下蔬菜丝炒软，倒回肉丝淋入鱼香汁大火翻匀。"]},
+  {cat:"家常菜", name:"麻婆豆腐", ing:"嫩豆腐 1 盒、牛肉末 100 克、豆瓣酱、花椒粉、蒜末、葱花、水淀粉", steps:[
+    "豆腐切小块，放淡盐水中煮 2 分钟去豆腥，捞出沥干。",
+    "热油炒散牛肉末至酥香，下豆瓣酱和蒜末炒出红油。",
+    "加半碗水烧开，轻轻推入豆腐小火煮 3 分钟。",
+    "分两次淋水淀粉勾芡，撒花椒粉和葱花出锅。"]},
+  {cat:"家常菜", name:"清蒸鲈鱼", ing:"鲈鱼 1 条、姜丝、葱丝、蒸鱼豉油、料酒、食用油", steps:[
+    "鲈鱼处理干净，两面划几刀，抹少许料酒，鱼身下垫姜片。",
+    "水开上锅大火蒸 8 分钟，关火后再虚蒸 2 分钟。",
+    "倒掉盘中汤汁，拣去姜片，铺上葱丝、姜丝。",
+    "淋蒸鱼豉油，浇一勺烧滚的热油激出香味。"]},
+  {cat:"家常菜", name:"蒜蓉西兰花", ing:"西兰花 1 颗、蒜末、盐、蚝油、食用油", steps:[
+    "西兰花掰成小朵，淡盐水浸泡后冲洗干净。",
+    "沸水加几滴油焯烫 1 分钟，捞出过凉沥干。",
+    "热锅爆香一半蒜末，倒西兰花大火翻炒。",
+    "加盐、蚝油和剩余蒜末炒匀出锅。"]},
+  {cat:"家常菜", name:"地三鲜", ing:"茄子 1 根、土豆 1 个、青椒 2 个、蒜末、生抽、蚝油、白糖、淀粉", steps:[
+    "土豆切滚刀块，茄子切块裹薄淀粉，青椒切块。",
+    "锅中多放油，分别把土豆块和茄子块炸至金黄捞出。",
+    "留底油爆香蒜末，加生抽、蚝油、白糖和少许水烧开。",
+    "倒入炸好的三样食材大火快速翻匀收汁。"]},
+  {cat:"家常菜", name:"回锅肉", ing:"五花肉 300 克、青蒜苗、豆瓣酱、甜面酱、姜片、料酒", steps:[
+    "五花肉整块冷水下锅，加姜片、料酒煮 20 分钟，晾凉切薄片。",
+    "热锅少油下肉片，煸至卷曲出油。",
+    "加豆瓣酱和甜面酱小火炒出红油、裹匀肉片。",
+    "下蒜苗段大火翻炒至断生即成。"]},
+  {cat:"家常菜", name:"可乐鸡翅", ing:"鸡中翅 10 个、可乐 1 罐、姜片、生抽、料酒、熟白芝麻", steps:[
+    "鸡翅两面划刀，冷水下锅加姜片、料酒焯水后洗净。",
+    "锅中少油把鸡翅煎至两面金黄。",
+    "倒入可乐没过鸡翅，加 1 勺生抽，大火烧开转中小火焖 15 分钟。",
+    "开盖大火收汁至浓稠，撒白芝麻装盘。"]},
+  {cat:"家常菜", name:"酸辣土豆丝", ing:"土豆 2 个、干辣椒、花椒、白醋、蒜末、盐、葱花", steps:[
+    "土豆切细丝，清水反复冲洗去淀粉，沥干水分。",
+    "热锅下花椒、干辣椒小火炸香，转大火。",
+    "倒入土豆丝快速翻炒至透亮，沿锅边淋入白醋。",
+    "加盐、蒜末炒匀，撒葱花出锅。"]},
+  {cat:"家常菜", name:"西红柿炖牛腩", ing:"牛腩 500 克、番茄 3 个、姜片、八角、生抽、盐、葱花", steps:[
+    "牛腩切块冷水焯水洗净；番茄去皮切块。",
+    "热油下番茄炒软出浓汁，放入牛腩翻炒上色。",
+    "加姜片、八角、生抽和热水没过食材，小火炖 70 分钟。",
+    "加盐调味，撒葱花即可上桌。"]},
 
-  var DISHES = [
-    { name: '番茄炒蛋', cat: '家常菜' },
-    { name: '青椒肉丝', cat: '家常菜' },
-    { name: '红烧肉', cat: '家常菜' },
-    { name: '麻婆豆腐', cat: '家常菜' },
-    { name: '可乐鸡翅', cat: '家常菜' },
-    { name: '土豆炖牛腩', cat: '家常菜' },
-    { name: '蒜蓉西兰花', cat: '家常菜' },
-    { name: '鱼香肉丝', cat: '家常菜' },
-    { name: '糖醋排骨', cat: '家常菜' },
-    { name: '清蒸鲈鱼', cat: '家常菜' },
-    { name: '兰州牛肉面', cat: '面食' },
-    { name: '番茄鸡蛋面', cat: '面食' },
-    { name: '炸酱面', cat: '面食' },
-    { name: '葱油拌面', cat: '面食' },
-    { name: '酸辣粉', cat: '面食' },
-    { name: '牛肉拉面', cat: '面食' },
-    { name: '馄饨', cat: '面食' },
-    { name: '水饺', cat: '面食' },
-    { name: '热干面', cat: '面食' },
-    { name: '牛油火锅', cat: '火锅烧烤' },
-    { name: '清汤小火锅', cat: '火锅烧烤' },
-    { name: '羊肉串', cat: '火锅烧烤' },
-    { name: '烤五花肉', cat: '火锅烧烤' },
-    { name: '烤鸡翅', cat: '火锅烧烤' },
-    { name: '铁板鱿鱼', cat: '火锅烧烤' },
-    { name: '麻辣香锅', cat: '火锅烧烤' },
-    { name: '烤鱼', cat: '火锅烧烤' },
-    { name: '韩式烤肉', cat: '火锅烧烤' },
-    { name: '黄焖鸡米饭', cat: '快餐小吃' },
-    { name: '沙县小吃拌面扁食', cat: '快餐小吃' },
-    { name: '兰州炒饭', cat: '快餐小吃' },
-    { name: '汉堡套餐', cat: '快餐小吃' },
-    { name: '炸鸡套餐', cat: '快餐小吃' },
-    { name: '螺蛳粉', cat: '快餐小吃' },
-    { name: '煲仔饭', cat: '快餐小吃' },
-    { name: '盖浇饭', cat: '快餐小吃' },
-    { name: '手抓饼', cat: '快餐小吃' },
-    { name: '麻辣烫', cat: '快餐小吃' },
-    { name: '鸡胸肉沙拉', cat: '轻食' },
-    { name: '牛油果吐司', cat: '轻食' },
-    { name: '杂粮饭便当', cat: '轻食' },
-    { name: '蔬菜卷饼', cat: '轻食' },
-    { name: '菌菇汤配全麦包', cat: '轻食' },
-    { name: '三文鱼糙米饭', cat: '轻食' },
-    { name: '凉拌时蔬碗', cat: '轻食' },
-    { name: '酸奶水果燕麦碗', cat: '轻食' }
-  ];
+  {cat:"面食", name:"葱油拌面", ing:"细面条 200 克、小葱 1 把、生抽、老抽、白糖、食用油", steps:[
+    "小葱切长段，冷油下锅小火慢炸至焦黄酥脆，捞出葱段留葱油。",
+    "葱油中加生抽、老抽、白糖，小火煮开成酱汁。",
+    "面条沸水煮熟，捞出沥干水分。",
+    "趁热淋上葱油酱汁，铺炸好的葱段拌匀。"]},
+  {cat:"面食", name:"炸酱面", ing:"手擀面 200 克、五花肉末 150 克、黄瓜丝、豆芽、黄豆酱、甜面酱、葱姜末", steps:[
+    "锅中少油下肉末煸至出油变白，加葱姜末炒香。",
+    "放黄豆酱与甜面酱小火慢炒约 10 分钟，加少许水熬成浓稠炸酱。",
+    "面条煮熟过凉水，码上黄瓜丝和焯好的豆芽。",
+    "浇上炸酱拌开即可食用。"]},
+  {cat:"面食", name:"牛肉拉面", ing:"拉面 200 克、熟牛肉片、牛肉汤、白萝卜片、香菜、蒜苗、辣油", steps:[
+    "牛肉汤加清水烧开，下萝卜片煮软，加盐调味。",
+    "另起锅沸水把拉面煮至筋道，捞出盛入碗中。",
+    "浇上滚烫的牛肉汤，铺牛肉片和萝卜片。",
+    "撒香菜、蒜苗，按口味淋辣油。"]},
+  {cat:"面食", name:"猪肉白菜饺子", ing:"饺子皮、猪肉末 300 克、白菜、葱姜末、生抽、香油、盐", steps:[
+    "白菜剁碎加少许盐杀水，挤干后与肉末、葱姜末、生抽、香油、盐搅匀上劲。",
+    "取饺子皮放馅，对折捏紧封口。",
+    "水开下饺子，轻推防粘，中途点两次凉水。",
+    "煮至皮透馅熟捞出，蘸醋食用。"]},
+  {cat:"面食", name:"番茄鸡蛋打卤面", ing:"面条 200 克、番茄 2 个、鸡蛋 2 个、木耳、黄花菜、生抽、水淀粉", steps:[
+    "番茄切块，鸡蛋打散炒成蛋花盛出；木耳、黄花菜泡发切碎。",
+    "锅中下番茄炒出汁，加木耳、黄花菜和两碗水煮开。",
+    "淋水淀粉勾薄芡，倒回蛋花并加生抽调味。",
+    "面条煮熟捞入碗中，浇上卤汁拌匀。"]},
 
-  var LINES = [
-    '就它了，今天的胃由这道菜承包！',
-    '缘分抽到这一口，别犹豫，去吃！',
-    '这道菜命中你的午餐/晚餐，开饭啦。',
-    '随机结果：今日份快乐已上桌，请查收。',
-    '不用纠结了，老天爷替你选好了。'
-  ];
+  {cat:"火锅烧烤", name:"牛油火锅", ing:"牛油火锅底料、牛油、干辣椒、花椒、姜片、蒜瓣、毛肚、肥牛、鸭血、时蔬", steps:[
+    "锅内放牛油小火化开，下姜片、蒜瓣、干辣椒、花椒炒香。",
+    "加入牛油火锅底料炒化，倒入清水或骨汤煮开成红汤。",
+    "毛肚、肥牛、鸭血、时蔬分别洗净装盘备用。",
+    "汤沸后先涮耐煮食材，毛肚七上八下即熟，配香油蒜泥蘸料。"]},
+  {cat:"火锅烧烤", name:"清汤菌菇火锅", ing:"各类菌菇、鸡汤、姜片、枸杞、红枣、豆腐、青菜、盐", steps:[
+    "菌菇洗净切片，部分提前干煸出香。",
+    "锅中倒入鸡汤，加姜片、红枣、枸杞煮开。",
+    "下菌菇小火煮 10 分钟吊出鲜味，加盐调味。",
+    "依次涮豆腐、青菜与剩余菌菇，先喝汤再吃菜。"]},
+  {cat:"火锅烧烤", name:"番茄火锅", ing:"番茄 4 个、番茄酱、洋葱、黄油、清水、肥牛、虾滑、玉米、面条", steps:[
+    "番茄去皮切块，洋葱切丁。",
+    "锅中融化黄油炒香洋葱，下番茄块与番茄酱炒成浓泥。",
+    "加清水煮开，用盐和少许白糖调出酸甜味。",
+    "先下玉米煮软，再涮肥牛、虾滑，最后下面条收尾。"]},
+  {cat:"火锅烧烤", name:"鸳鸯火锅", ing:"鸳鸯锅底、红汤底料、清汤骨汤、姜片、葱段、毛肚、虾、蔬菜", steps:[
+    "红汤一侧用牛油炒香底料加汤煮开。",
+    "清汤一侧倒入骨汤，加姜片、葱段煮开。",
+    "两边同时转小火保持微沸。",
+    "辣锅涮毛肚、鸭肠，清汤锅涮虾与菌菇蔬菜，配两套蘸料交替取食。"]},
+  {cat:"火锅烧烤", name:"麻辣香锅", ing:"虾、五花肉片、藕片、土豆片、西兰花、豆皮、麻辣香锅底料、干辣椒、蒜", steps:[
+    "藕片、土豆片、西兰花分别焯至断生，虾开背去虾线。",
+    "热油先把五花肉片煸香，下虾炒至变红。",
+    "加麻辣香锅底料、干辣椒、蒜瓣炒出香味。",
+    "倒入全部配菜大火翻匀，撒熟芝麻出锅。"]},
+  {cat:"火锅烧烤", name:"炭火烤肉", ing:"五花肉片、牛肋条、生菜、蒜片、烤肉酱、洋葱、辣椒面", steps:[
+    "五花肉与牛肋条加生抽、蒜末、烤肉酱腌 30 分钟。",
+    "炭火烧至表面泛白，烤网刷一层薄油。",
+    "先烤五花肉至滋滋出油、边缘微焦，再烤牛肋条。",
+    "用生菜包肉，加蒜片与辣椒面一同入口。"]},
+  {cat:"火锅烧烤", name:"韩式烤肉", ing:"韩式五花肉、泡菜、生菜、蒜片、青阳椒、韩式烤肉酱、熟芝麻", steps:[
+    "五花肉切厚片，用烤肉酱、蒜末、芝麻腌 20 分钟。",
+    "烤盘烧热刷油，放肉片两面煎至焦香后剪成小块。",
+    "把泡菜和青阳椒放在烤盘边缘烤热。",
+    "生菜包肉，配泡菜与蒜片一起食用。"]},
+  {cat:"火锅烧烤", name:"烤羊肉串", ing:"羊腿肉、羊肥油、洋葱、孜然粉、辣椒面、盐、竹签", steps:[
+    "羊肉切 2 厘米方块，与肥油、洋葱丝、盐抓匀腌 1 小时。",
+    "肥瘦相间穿串，竹签提前泡水防烤焦。",
+    "炭火旺火烤制约 8 分钟，边烤边翻至表面焦黄。",
+    "撒孜然粉和辣椒面，再烤半分钟即可。"]},
+  {cat:"火锅烧烤", name:"烤鱼", ing:"鲈鱼或草鱼 1 条、豆芽、藕片、土豆、豆瓣酱、干辣椒、花椒、香菜", steps:[
+    "鱼处理干净划刀，抹盐和料酒腌 20 分钟，烤至两面微焦。",
+    "豆芽、藕片、土豆焯水后铺在烤盘底层，放上烤鱼。",
+    "热油炒香豆瓣酱、干辣椒、花椒，加水煮开淋在鱼身上。",
+    "撒香菜，点火边加热边吃。"]},
 
-  var tabs = document.getElementById('tabs');
-  var catTag = document.getElementById('catTag');
-  var dishEl = document.getElementById('dish');
-  var lineEl = document.getElementById('line');
-  var drawBtn = document.getElementById('drawBtn');
-  var historyList = document.getElementById('historyList');
-  var emptyHint = document.getElementById('emptyHint');
+  {cat:"快餐小吃", name:"黄焖鸡米饭", ing:"鸡腿肉、香菇、青椒、土豆、姜片、黄焖酱、米饭", steps:[
+    "鸡腿切块焯水洗净，香菇切片，土豆切滚刀块。",
+    "热锅炒香姜片，下鸡块翻炒，加黄焖酱炒匀上色。",
+    "放香菇、土豆和适量清水，小火焖 20 分钟至软烂。",
+    "加青椒再焖 2 分钟，连汤浇在米饭上。"]},
+  {cat:"快餐小吃", name:"麻辣烫", ing:"麻辣烫底料、骨汤或牛奶、丸子、豆制品、青菜、粉丝、蒜泥、芝麻酱", steps:[
+    "锅中加清水与底料煮开，可加少许牛奶让汤更醇厚。",
+    "耐煮的丸子、豆制品先下锅，再下青菜与泡软的粉丝。",
+    "煮熟后捞出装碗，浇上原汤。",
+    "按口味加蒜泥、芝麻酱、香油和辣椒油拌匀。"]},
+  {cat:"快餐小吃", name:"螺蛳粉", ing:"螺蛳粉米粉、螺蛳汤包、酸笋、腐竹、花生、木耳、青菜、辣油", steps:[
+    "米粉冷水泡软，再入沸水煮至爽滑后捞出。",
+    "锅中加清水与螺蛳汤包煮开，放入酸笋、木耳、腐竹。",
+    "下青菜烫熟，连汤倒入米粉碗中。",
+    "铺上花生和酸笋，淋辣油拌匀即可。"]},
+  {cat:"快餐小吃", name:"煎饼果子", ing:"绿豆面、鸡蛋、薄脆、生菜、火腿肠、甜面酱、葱花、香菜", steps:[
+    "绿豆面加清水调成可流动的稀面糊。",
+    "平底锅刷薄油，摊一层面糊，磕入鸡蛋摊开。",
+    "蛋液凝固后翻面，刷甜面酱，铺薄脆、生菜和火腿肠。",
+    "撒葱花、香菜，折叠卷起趁热吃。"]},
+  {cat:"快餐小吃", name:"肉夹馍", ing:"五花肉、面粉、酵母、青椒、香菜、八角、生抽、老抽", steps:[
+    "面粉加酵母与温水揉团发酵，分剂擀成圆饼，平底锅烙至金黄鼓起。",
+    "五花肉加八角、生抽、老抽小火卤 90 分钟至软烂。",
+    "取适量肉与青椒、香菜一起剁碎，浇一勺卤汁拌匀。",
+    "白吉馍剖开，塞满肉馅即可。"]},
+  {cat:"快餐小吃", name:"肠粉", ing:"粘米粉、澄面、鸡蛋、虾仁、生菜、生抽、蚝油、熟芝麻", steps:[
+    "粘米粉与澄面约 3:1 加水调成米浆，静置 30 分钟。",
+    "蒸盘刷油，舀入米浆，铺虾仁、鸡蛋液与生菜。",
+    "水开上锅大火蒸 2 分钟，用刮板卷起装盘。",
+    "淋生抽、蚝油调成的酱汁，撒熟芝麻。"]},
+  {cat:"快餐小吃", name:"煲仔饭", ing:"大米、腊肠、腊肉、青菜、鸡蛋、姜丝、生抽、蚝油、白糖", steps:[
+    "大米洗净泡 30 分钟，砂锅刷油加米与约 1.2 倍清水，大火烧开转小火。",
+    "米面收水时铺腊肠、腊肉片和姜丝，沿锅边淋少许油，小火焖 8 分钟。",
+    "打一个鸡蛋、放焯好的青菜再焖 2 分钟。",
+    "淋生抽蚝油白糖调成的酱汁，拌匀并刮取锅巴。"]},
+  {cat:"快餐小吃", name:"蛋炒饭", ing:"隔夜米饭、鸡蛋 2 个、火腿丁、青豆玉米粒、葱花、盐、生抽", steps:[
+    "鸡蛋打散炒成碎块盛出备用。",
+    "锅中下火腿丁、青豆玉米粒炒熟。",
+    "倒入隔夜饭压散，大火翻炒至粒粒分明。",
+    "加盐、少许生抽和炒好的鸡蛋翻匀，撒葱花出锅。"]},
+  {cat:"快餐小吃", name:"炸鸡排", ing:"鸡胸肉、鸡蛋、面包糠、面粉、盐、黑胡椒、料酒、生抽", steps:[
+    "鸡胸肉片薄，用刀背拍松，加盐、黑胡椒、料酒、生抽腌 30 分钟。",
+    "依次裹面粉、蛋液、面包糠并轻轻压实。",
+    "油温六成热下锅，中小火炸约 3 分钟至金黄捞出。",
+    "升高油温复炸 30 秒，切条撒辣椒粉食用。"]},
+  {cat:"快餐小吃", name:"关东煮", ing:"昆布、柴鱼片、白萝卜、鸡蛋、鱼丸、魔芋、豆腐、生抽、味淋", steps:[
+    "昆布冷水泡发后小火煮出鲜味，加柴鱼片煮 2 分钟滤出高汤。",
+    "高汤中加生抽、味淋和少许盐调味。",
+    "白萝卜切厚块先煮 20 分钟至透明，再下鸡蛋、鱼丸、魔芋和豆腐。",
+    "小火保持微沸，蘸黄芥末或直接喝汤食用。"]},
 
-  var activeCat = '全部';
-  var lastDishName = null;
-  var lastLine = null;
-  var history = [];
-  var rolling = false;
-  var rollInterval = null;
-  var finishTimer = null;
+  {cat:"轻食", name:"鸡胸肉沙拉", ing:"鸡胸肉 150 克、混合生菜、圣女果、黄瓜、橄榄油、柠檬汁、黑胡椒", steps:[
+    "鸡胸肉用盐、黑胡椒、柠檬汁腌 15 分钟，平底锅少油煎熟切条。",
+    "生菜洗净沥干，圣女果对半切，黄瓜切片。",
+    "橄榄油、柠檬汁加少许盐调成油醋汁。",
+    "蔬菜与油醋汁拌匀，铺上鸡胸肉条即可。"]},
+  {cat:"轻食", name:"牛油果藜麦碗", ing:"藜麦 80 克、牛油果 1 个、玉米粒、黑豆、紫甘蓝、虾仁、柠檬汁", steps:[
+    "藜麦洗净加两倍水煮 15 分钟至透明，关火焖 5 分钟放凉。",
+    "虾仁焯熟，牛油果切片，紫甘蓝切细丝。",
+    "藜麦铺底，分区摆上牛油果、玉米、黑豆、紫甘蓝与虾仁。",
+    "淋柠檬汁与少许橄榄油拌食。"]},
+  {cat:"轻食", name:"三文鱼藜麦沙拉", ing:"三文鱼 150 克、藜麦、芦笋、芝麻菜、柠檬、橄榄油、黑胡椒", steps:[
+    "藜麦煮熟放凉，芦笋焯水后切段。",
+    "三文鱼撒盐和黑胡椒，平底锅每面煎约 2 分钟至熟，切块。",
+    "芝麻菜与藜麦、芦笋轻轻拌匀，铺上三文鱼。",
+    "挤柠檬汁、淋橄榄油调味。"]},
+  {cat:"轻食", name:"全麦鸡肉卷", ing:"全麦卷饼 1 张、鸡胸肉、生菜、番茄、黄瓜、无糖酸奶、黑胡椒", steps:[
+    "鸡胸肉煎熟切条，撒盐和黑胡椒调味。",
+    "生菜、番茄、黄瓜切丝切片。",
+    "全麦卷饼干锅或微波加热约 20 秒变软。",
+    "抹一层无糖酸奶，铺蔬菜与鸡肉，卷紧后对切。"]},
+  {cat:"轻食", name:"希腊酸奶水果杯", ing:"无糖希腊酸奶 200 克、蓝莓、草莓、香蕉、燕麦片、奇亚籽、蜂蜜", steps:[
+    "草莓、香蕉切块，蓝莓洗净沥干。",
+    "杯底铺一层燕麦片与奇亚籽。",
+    "倒入希腊酸奶，再分层铺上各类水果。",
+    "顶部撒少许燕麦，按口味淋少量蜂蜜，冷藏 10 分钟风味更佳。"]},
+  {cat:"轻食", name:"燕麦牛奶碗", ing:"即食燕麦 50 克、低脂牛奶 250 毫升、香蕉、坚果碎、奇亚籽、肉桂粉", steps:[
+    "燕麦与牛奶入碗，小火煮 3 分钟至浓稠（或微波加热 2 分钟）。",
+    "香蕉切片铺在燕麦上。",
+    "撒坚果碎和奇亚籽。",
+    "可加几滴蜂蜜，再撒少许肉桂粉，温热或放凉食用。"]},
+  {cat:"轻食", name:"蔬菜鸡蛋卷饼", ing:"鸡蛋 2 个、菠菜、彩椒、全麦饼、低脂奶酪、盐、黑胡椒", steps:[
+    "菠菜焯水挤干切碎，彩椒切细丁。",
+    "鸡蛋打散加盐、黑胡椒，拌入菠菜与彩椒。",
+    "平底锅少油摊成蛋饼，半凝固时铺奶酪片对折。",
+    "夹入加热的全麦饼卷起，对切装盘。"]},
+  {cat:"轻食", name:"低脂金枪鱼饭团", ing:"糙米饭 150 克、水浸金枪鱼罐头、黄瓜末、海苔碎、黑胡椒、生抽", steps:[
+    "金枪鱼沥干，与黄瓜末、海苔碎、黑胡椒、少许生抽拌匀。",
+    "糙米饭稍放温，分两份压成圆饼。",
+    "中间放金枪鱼馅，收口捏成三角或圆形。",
+    "外层包一圈海苔，再撒少量海苔碎即可。"]}
+];
 
-  function poolFor(cat) {
-    return cat === '全部' ? DISHES : DISHES.filter(function (d) { return d.cat === cat; });
-  }
+const CATS = ["全部", "家常菜", "面食", "火锅烧烤", "快餐小吃", "轻食"];
+let activeCat = "全部";
+let lastId = -1;
+let times = 0;
 
-  function pickDish(pool) {
-    var candidates = pool.filter(function (d) { return d.name !== lastDishName; });
-    if (!candidates.length) candidates = pool;
-    return candidates[Math.floor(Math.random() * candidates.length)];
-  }
+const catsEl = document.getElementById("cats");
+const drawBtn = document.getElementById("drawBtn");
+const cardEl = document.getElementById("card");
+const emptyEl = document.getElementById("empty");
+const badgeEl = document.getElementById("badge");
+const dishEl = document.getElementById("dish");
+const ingEl = document.getElementById("ingredients");
+const stepsEl = document.getElementById("steps");
+const countEl = document.getElementById("count");
 
-  function pickLine() {
-    var candidates = LINES.filter(function (l) { return l !== lastLine; });
-    if (!candidates.length) candidates = LINES;
-    return candidates[Math.floor(Math.random() * candidates.length)];
-  }
+CATS.forEach(function (c) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "cat" + (c === activeCat ? " active" : "");
+  b.textContent = c;
+  b.addEventListener("click", function () {
+    activeCat = c;
+    Array.prototype.forEach.call(catsEl.children, function (x) { x.classList.remove("active"); });
+    b.classList.add("active");
+    lastId = -1;
+  });
+  catsEl.appendChild(b);
+});
 
-  function renderHistory() {
-    historyList.textContent = '';
-    history.forEach(function (item) {
-      var li = document.createElement('li');
-      var name = document.createElement('span');
-      name.className = 'h-name';
-      name.textContent = item.name;
-      var cat = document.createElement('span');
-      cat.className = 'h-cat';
-      cat.textContent = item.cat;
-      li.appendChild(name);
-      li.appendChild(cat);
-      historyList.appendChild(li);
-    });
-    emptyHint.style.display = history.length ? 'none' : '';
-  }
+function draw() {
+  const pool = DISHES.map(function (d, i) { return Object.assign({ id: i }, d); })
+    .filter(function (d) { return activeCat === "全部" || d.cat === activeCat; });
+  const candidates = pool.length > 1 ? pool.filter(function (d) { return d.id !== lastId; }) : pool;
+  const pick = candidates[Math.floor(Math.random() * candidates.length)];
+  lastId = pick.id;
+  times += 1;
 
-  function stopRoll() {
-    if (rollInterval) { clearInterval(rollInterval); rollInterval = null; }
-    if (finishTimer) { clearTimeout(finishTimer); finishTimer = null; }
-    rolling = false;
-    drawBtn.classList.remove('busy');
-  }
-
-  function showResult(dish) {
-    lastDishName = dish.name;
-    lastLine = pickLine();
-    catTag.textContent = dish.cat;
-    catTag.classList.add('show');
-    dishEl.classList.remove('placeholder', 'rolling');
-    dishEl.textContent = dish.name;
-    lineEl.textContent = lastLine;
-    lineEl.classList.remove('pop');
-    void lineEl.offsetWidth;
-    lineEl.classList.add('pop');
-    drawBtn.textContent = '再抽一次';
-    history.unshift({ name: dish.name, cat: dish.cat });
-    if (history.length > 8) history.length = 8;
-    renderHistory();
-    burst();
-  }
-
-  drawBtn.addEventListener('click', function () {
-    if (rolling) return;
-    var pool = poolFor(activeCat);
-    if (!pool.length) return;
-    var target = pickDish(pool);
-    rolling = true;
-    drawBtn.classList.add('busy');
-    catTag.classList.remove('show');
-    dishEl.classList.remove('placeholder');
-    dishEl.classList.add('rolling');
-    lineEl.textContent = '正在翻菜单…';
-    if (history.length) drawBtn.textContent = '再抽一次';
-
-    rollInterval = setInterval(function () {
-      var preview = pool[Math.floor(Math.random() * pool.length)];
-      dishEl.textContent = preview.name;
-    }, 60);
-
-    finishTimer = setTimeout(function () {
-      stopRoll();
-      showResult(target);
-    }, 1000);
+  badgeEl.textContent = pick.cat;
+  dishEl.textContent = pick.name;
+  ingEl.textContent = pick.ing;
+  stepsEl.innerHTML = "";
+  pick.steps.forEach(function (s) {
+    const li = document.createElement("li");
+    li.textContent = s;
+    stepsEl.appendChild(li);
   });
 
-  tabs.addEventListener('click', function (e) {
-    var btn = e.target.closest('.tab');
-    if (!btn || btn.dataset.cat === activeCat) return;
-    stopRoll();
-    activeCat = btn.dataset.cat;
-    tabs.querySelectorAll('.tab').forEach(function (t) {
-      var on = t === btn;
-      t.classList.toggle('active', on);
-      t.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-    catTag.classList.remove('show');
-    dishEl.classList.add('placeholder');
-    dishEl.classList.remove('rolling');
-    dishEl.textContent = '点一下，开饭有答案';
-    lineEl.textContent = '当前分类：' + activeCat + '，随时开抽';
-  });
+  emptyEl.style.display = "none";
+  cardEl.classList.remove("show");
+  void cardEl.offsetWidth;
+  cardEl.classList.add("show");
+  drawBtn.classList.remove("spin");
+  void drawBtn.offsetWidth;
+  drawBtn.classList.add("spin");
+  countEl.textContent = "内置 " + DISHES.length + " 道菜 · 已抽 " + times + " 次 · 连续两次不重复";
+  cardEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
 
-  /* 轻量彩带庆祝效果 */
-  var canvas = document.getElementById('confetti');
-  var ctx = canvas.getContext('2d');
-  var pieces = [];
-  var raf = null;
-  var colors = ['#ff6238', '#ff8a3d', '#ffc857', '#ef476f', '#8ac926', '#ffb26b'];
-
-  function resize() {
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.round(window.innerWidth * dpr);
-    canvas.height = Math.round(window.innerHeight * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  window.addEventListener('resize', resize);
-  resize();
-
-  function animate() {
-    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-    pieces = pieces.filter(function (p) { return p.life > 0; });
-    pieces.forEach(function (p) {
-      p.x += p.vx;
-      p.y += p.vy;
-      p.vy += 0.22;
-      p.vx *= 0.99;
-      p.rot += p.vr;
-      p.life -= 0.018;
-      ctx.save();
-      ctx.globalAlpha = Math.max(0, p.life);
-      ctx.translate(p.x, p.y);
-      ctx.rotate(p.rot);
-      ctx.fillStyle = p.color;
-      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-      ctx.restore();
-    });
-    if (pieces.length) {
-      raf = requestAnimationFrame(animate);
-    } else {
-      raf = null;
-      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-    }
-  }
-
-  function burst() {
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var cx = window.innerWidth / 2;
-    var cy = window.innerHeight * 0.42;
-    for (var i = 0; i < 26; i++) {
-      var angle = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.35;
-      var speed = 4 + Math.random() * 5;
-      pieces.push({
-        x: cx, y: cy,
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - 2,
-        w: 5 + Math.random() * 5,
-        h: 8 + Math.random() * 6,
-        rot: Math.random() * 6.28,
-        vr: (Math.random() - 0.5) * 0.3,
-        color: colors[i % colors.length],
-        life: 1
-      });
-    }
-    if (!raf) raf = requestAnimationFrame(animate);
-  }
-
-  renderHistory();
-})();
+drawBtn.addEventListener("click", draw);
 </script>
 </body>
 </html>
