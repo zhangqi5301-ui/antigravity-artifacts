@@ -2,282 +2,730 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#f5f6fa">
-<title>今日待办清单</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>30 天习惯打卡</title>
 <style>
-  :root {
-    --bg: #f5f6fa;
-    --card: #ffffff;
-    --text: #1f2430;
-    --muted: #8b93a7;
-    --accent: #4c6ef5;
-    --accent-soft: #eef2ff;
-    --danger: #fa5252;
-    --line: #eef0f5;
+  :root{
+    --bg:#f3f7f5;
+    --card:#ffffff;
+    --primary:#2d9a7b;
+    --primary-dark:#217a61;
+    --soft:#e7f6f0;
+    --text:#1d2f2a;
+    --muted:#6d817a;
+    --line:#e2ece7;
+    --cell:#f7faf9;
+    --today:#3b8fd6;
+    --today-soft:#e9f4ff;
+    --danger:#cf5b52;
+    --danger-soft:#fdf0ee;
+    --shadow:0 2px 10px rgba(29,47,42,.05);
   }
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body { margin: 0; padding: 0; height: 100%; }
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
-    display: flex;
-    justify-content: center;
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+    font-size:14px;
+    line-height:1.5;
+    padding-bottom:calc(28px + env(safe-area-inset-bottom));
   }
-  .app {
-    width: 100%;
-    max-width: 480px;
-    min-height: 100%;
-    display: flex;
-    flex-direction: column;
-    padding: calc(env(safe-area-inset-top) + 24px) 18px calc(env(safe-area-inset-bottom) + 24px);
+  button{font-family:inherit;touch-action:manipulation}
+  .wrap{width:100%;max-width:520px;margin:0 auto;padding:0 12px}
+  .hero{
+    background:linear-gradient(160deg,#e3f5ec 0%,#f3f7f5 100%);
+    border-bottom:1px solid var(--line);
+    padding:calc(18px + env(safe-area-inset-top)) 0 18px;
   }
-  header { margin-bottom: 20px; }
-  .title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-  h1 { font-size: 26px; font-weight: 700; letter-spacing: 0.5px; margin: 0; }
-  .date { font-size: 12px; color: var(--muted); margin-top: 6px; }
-  .counter {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--accent);
-    background: var(--accent-soft);
-    padding: 7px 12px;
-    border-radius: 999px;
-    white-space: nowrap;
+  .kicker{
+    display:inline-block;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.08em;
+    color:var(--primary-dark);
+    background:rgba(45,154,123,.12);
+    padding:3px 9px;
+    border-radius:999px;
+    margin-bottom:8px;
   }
-  .progress {
-    height: 5px;
-    background: #e6e9f2;
-    border-radius: 999px;
-    margin-top: 16px;
-    overflow: hidden;
+  h1{font-size:25px;line-height:1.25;margin:0 0 4px;letter-spacing:-.01em}
+  .subtitle{margin:0;color:var(--muted);font-size:13px}
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    box-shadow:var(--shadow);
   }
-  .progress-fill {
-    height: 100%;
-    width: 0;
-    background: var(--accent);
-    border-radius: 999px;
-    transition: width 0.25s ease;
+  .summary{
+    margin-top:14px;
+    padding:14px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
   }
-  .composer { display: flex; gap: 10px; margin-bottom: 18px; }
-  .composer input {
-    flex: 1;
-    min-width: 0;
-    height: 48px;
-    padding: 0 16px;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    background: var(--card);
-    font-size: 15px;
-    color: var(--text);
-    outline: none;
-    box-shadow: 0 2px 8px rgba(31, 36, 48, 0.03);
+  .stat{min-width:0}
+  .stat + .stat{border-left:1px solid var(--line);padding-left:12px}
+  .stat-label{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stat-value{font-size:22px;font-weight:700;line-height:1.3;margin-top:2px;font-variant-numeric:tabular-nums}
+  .stat-bar{height:6px;border-radius:999px;background:var(--soft);overflow:hidden;margin-top:8px}
+  .stat-bar > i{display:block;height:100%;width:0;background:var(--primary);border-radius:999px;transition:width .38s cubic-bezier(.22,1,.36,1)}
+  .section-head{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+    gap:6px;margin:18px 2px 8px;
   }
-  .composer input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(76, 110, 245, 0.12); }
-  .composer input::placeholder { color: #b3b9c8; }
-  .add-btn {
-    width: 52px;
-    height: 48px;
-    flex: none;
-    border: none;
-    border-radius: 14px;
-    background: var(--accent);
-    color: #fff;
-    font-size: 26px;
-    line-height: 1;
-    font-weight: 300;
-    cursor: pointer;
-    box-shadow: 0 4px 12px rgba(76, 110, 245, 0.25);
+  .section-title{font-size:14px;font-weight:700}
+  .legend{display:flex;flex-wrap:wrap;gap:8px;font-size:11px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:4px}
+  .swatch{width:12px;height:12px;border-radius:4px;border:1px solid var(--line);background:var(--cell);display:inline-block}
+  .swatch.on{background:var(--primary);border-color:var(--primary-dark);position:relative}
+  .swatch.on::after{content:"✓";color:#fff;font-size:9px;font-weight:700;line-height:10px;position:absolute;left:1px;top:0}
+  .swatch.today{border:2px solid var(--today);background:#fff}
+  .add-box{padding:12px;margin-bottom:12px}
+  .add-row{display:flex;gap:8px}
+  input[type="text"]{
+    flex:1;min-width:0;min-height:44px;
+    border:1px solid var(--line);border-radius:11px;
+    padding:0 12px;font-size:14px;color:var(--text);background:#fbfdfc;
+    outline:none;font-family:inherit;
   }
-  .add-btn:active { transform: scale(0.96); }
-  .list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-  .item {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    background: var(--card);
-    border-radius: 14px;
-    padding: 14px 12px 14px 14px;
-    box-shadow: 0 2px 8px rgba(31, 36, 48, 0.03);
-    animation: pop 0.18s ease;
+  input[type="text"]:focus{border-color:var(--primary);background:#fff;box-shadow:0 0 0 3px rgba(45,154,123,.12)}
+  .btn{
+    min-height:44px;min-width:44px;
+    border:1px solid var(--line);border-radius:11px;
+    background:#fff;color:var(--text);
+    font-size:13px;font-weight:600;
+    padding:0 12px;cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;
+    transition:background .18s,transform .12s,border-color .18s;
+    white-space:nowrap;
   }
-  @keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-  .check {
-    width: 24px;
-    height: 24px;
-    flex: none;
-    border: 2px solid #cfd5e2;
-    border-radius: 8px;
-    background: transparent;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    padding: 0;
-    color: #fff;
-    font-size: 15px;
-    font-weight: 700;
-    transition: background 0.15s, border-color 0.15s;
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:var(--primary);border-color:var(--primary);color:#fff}
+  .btn.primary:active{background:var(--primary-dark)}
+  .btn.ghost{background:transparent;border-color:transparent;color:var(--muted);font-size:12px;font-weight:500;padding:0 8px}
+  .btn.ghost:hover{background:var(--bg);color:var(--text)}
+  .btn.danger{color:var(--danger);border-color:#f2d9d5;background:var(--danger-soft)}
+  .btn.danger.solid{background:var(--danger);border-color:var(--danger);color:#fff}
+  .form-msg{min-height:18px;margin-top:6px;font-size:12px;color:var(--danger)}
+  .habit-list{display:flex;flex-direction:column;gap:12px}
+  .habit-card{padding:14px}
+  .habit-top{display:flex;align-items:center;gap:8px}
+  .habit-name{
+    flex:1;min-width:0;font-size:16px;font-weight:700;
+    overflow-wrap:anywhere;word-break:break-word;
   }
-  .item.done .check { background: var(--accent); border-color: var(--accent); }
-  .text {
-    flex: 1;
-    min-width: 0;
-    font-size: 15px;
-    line-height: 1.4;
-    word-break: break-word;
-    cursor: pointer;
+  .habit-actions{display:flex;align-items:center;gap:2px;flex-shrink:0}
+  .habit-edit-row{display:none;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .habit-card.editing .habit-top,.habit-card.editing .habit-meta,.habit-card.editing .bar-wrap,.habit-card.editing .grid{display:none}
+  .habit-card.editing .habit-edit-row{display:flex}
+  .habit-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;font-size:12px}
+  .streak{color:var(--primary-dark);font-weight:700;background:var(--soft);padding:3px 9px;border-radius:999px;white-space:nowrap}
+  .rate{color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .bar-wrap{height:8px;border-radius:999px;background:var(--soft);overflow:hidden;margin:8px 0 12px}
+  .bar-fill{height:100%;width:0;background:linear-gradient(90deg,#3fb392,#2d9a7b);border-radius:999px;transition:width .4s cubic-bezier(.22,1,.36,1)}
+  .grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+  .cell{
+    position:relative;min-width:0;min-height:48px;
+    border:1px solid var(--line);border-radius:10px;
+    background:var(--cell);color:var(--muted);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    padding:3px 1px;cursor:pointer;user-select:none;
+    transition:background .2s,border-color .2s,color .2s;
   }
-  .item.done .text { color: var(--muted); text-decoration: line-through; }
-  .del {
-    width: 34px;
-    height: 34px;
-    flex: none;
-    border: none;
-    border-radius: 10px;
-    background: transparent;
-    color: #c3c9d6;
-    font-size: 20px;
-    line-height: 1;
-    cursor: pointer;
+  .cell:active{transform:scale(.95)}
+  .cell.today{border:2px solid var(--today);background:var(--today-soft);color:var(--today)}
+  .cell .day-label{font-size:11px;line-height:1.1;font-variant-numeric:tabular-nums}
+  .cell.today .day-label{font-size:10px;font-weight:700;color:var(--today)}
+  .cell .tick{width:16px;height:16px;display:block}
+  .cell .tick path{
+    fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;
+    stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .28s ease .04s;
   }
-  .del:active { background: #fff0f0; color: var(--danger); }
-  .empty {
-    text-align: center;
-    color: var(--muted);
-    font-size: 14px;
-    padding: 56px 0;
-    line-height: 1.8;
+  .cell.checked{background:var(--primary);border-color:var(--primary-dark);color:#fff}
+  .cell.checked.today{border-color:var(--today);box-shadow:0 0 0 1px var(--today) inset}
+  .cell.checked.today .day-label{color:#fff}
+  .cell.checked .tick path{stroke-dashoffset:0}
+  .cell.pop{animation:pop .24s ease}
+  @keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
+  .empty{padding:28px 18px;text-align:center;color:var(--muted);font-size:14px}
+  .empty-icon{font-size:26px;color:var(--primary);margin-bottom:6px}
+  .tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+  .tools .btn{padding:0 4px;font-size:12px}
+  .tools .btn.danger{grid-column:1 / -1}
+  .help{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .help summary{
+    min-height:46px;display:flex;align-items:center;padding:0 14px;
+    font-weight:700;font-size:14px;cursor:pointer;list-style:none;
   }
-  .empty .icon { font-size: 36px; display: block; margin-bottom: 8px; opacity: 0.5; }
-  footer {
-    margin-top: auto;
-    padding-top: 30px;
-    text-align: center;
-    font-size: 12px;
-    color: #b3b9c8;
+  .help summary::-webkit-details-marker{display:none}
+  .help summary::after{content:"＋";margin-left:auto;color:var(--muted);font-size:17px;font-weight:400}
+  .help[open] summary::after{content:"－"}
+  .help-body{padding:0 14px 14px;font-size:12.5px;color:var(--muted)}
+  .help-body ul{margin:0;padding-left:18px}
+  .help-body li{margin:5px 0}
+  .help-body strong{color:var(--text)}
+  .toast{
+    position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,12px);
+    background:rgba(29,47,42,.92);color:#fff;padding:10px 16px;border-radius:999px;
+    font-size:13px;max-width:90vw;text-align:center;opacity:0;pointer-events:none;
+    transition:opacity .22s,transform .22s;z-index:60;
   }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .modal-mask{
+    position:fixed;inset:0;background:rgba(20,35,30,.45);
+    display:none;align-items:center;justify-content:center;padding:18px;z-index:80;
+  }
+  .modal-mask.show{display:flex}
+  .modal{
+    width:100%;max-width:340px;background:#fff;border-radius:16px;padding:18px;
+    box-shadow:0 12px 40px rgba(0,0,0,.18);
+  }
+  .modal h2{margin:0 0 8px;font-size:16px}
+  .modal p{margin:0 0 16px;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+  .modal-actions{display:flex;gap:8px}
+  .modal-actions .btn{flex:1}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
 </style>
 </head>
 <body>
-<div class="app">
-  <header>
-    <div class="title-row">
-      <div>
-        <h1>今日待办清单</h1>
-        <div class="date" id="date"></div>
-      </div>
-      <div class="counter" id="counter">已完成 0 / 0</div>
-    </div>
-    <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
-  </header>
+<div class="hero">
+  <div class="wrap">
+    <div class="kicker">30 天习惯打卡</div>
+    <h1>习惯打卡日历</h1>
+    <p class="subtitle">记录每天的小坚持，看见连续进步</p>
+  </div>
+</div>
 
-  <form class="composer" id="form" autocomplete="off">
-    <input id="input" type="text" placeholder="添加一项待办…" maxlength="120" aria-label="待办内容">
-    <button class="add-btn" type="submit" aria-label="添加">+</button>
+<div class="wrap">
+  <section class="card summary" aria-label="总览">
+    <div class="stat">
+      <div class="stat-label">今日完成</div>
+      <div class="stat-value" id="todayStat">0 / 0</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">30 天总完成率</div>
+      <div class="stat-value"><span id="totalRate">0%</span></div>
+      <div class="stat-bar"><i id="totalBar"></i></div>
+    </div>
+  </section>
+
+  <div class="section-head">
+    <div class="section-title">我的习惯</div>
+    <div class="legend">
+      <span><i class="swatch on"></i>已完成</span>
+      <span><i class="swatch"></i>未完成</span>
+      <span><i class="swatch today"></i>今天</span>
+    </div>
+  </div>
+
+  <form class="card add-box" id="addForm" autocomplete="off">
+    <div class="add-row">
+      <input type="text" id="habitInput" placeholder="输入新习惯（20 字以内）" maxlength="20" aria-label="新习惯名称">
+      <button type="submit" class="btn primary" id="addBtn">添加</button>
+    </div>
+    <div class="form-msg" id="formMsg" aria-live="polite"></div>
   </form>
 
-  <ul class="list" id="list"></ul>
-  <footer>数据自动保存在本机浏览器</footer>
+  <div class="habit-list" id="habitList"></div>
+  <div class="card empty" id="emptyState" hidden>
+    <div class="empty-icon">◎</div>
+    <div>还没有习惯，先添加一个开始打卡吧</div>
+  </div>
+
+  <div class="tools">
+    <button type="button" class="btn" id="exportBtn">导出备份</button>
+    <button type="button" class="btn" id="importBtn">导入备份</button>
+    <button type="button" class="btn danger" id="clearBtn">清空全部数据</button>
+  </div>
+  <input type="file" id="importFile" accept=".json,application/json" class="sr-only">
+
+  <details class="help">
+    <summary>使用说明</summary>
+    <div class="help-body">
+      <ul>
+        <li><strong>打卡 / 取消：</strong>点击习惯卡片中的日期格子即可打卡，再点一次取消打卡；带「今天」字样的蓝框格子代表今天，格子按从早到晚排列，共最近 30 天。</li>
+        <li><strong>指标含义：</strong>顶部「今日完成」显示今天已打卡的习惯数与习惯总数，「30 天总完成率」是全部习惯近 30 天打卡次数占可打卡总次数的比例；每张习惯卡片显示「连续 X 天」和该习惯近 30 天的完成率进度条（今天未打卡但昨天已打卡时连续天数仍保留）。</li>
+        <li><strong>管理习惯：</strong>可在上方输入框添加习惯，习惯名不能为空、不能重复且不超过 20 字；卡片右上角可「改名」或「删除」，删除时会二次确认，该习惯的全部打卡记录会一并删除。</li>
+        <li><strong>数据保存：</strong>所有数据只保存在本机浏览器（localStorage）中，不会上传；清除浏览器缓存或更换设备/浏览器会导致数据丢失。</li>
+        <li><strong>备份建议：</strong>请定期点击「导出备份」保存 JSON 文件，需要时用「导入备份」恢复（导入会覆盖当前数据并二次确认）。</li>
+        <li><strong>清空前先备份：</strong>「清空全部数据」会删除全部习惯和打卡记录且无法恢复，操作前请先导出备份。</li>
+      </ul>
+    </div>
+  </details>
+</div>
+
+<div class="toast" id="toast" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h2 id="modalTitle"></h2>
+    <p id="modalMsg"></p>
+    <div class="modal-actions">
+      <button type="button" class="btn" id="modalCancel">取消</button>
+      <button type="button" class="btn danger solid" id="modalOk">确定</button>
+    </div>
+  </div>
 </div>
 
 <script>
-(function () {
-  var KEY = 'today_todo_list_v1';
-  var form = document.getElementById('form');
-  var input = document.getElementById('input');
-  var list = document.getElementById('list');
-  var counter = document.getElementById('counter');
-  var progressFill = document.getElementById('progressFill');
-  var dateEl = document.getElementById('date');
+(function(){
+  'use strict';
+  var KEY = 'habit_tracker_30d_v1';
+  var DEFAULT_NAMES = ['早起', '运动 30 分钟', '阅读 20 分钟', '23 点前睡觉'];
 
-  var now = new Date();
-  var week = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
-  dateEl.textContent = now.getFullYear() + '年' + (now.getMonth() + 1) + '月' + now.getDate() + '日 · ' + week[now.getDay()];
+  function pad(n){ return n < 10 ? '0' + n : '' + n; }
+  function dateKey(d){ return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function parseKey(k){ var p = k.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function addDays(d, n){ var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() + n); return x; }
+  function last30Keys(){
+    var t = new Date();
+    var arr = [];
+    for (var i = 29; i >= 0; i--) arr.push(dateKey(addDays(t, -i)));
+    return arr;
+  }
+  function charLen(s){ return Array.from(s.trim()).length; }
+  function makeId(){
+    return 'h_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+  }
+  function isPlainObject(v){ return !!v && typeof v === 'object' && !Array.isArray(v); }
 
-  function load() {
-    try {
-      var data = JSON.parse(localStorage.getItem(KEY) || '[]');
-      return Array.isArray(data) ? data : [];
-    } catch (e) {
-      return [];
+  function defaultState(){
+    return {
+      version: 1,
+      habits: DEFAULT_NAMES.map(function(name, i){ return { id: makeId(), name: name, order: i }; }),
+      records: {}
+    };
+  }
+  function cleanRecords(records, validIds){
+    var out = {};
+    if (!isPlainObject(records)) return out;
+    Object.keys(records).forEach(function(d){
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || !isPlainObject(records[d])) return;
+      var day = {};
+      Object.keys(records[d]).forEach(function(id){
+        if (records[d][id] === true && validIds[id]) day[id] = true;
+      });
+      if (Object.keys(day).length) out[d] = day;
+    });
+    return out;
+  }
+  function validateBackup(obj){
+    if (!isPlainObject(obj) || obj.version !== 1) return false;
+    if (!Array.isArray(obj.habits) || !isPlainObject(obj.records)) return false;
+    var ids = {}, names = {};
+    for (var i = 0; i < obj.habits.length; i++){
+      var h = obj.habits[i];
+      if (!isPlainObject(h)) return false;
+      if (typeof h.id !== 'string' || !h.id.trim()) return false;
+      if (typeof h.name !== 'string' || !h.name.trim() || charLen(h.name) > 20) return false;
+      var nm = h.name.trim();
+      if (ids[h.id] || names[nm]) return false;
+      ids[h.id] = true; names[nm] = true;
     }
+    var days = Object.keys(obj.records);
+    for (var j = 0; j < days.length; j++){
+      var k = days[j], day = obj.records[k];
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(k) || !isPlainObject(day)) return false;
+      var hs = Object.keys(day);
+      for (var m = 0; m < hs.length; m++){
+        if (day[hs[m]] !== true) return false;
+      }
+    }
+    return true;
+  }
+  function loadState(){
+    var fallback = defaultState();
+    var raw;
+    try { raw = localStorage.getItem(KEY); } catch(e){ return fallback; }
+    var result = fallback;
+    if (raw){
+      try {
+        var obj = JSON.parse(raw);
+        if (validateBackup(obj)){
+          var validIds = {};
+          obj.habits.forEach(function(h){ validIds[h.id] = true; });
+          result = {
+            version: 1,
+            habits: obj.habits.map(function(h, i){
+              return { id: h.id, name: h.name.trim(), order: typeof h.order === 'number' ? h.order : i };
+            }),
+            records: cleanRecords(obj.records, validIds)
+          };
+        }
+      } catch(e){ result = fallback; }
+    }
+    try { localStorage.setItem(KEY, JSON.stringify(result)); } catch(e){}
+    return result;
+  }
+  function saveState(){
+    try { localStorage.setItem(KEY, JSON.stringify(state)); }
+    catch(e){ toast('保存失败，请检查浏览器存储权限'); }
   }
 
-  function save() {
-    try { localStorage.setItem(KEY, JSON.stringify(todos)); } catch (e) {}
+  var state = loadState();
+  var days = last30Keys();
+  var today = days[days.length - 1];
+  var yesterday = dateKey(addDays(new Date(), -1));
+  var $ = function(id){ return document.getElementById(id); };
+
+  var toastTimer = null;
+  function toast(msg){
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 1900);
   }
 
-  var todos = load();
-
-  function render() {
-    list.innerHTML = '';
-    var done = todos.filter(function (t) { return t.done; }).length;
-    counter.textContent = '已完成 ' + done + ' / ' + todos.length;
-    progressFill.style.width = todos.length ? (done / todos.length * 100) + '%' : '0%';
-
-    if (!todos.length) {
-      var empty = document.createElement('div');
-      empty.className = 'empty';
-      empty.innerHTML = '<span class="icon">☑</span>还没有待办事项<br>在上方输入内容，开启今天吧';
-      list.appendChild(empty);
-      return;
-    }
-
-    todos.forEach(function (todo) {
-      var li = document.createElement('li');
-      li.className = 'item' + (todo.done ? ' done' : '');
-
-      var check = document.createElement('button');
-      check.type = 'button';
-      check.className = 'check';
-      check.textContent = todo.done ? '✓' : '';
-      check.setAttribute('aria-label', todo.done ? '取消完成' : '标记完成');
-      check.addEventListener('click', function () {
-        todo.done = !todo.done;
-        save();
-        render();
-      });
-
-      var text = document.createElement('span');
-      text.className = 'text';
-      text.textContent = todo.text;
-      text.addEventListener('click', function () {
-        todo.done = !todo.done;
-        save();
-        render();
-      });
-
-      var del = document.createElement('button');
-      del.type = 'button';
-      del.className = 'del';
-      del.textContent = '×';
-      del.setAttribute('aria-label', '删除');
-      del.addEventListener('click', function () {
-        todos = todos.filter(function (t) { return t !== todo; });
-        save();
-        render();
-      });
-
-      li.appendChild(check);
-      li.appendChild(text);
-      li.appendChild(del);
-      list.appendChild(li);
+  function dialog(title, message, okText, isAlert){
+    return new Promise(function(resolve){
+      var mask = $('modalMask');
+      $('modalTitle').textContent = title;
+      $('modalMsg').textContent = message;
+      $('modalOk').textContent = okText || '确定';
+      $('modalOk').className = 'btn ' + (isAlert ? 'primary' : 'danger solid');
+      $('modalCancel').hidden = !!isAlert;
+      mask.classList.add('show');
+      function finish(val){
+        mask.classList.remove('show');
+        $('modalOk').removeEventListener('click', onOk);
+        $('modalCancel').removeEventListener('click', onCancel);
+        mask.removeEventListener('click', onMask);
+        resolve(val);
+      }
+      function onOk(){ finish(true); }
+      function onCancel(){ finish(false); }
+      function onMask(e){ if (e.target === mask && !isAlert) finish(false); }
+      $('modalOk').addEventListener('click', onOk);
+      $('modalCancel').addEventListener('click', onCancel);
+      mask.addEventListener('click', onMask);
     });
   }
 
-  form.addEventListener('submit', function (e) {
+  function sortedHabits(){
+    return state.habits.slice().sort(function(a, b){ return a.order - b.order; });
+  }
+  function checkedOn(day, id){
+    var rec = state.records[day];
+    return !!(rec && rec[id] === true);
+  }
+  function streakOf(id){
+    var start = null;
+    if (checkedOn(today, id)) start = today;
+    else if (checkedOn(yesterday, id)) start = yesterday;
+    else return 0;
+    var d = parseKey(start), n = 0;
+    while (checkedOn(dateKey(d), id)){
+      n++;
+      d = addDays(d, -1);
+    }
+    return n;
+  }
+  function habitRate(id){
+    var c = 0;
+    for (var i = 0; i < days.length; i++) if (checkedOn(days[i], id)) c++;
+    return Math.round(c / 30 * 100);
+  }
+  function totalRateNum(){
+    var n = state.habits.length;
+    if (!n) return 0;
+    var c = 0;
+    for (var i = 0; i < days.length; i++){
+      var rec = state.records[days[i]];
+      if (!rec) continue;
+      for (var j = 0; j < n; j++) if (rec[state.habits[j].id] === true) c++;
+    }
+    return Math.round(c / (n * 30) * 100);
+  }
+
+  function renderHabits(){
+    var list = $('habitList');
+    list.innerHTML = '';
+    var habits = sortedHabits();
+    $('emptyState').hidden = habits.length > 0;
+
+    habits.forEach(function(h){
+      var card = document.createElement('div');
+      card.className = 'habit-card';
+      card.dataset.id = h.id;
+
+      var top = document.createElement('div');
+      top.className = 'habit-top';
+      var name = document.createElement('div');
+      name.className = 'habit-name';
+      name.textContent = h.name;
+      var actions = document.createElement('div');
+      actions.className = 'habit-actions';
+
+      var editBtn = document.createElement('button');
+      editBtn.type = 'button';
+      editBtn.className = 'btn ghost';
+      editBtn.textContent = '改名';
+      editBtn.setAttribute('aria-label', '重命名 ' + h.name);
+      editBtn.addEventListener('click', function(){ startEdit(card, h); });
+
+      var delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'btn ghost';
+      delBtn.textContent = '删除';
+      delBtn.setAttribute('aria-label', '删除 ' + h.name);
+      delBtn.addEventListener('click', function(){ deleteHabit(h); });
+
+      actions.appendChild(editBtn);
+      actions.appendChild(delBtn);
+      top.appendChild(name);
+      top.appendChild(actions);
+      card.appendChild(top);
+
+      var editRow = document.createElement('div');
+      editRow.className = 'habit-edit-row';
+      var editInput = document.createElement('input');
+      editInput.type = 'text';
+      editInput.maxLength = 20;
+      editInput.value = h.name;
+      editInput.setAttribute('aria-label', '编辑习惯名称');
+      var saveBtn = document.createElement('button');
+      saveBtn.type = 'button';
+      saveBtn.className = 'btn primary';
+      saveBtn.textContent = '保存';
+      var cancelBtn = document.createElement('button');
+      cancelBtn.type = 'button';
+      cancelBtn.className = 'btn';
+      cancelBtn.textContent = '取消';
+      var editMsg = document.createElement('div');
+      editMsg.className = 'form-msg';
+      editMsg.style.flexBasis = '100%';
+      editMsg.style.marginTop = '0';
+      editRow.appendChild(editInput);
+      editRow.appendChild(saveBtn);
+      editRow.appendChild(cancelBtn);
+      editRow.appendChild(editMsg);
+      card.appendChild(editRow);
+
+      function closeEdit(){ card.classList.remove('editing'); editMsg.textContent = ''; }
+      cancelBtn.addEventListener('click', closeEdit);
+      saveBtn.addEventListener('click', function(){
+        var err = validateName(editInput.value, h.id);
+        if (err){ editMsg.textContent = err; return; }
+        h.name = editInput.value.trim();
+        saveState();
+        closeEdit();
+        renderHabits();
+        toast('已修改习惯名称');
+      });
+      editInput.addEventListener('keydown', function(e){
+        if (e.key === 'Enter'){ e.preventDefault(); saveBtn.click(); }
+        if (e.key === 'Escape') closeEdit();
+      });
+
+      var meta = document.createElement('div');
+      meta.className = 'habit-meta';
+      var streak = document.createElement('span');
+      streak.className = 'streak';
+      var rate = document.createElement('span');
+      rate.className = 'rate';
+      meta.appendChild(streak);
+      meta.appendChild(rate);
+      card.appendChild(meta);
+
+      var barWrap = document.createElement('div');
+      barWrap.className = 'bar-wrap';
+      var barFill = document.createElement('div');
+      barFill.className = 'bar-fill';
+      barWrap.appendChild(barFill);
+      card.appendChild(barWrap);
+
+      var grid = document.createElement('div');
+      grid.className = 'grid';
+      days.forEach(function(dk){
+        var d = parseKey(dk);
+        var cell = document.createElement('button');
+        cell.type = 'button';
+        cell.className = 'cell';
+        if (dk === today) cell.classList.add('today');
+        cell.dataset.date = dk;
+        cell.dataset.habit = h.id;
+        cell.setAttribute('aria-label', (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + h.name);
+        var label = document.createElement('span');
+        label.className = 'day-label';
+        label.textContent = dk === today ? '今天' : String(d.getDate());
+        var tick = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        tick.setAttribute('class', 'tick');
+        tick.setAttribute('viewBox', '0 0 16 16');
+        tick.setAttribute('aria-hidden', 'true');
+        var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', 'M3 8.4 L6.4 11.8 L13 4.6');
+        tick.appendChild(path);
+        cell.appendChild(label);
+        cell.appendChild(tick);
+        cell.addEventListener('click', function(){ toggle(dk, h.id, cell); });
+        grid.appendChild(cell);
+      });
+      card.appendChild(grid);
+      list.appendChild(card);
+    });
+    updateMetrics();
+  }
+
+  function updateMetrics(){
+    var habits = sortedHabits();
+    var doneToday = 0;
+    habits.forEach(function(h){ if (checkedOn(today, h.id)) doneToday++; });
+    $('todayStat').textContent = doneToday + ' / ' + habits.length;
+    var tr = totalRateNum();
+    $('totalRate').textContent = tr + '%';
+    $('totalBar').style.width = tr + '%';
+
+    habits.forEach(function(h){
+      var card = $('habitList').querySelector('.habit-card[data-id="' + h.id + '"]');
+      if (!card) return;
+      card.querySelector('.streak').textContent = '连续 ' + streakOf(h.id) + ' 天';
+      var r = habitRate(h.id);
+      card.querySelector('.rate').textContent = '完成率 ' + r + '%';
+      card.querySelector('.bar-fill').style.width = r + '%';
+      var cells = card.querySelectorAll('.cell');
+      for (var i = 0; i < cells.length; i++){
+        var c = cells[i];
+        var on = checkedOn(c.dataset.date, h.id);
+        c.classList.toggle('checked', on);
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+    });
+  }
+
+  function toggle(dk, id, cell){
+    if (!state.records[dk]) state.records[dk] = {};
+    if (state.records[dk][id] === true){
+      delete state.records[dk][id];
+      if (!Object.keys(state.records[dk]).length) delete state.records[dk];
+      toast('已取消打卡');
+    } else {
+      state.records[dk][id] = true;
+      toast('打卡成功');
+    }
+    saveState();
+    updateMetrics();
+    cell.classList.remove('pop');
+    void cell.offsetWidth;
+    if (checkedOn(dk, id)) cell.classList.add('pop');
+  }
+
+  function validateName(value, excludeId){
+    var name = value.trim();
+    if (!name) return '习惯名称不能为空';
+    if (charLen(name) > 20) return '习惯名称不能超过 20 字';
+    for (var i = 0; i < state.habits.length; i++){
+      if (state.habits[i].id !== excludeId && state.habits[i].name === name) return '该习惯已存在，请勿重复添加';
+    }
+    return '';
+  }
+
+  $('addForm').addEventListener('submit', function(e){
     e.preventDefault();
-    var value = input.value.trim();
-    if (!value) return;
-    todos.unshift({ text: value, done: false });
+    var input = $('habitInput');
+    var msg = $('formMsg');
+    var err = validateName(input.value, null);
+    if (err){ msg.textContent = err; return; }
+    var maxOrder = -1;
+    state.habits.forEach(function(h){ if (h.order > maxOrder) maxOrder = h.order; });
+    state.habits.push({ id: makeId(), name: input.value.trim(), order: maxOrder + 1 });
     input.value = '';
-    save();
-    render();
+    msg.textContent = '';
+    saveState();
+    renderHabits();
+    toast('已添加习惯');
+  });
+  $('habitInput').addEventListener('input', function(){ $('formMsg').textContent = ''; });
+
+  function startEdit(card, h){
+    card.classList.add('editing');
+    var input = card.querySelector('.habit-edit-row input');
+    input.value = h.name;
+    card.querySelector('.form-msg').textContent = '';
+    input.focus();
+    input.select();
+  }
+
+  function deleteHabit(h){
+    dialog('删除习惯', '确定删除「' + h.name + '」吗？该习惯的全部打卡记录会一并删除，且无法恢复。', '删除', false)
+      .then(function(ok){
+        if (!ok) return;
+        state.habits = state.habits.filter(function(x){ return x.id !== h.id; });
+        Object.keys(state.records).forEach(function(dk){
+          delete state.records[dk][h.id];
+          if (!Object.keys(state.records[dk]).length) delete state.records[dk];
+        });
+        saveState();
+        renderHabits();
+        toast('已删除习惯');
+      });
+  }
+
+  $('exportBtn').addEventListener('click', function(){
+    var payload = {
+      version: 1,
+      habits: sortedHabits(),
+      records: state.records
+    };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'habit-backup-' + today + '.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+    toast('备份已导出');
   });
 
-  render();
+  $('importBtn').addEventListener('click', function(){ $('importFile').click(); });
+  $('importFile').addEventListener('change', function(e){
+    var file = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      var obj = null;
+      try { obj = JSON.parse(String(reader.result)); } catch(err){ obj = null; }
+      if (!validateBackup(obj)){
+        dialog('导入失败', '文件格式不正确，请选择本页面导出的备份文件', '知道了', true);
+        return;
+      }
+      dialog('导入备份', '导入备份将覆盖当前全部习惯和打卡数据，确定继续吗？', '覆盖导入', false)
+        .then(function(ok){
+          if (!ok) return;
+          var validIds = {};
+          obj.habits.forEach(function(h){ validIds[h.id] = true; });
+          state = {
+            version: 1,
+            habits: obj.habits.map(function(h, i){
+              return { id: h.id, name: h.name.trim(), order: typeof h.order === 'number' ? h.order : i };
+            }),
+            records: cleanRecords(obj.records, validIds)
+          };
+          saveState();
+          renderHabits();
+          toast('备份已恢复');
+        });
+    };
+    reader.onerror = function(){ dialog('导入失败', '文件格式不正确，请选择本页面导出的备份文件', '知道了', true); };
+    reader.readAsText(file, 'utf-8');
+  });
+
+  $('clearBtn').addEventListener('click', function(){
+    dialog('清空全部数据', '将删除全部习惯和打卡数据，且无法恢复。清空前请先导出备份，确定要清空吗？', '清空全部', false)
+      .then(function(ok){
+        if (!ok) return;
+        state = { version: 1, habits: [], records: {} };
+        saveState();
+        renderHabits();
+        toast('已清空全部数据');
+      });
+  });
+
+  renderHabits();
 })();
 </script>
 </body>
