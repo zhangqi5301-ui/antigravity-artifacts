@@ -3,729 +3,686 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>30 天习惯打卡</title>
+<meta name="theme-color" content="#1b2a44">
+<title>那天是星期几 · 历史一刻</title>
 <style>
-  :root{
-    --bg:#f3f7f5;
-    --card:#ffffff;
-    --primary:#2d9a7b;
-    --primary-dark:#217a61;
-    --soft:#e7f6f0;
-    --text:#1d2f2a;
-    --muted:#6d817a;
-    --line:#e2ece7;
-    --cell:#f7faf9;
-    --today:#3b8fd6;
-    --today-soft:#e9f4ff;
-    --danger:#cf5b52;
-    --danger-soft:#fdf0ee;
-    --shadow:0 2px 10px rgba(29,47,42,.05);
+  :root {
+    --navy: #1b2a44;
+    --navy-2: #27406a;
+    --accent: #d9863a;
+    --accent-deep: #b96520;
+    --paper: #f7f3ea;
+    --card: #fffdf8;
+    --ink: #1f2b40;
+    --muted: #6d7789;
+    --line: #e6dfd2;
+    --soft: #f3ece0;
   }
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
-  body{
-    background:var(--bg);
-    color:var(--text);
-    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
-    font-size:14px;
-    line-height:1.5;
-    padding-bottom:calc(28px + env(safe-area-inset-bottom));
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; width: 100%; overflow-x: hidden; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    min-height: 100vh;
   }
-  button{font-family:inherit;touch-action:manipulation}
-  .wrap{width:100%;max-width:520px;margin:0 auto;padding:0 12px}
-  .hero{
-    background:linear-gradient(160deg,#e3f5ec 0%,#f3f7f5 100%);
-    border-bottom:1px solid var(--line);
-    padding:calc(18px + env(safe-area-inset-top)) 0 18px;
+  .hero {
+    background:
+      radial-gradient(circle at 82% 12%, rgba(217, 134, 58, .28), transparent 46%),
+      radial-gradient(circle at 12% 88%, rgba(90, 140, 210, .22), transparent 50%),
+      linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 100%);
+    color: #fff;
+    padding: calc(26px + env(safe-area-inset-top)) 18px 32px;
+    text-align: center;
   }
-  .kicker{
-    display:inline-block;
-    font-size:11px;
-    font-weight:700;
-    letter-spacing:.08em;
-    color:var(--primary-dark);
-    background:rgba(45,154,123,.12);
-    padding:3px 9px;
-    border-radius:999px;
-    margin-bottom:8px;
+  .kicker {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: .18em;
+    font-weight: 700;
+    color: #f6d2a8;
+    border: 1px solid rgba(246, 210, 168, .4);
+    border-radius: 999px;
+    padding: 4px 12px;
+    margin-bottom: 12px;
   }
-  h1{font-size:25px;line-height:1.25;margin:0 0 4px;letter-spacing:-.01em}
-  .subtitle{margin:0;color:var(--muted);font-size:13px}
-  .card{
-    background:var(--card);
-    border:1px solid var(--line);
-    border-radius:16px;
-    box-shadow:var(--shadow);
+  h1 {
+    margin: 0;
+    font-size: 28px;
+    line-height: 1.25;
+    letter-spacing: .04em;
+    font-weight: 800;
   }
-  .summary{
-    margin-top:14px;
-    padding:14px;
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:10px;
+  .sub {
+    margin: 9px auto 0;
+    max-width: 320px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, .78);
   }
-  .stat{min-width:0}
-  .stat + .stat{border-left:1px solid var(--line);padding-left:12px}
-  .stat-label{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .stat-value{font-size:22px;font-weight:700;line-height:1.3;margin-top:2px;font-variant-numeric:tabular-nums}
-  .stat-bar{height:6px;border-radius:999px;background:var(--soft);overflow:hidden;margin-top:8px}
-  .stat-bar > i{display:block;height:100%;width:0;background:var(--primary);border-radius:999px;transition:width .38s cubic-bezier(.22,1,.36,1)}
-  .section-head{
-    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
-    gap:6px;margin:18px 2px 8px;
+  .app {
+    max-width: 460px;
+    margin: -16px auto 0;
+    padding: 0 15px calc(28px + env(safe-area-inset-bottom));
+    position: relative;
   }
-  .section-title{font-size:14px;font-weight:700}
-  .legend{display:flex;flex-wrap:wrap;gap:8px;font-size:11px;color:var(--muted)}
-  .legend span{display:inline-flex;align-items:center;gap:4px}
-  .swatch{width:12px;height:12px;border-radius:4px;border:1px solid var(--line);background:var(--cell);display:inline-block}
-  .swatch.on{background:var(--primary);border-color:var(--primary-dark);position:relative}
-  .swatch.on::after{content:"✓";color:#fff;font-size:9px;font-weight:700;line-height:10px;position:absolute;left:1px;top:0}
-  .swatch.today{border:2px solid var(--today);background:#fff}
-  .add-box{padding:12px;margin-bottom:12px}
-  .add-row{display:flex;gap:8px}
-  input[type="text"]{
-    flex:1;min-width:0;min-height:44px;
-    border:1px solid var(--line);border-radius:11px;
-    padding:0 12px;font-size:14px;color:var(--text);background:#fbfdfc;
-    outline:none;font-family:inherit;
+  .panel, .result {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: 0 8px 26px rgba(27, 42, 68, .07);
   }
-  input[type="text"]:focus{border-color:var(--primary);background:#fff;box-shadow:0 0 0 3px rgba(45,154,123,.12)}
-  .btn{
-    min-height:44px;min-width:44px;
-    border:1px solid var(--line);border-radius:11px;
-    background:#fff;color:var(--text);
-    font-size:13px;font-weight:600;
-    padding:0 12px;cursor:pointer;
-    display:inline-flex;align-items:center;justify-content:center;
-    transition:background .18s,transform .12s,border-color .18s;
-    white-space:nowrap;
+  .panel { padding: 18px 16px 16px; margin-bottom: 14px; }
+  .field-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 9px;
   }
-  .btn:active{transform:scale(.97)}
-  .btn.primary{background:var(--primary);border-color:var(--primary);color:#fff}
-  .btn.primary:active{background:var(--primary-dark)}
-  .btn.ghost{background:transparent;border-color:transparent;color:var(--muted);font-size:12px;font-weight:500;padding:0 8px}
-  .btn.ghost:hover{background:var(--bg);color:var(--text)}
-  .btn.danger{color:var(--danger);border-color:#f2d9d5;background:var(--danger-soft)}
-  .btn.danger.solid{background:var(--danger);border-color:var(--danger);color:#fff}
-  .form-msg{min-height:18px;margin-top:6px;font-size:12px;color:var(--danger)}
-  .habit-list{display:flex;flex-direction:column;gap:12px}
-  .habit-card{padding:14px}
-  .habit-top{display:flex;align-items:center;gap:8px}
-  .habit-name{
-    flex:1;min-width:0;font-size:16px;font-weight:700;
-    overflow-wrap:anywhere;word-break:break-word;
+  .input-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    border: 1.5px solid #d9d0c0;
+    border-radius: 12px;
+    background: #fff;
+    padding: 0 12px;
+    min-height: 52px;
+    transition: border-color .15s, box-shadow .15s;
   }
-  .habit-actions{display:flex;align-items:center;gap:2px;flex-shrink:0}
-  .habit-edit-row{display:none;gap:8px;margin-top:10px;flex-wrap:wrap}
-  .habit-card.editing .habit-top,.habit-card.editing .habit-meta,.habit-card.editing .bar-wrap,.habit-card.editing .grid{display:none}
-  .habit-card.editing .habit-edit-row{display:flex}
-  .habit-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;font-size:12px}
-  .streak{color:var(--primary-dark);font-weight:700;background:var(--soft);padding:3px 9px;border-radius:999px;white-space:nowrap}
-  .rate{color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .bar-wrap{height:8px;border-radius:999px;background:var(--soft);overflow:hidden;margin:8px 0 12px}
-  .bar-fill{height:100%;width:0;background:linear-gradient(90deg,#3fb392,#2d9a7b);border-radius:999px;transition:width .4s cubic-bezier(.22,1,.36,1)}
-  .grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
-  .cell{
-    position:relative;min-width:0;min-height:48px;
-    border:1px solid var(--line);border-radius:10px;
-    background:var(--cell);color:var(--muted);
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-    padding:3px 1px;cursor:pointer;user-select:none;
-    transition:background .2s,border-color .2s,color .2s;
+  .input-row:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(217, 134, 58, .16);
   }
-  .cell:active{transform:scale(.95)}
-  .cell.today{border:2px solid var(--today);background:var(--today-soft);color:var(--today)}
-  .cell .day-label{font-size:11px;line-height:1.1;font-variant-numeric:tabular-nums}
-  .cell.today .day-label{font-size:10px;font-weight:700;color:var(--today)}
-  .cell .tick{width:16px;height:16px;display:block}
-  .cell .tick path{
-    fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;
-    stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .28s ease .04s;
+  .cal-icon { flex: 0 0 auto; color: var(--accent-deep); display: flex; }
+  #dateInput {
+    flex: 1 1 auto;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font-size: 16px;
+    color: var(--ink);
+    font-family: inherit;
+    font-variant-numeric: tabular-nums;
+    padding: 12px 0;
   }
-  .cell.checked{background:var(--primary);border-color:var(--primary-dark);color:#fff}
-  .cell.checked.today{border-color:var(--today);box-shadow:0 0 0 1px var(--today) inset}
-  .cell.checked.today .day-label{color:#fff}
-  .cell.checked .tick path{stroke-dashoffset:0}
-  .cell.pop{animation:pop .24s ease}
-  @keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
-  .empty{padding:28px 18px;text-align:center;color:var(--muted);font-size:14px}
-  .empty-icon{font-size:26px;color:var(--primary);margin-bottom:6px}
-  .tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
-  .tools .btn{padding:0 4px;font-size:12px}
-  .tools .btn.danger{grid-column:1 / -1}
-  .help{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-  .help summary{
-    min-height:46px;display:flex;align-items:center;padding:0 14px;
-    font-weight:700;font-size:14px;cursor:pointer;list-style:none;
+  #dateInput::placeholder { color: #a5aab4; }
+  .quick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 14px;
   }
-  .help summary::-webkit-details-marker{display:none}
-  .help summary::after{content:"＋";margin-left:auto;color:var(--muted);font-size:17px;font-weight:400}
-  .help[open] summary::after{content:"－"}
-  .help-body{padding:0 14px 14px;font-size:12.5px;color:var(--muted)}
-  .help-body ul{margin:0;padding-left:18px}
-  .help-body li{margin:5px 0}
-  .help-body strong{color:var(--text)}
-  .toast{
-    position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,12px);
-    background:rgba(29,47,42,.92);color:#fff;padding:10px 16px;border-radius:999px;
-    font-size:13px;max-width:90vw;text-align:center;opacity:0;pointer-events:none;
-    transition:opacity .22s,transform .22s;z-index:60;
+  .chip {
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 11px;
+    border: 1px solid var(--line);
+    background: var(--soft);
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
   }
-  .toast.show{opacity:1;transform:translate(-50%,0)}
-  .modal-mask{
-    position:fixed;inset:0;background:rgba(20,35,30,.45);
-    display:none;align-items:center;justify-content:center;padding:18px;z-index:80;
+  .chip:active { background: #e9dfd0; transform: scale(.98); }
+  .primary-btn {
+    width: 100%;
+    min-height: 54px;
+    border: 0;
+    border-radius: 13px;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-deep) 100%);
+    color: #fff;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(185, 101, 32, .26);
   }
-  .modal-mask.show{display:flex}
-  .modal{
-    width:100%;max-width:340px;background:#fff;border-radius:16px;padding:18px;
-    box-shadow:0 12px 40px rgba(0,0,0,.18);
+  .primary-btn:active { transform: translateY(1px); box-shadow: 0 3px 9px rgba(185, 101, 32, .22); }
+  .result { padding: 20px 16px 18px; overflow: hidden; }
+  .result.hidden { display: none; }
+  .date-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
   }
-  .modal h2{margin:0 0 8px;font-size:16px}
-  .modal p{margin:0 0 16px;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
-  .modal-actions{display:flex;gap:8px}
-  .modal-actions .btn{flex:1}
-  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+  .date-main {
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: .01em;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.3;
+  }
+  .weekday {
+    display: inline-block;
+    background: var(--navy);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .rule { height: 1px; background: var(--line); margin: 0 0 15px; }
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--accent-deep);
+    letter-spacing: .06em;
+    margin-bottom: 9px;
+  }
+  .section-label::before {
+    content: "";
+    width: 4px;
+    height: 15px;
+    border-radius: 2px;
+    background: var(--accent);
+  }
+  .event-year {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--navy);
+    background: var(--soft);
+    border-radius: 6px;
+    padding: 3px 8px;
+    margin-bottom: 9px;
+    font-variant-numeric: tabular-nums;
+  }
+  .event-text {
+    margin: 0 0 12px;
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--ink);
+    word-break: break-word;
+  }
+  .source {
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px dashed var(--line);
+    padding-top: 10px;
+    word-break: break-word;
+  }
+  .notice {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #8a4b12;
+    background: #fff0dc;
+    border: 1px solid #f4d4ac;
+    border-radius: 8px;
+    padding: 5px 10px;
+    margin-bottom: 14px;
+    line-height: 1.45;
+  }
+  .hint {
+    margin: 12px 0 0;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .empty-mark, .err-mark {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 800;
+    margin: 2px 0 10px;
+  }
+  .empty-mark { background: var(--soft); color: var(--accent-deep); }
+  .err-mark { background: #fdece8; color: #c0452e; }
+  .state-title { font-size: 17px; font-weight: 800; color: var(--navy); margin: 0 0 6px; }
+  .state-desc { font-size: 14px; line-height: 1.7; color: var(--muted); margin: 0; word-break: break-word; }
+  .result.is-error { border-color: #f0c8be; }
+  .result.is-fallback { border-color: #f0d5b2; }
+  footer {
+    text-align: center;
+    font-size: 11px;
+    color: #8b94a3;
+    margin-top: 18px;
+    line-height: 1.6;
+  }
 </style>
 </head>
 <body>
-<div class="hero">
-  <div class="wrap">
-    <div class="kicker">30 天习惯打卡</div>
-    <h1>习惯打卡日历</h1>
-    <p class="subtitle">记录每天的小坚持，看见连续进步</p>
-  </div>
-</div>
+<header class="hero">
+  <div class="kicker">日历 · 历史一刻</div>
+  <h1>那天是星期几</h1>
+  <p class="sub">输入日期，查看星期几与那天的一件大事</p>
+</header>
 
-<div class="wrap">
-  <section class="card summary" aria-label="总览">
-    <div class="stat">
-      <div class="stat-label">今日完成</div>
-      <div class="stat-value" id="todayStat">0 / 0</div>
+<main class="app">
+  <section class="panel" aria-label="日期查询">
+    <label class="field-label" for="dateInput">输入日期</label>
+    <div class="input-row">
+      <span class="cal-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+          <line x1="16" y1="3" x2="16" y2="7"></line>
+          <line x1="8" y1="3" x2="8" y2="7"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+      </span>
+      <input id="dateInput" type="text" inputmode="numeric" autocomplete="off" placeholder="例如 2024-02-29" aria-label="日期，格式 年-月-日">
     </div>
-    <div class="stat">
-      <div class="stat-label">30 天总完成率</div>
-      <div class="stat-value"><span id="totalRate">0%</span></div>
-      <div class="stat-bar"><i id="totalBar"></i></div>
+    <div class="quick" id="quick">
+      <button type="button" class="chip" data-fill="today">今天</button>
+      <button type="button" class="chip" data-fill="1949-10-01">1949-10-01</button>
+      <button type="button" class="chip" data-fill="2024-02-29">2024-02-29</button>
+      <button type="button" class="chip" data-fill="2025-02-29">2025-02-29</button>
     </div>
+    <button id="queryBtn" class="primary-btn" type="button">查一查</button>
   </section>
 
-  <div class="section-head">
-    <div class="section-title">我的习惯</div>
-    <div class="legend">
-      <span><i class="swatch on"></i>已完成</span>
-      <span><i class="swatch"></i>未完成</span>
-      <span><i class="swatch today"></i>今天</span>
-    </div>
-  </div>
+  <section id="result" class="result hidden" aria-live="polite"></section>
 
-  <form class="card add-box" id="addForm" autocomplete="off">
-    <div class="add-row">
-      <input type="text" id="habitInput" placeholder="输入新习惯（20 字以内）" maxlength="20" aria-label="新习惯名称">
-      <button type="submit" class="btn primary" id="addBtn">添加</button>
-    </div>
-    <div class="form-msg" id="formMsg" aria-live="polite"></div>
-  </form>
-
-  <div class="habit-list" id="habitList"></div>
-  <div class="card empty" id="emptyState" hidden>
-    <div class="empty-icon">◎</div>
-    <div>还没有习惯，先添加一个开始打卡吧</div>
-  </div>
-
-  <div class="tools">
-    <button type="button" class="btn" id="exportBtn">导出备份</button>
-    <button type="button" class="btn" id="importBtn">导入备份</button>
-    <button type="button" class="btn danger" id="clearBtn">清空全部数据</button>
-  </div>
-  <input type="file" id="importFile" accept=".json,application/json" class="sr-only">
-
-  <details class="help">
-    <summary>使用说明</summary>
-    <div class="help-body">
-      <ul>
-        <li><strong>打卡 / 取消：</strong>点击习惯卡片中的日期格子即可打卡，再点一次取消打卡；带「今天」字样的蓝框格子代表今天，格子按从早到晚排列，共最近 30 天。</li>
-        <li><strong>指标含义：</strong>顶部「今日完成」显示今天已打卡的习惯数与习惯总数，「30 天总完成率」是全部习惯近 30 天打卡次数占可打卡总次数的比例；每张习惯卡片显示「连续 X 天」和该习惯近 30 天的完成率进度条（今天未打卡但昨天已打卡时连续天数仍保留）。</li>
-        <li><strong>管理习惯：</strong>可在上方输入框添加习惯，习惯名不能为空、不能重复且不超过 20 字；卡片右上角可「改名」或「删除」，删除时会二次确认，该习惯的全部打卡记录会一并删除。</li>
-        <li><strong>数据保存：</strong>所有数据只保存在本机浏览器（localStorage）中，不会上传；清除浏览器缓存或更换设备/浏览器会导致数据丢失。</li>
-        <li><strong>备份建议：</strong>请定期点击「导出备份」保存 JSON 文件，需要时用「导入备份」恢复（导入会覆盖当前数据并二次确认）。</li>
-        <li><strong>清空前先备份：</strong>「清空全部数据」会删除全部习惯和打卡记录且无法恢复，操作前请先导出备份。</li>
-      </ul>
-    </div>
-  </details>
-</div>
-
-<div class="toast" id="toast" aria-live="polite"></div>
-
-<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <div class="modal">
-    <h2 id="modalTitle"></h2>
-    <p id="modalMsg"></p>
-    <div class="modal-actions">
-      <button type="button" class="btn" id="modalCancel">取消</button>
-      <button type="button" class="btn danger solid" id="modalOk">确定</button>
-    </div>
-  </div>
-</div>
+  <footer>
+    内置 <span id="eventCount">0</span> 条精确日期历史大事 · 纯本地离线可开 · 星期按本地日期计算
+  </footer>
+</main>
 
 <script>
-(function(){
+(function () {
   'use strict';
-  var KEY = 'habit_tracker_30d_v1';
-  var DEFAULT_NAMES = ['早起', '运动 30 分钟', '阅读 20 分钟', '23 点前睡觉'];
 
-  function pad(n){ return n < 10 ? '0' + n : '' + n; }
-  function dateKey(d){ return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
-  function parseKey(k){ var p = k.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
-  function addDays(d, n){ var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() + n); return x; }
-  function last30Keys(){
+  // 每条记录格式：[完整年, 月, 日, 事件一句话, 来源名称]
+  // 优先收录中国与世界重大事件，日期均按公历核准。
+  var EVENTS = [
+    // 1月
+    [1863,1,1,'美国《解放黑人奴隶宣言》正式生效，宣布叛乱各州的奴隶获得自由','美国国家档案馆'],
+    [1912,1,1,'中华民国临时政府在南京成立，孙中山就任临时大总统','《中华民国史》'],
+    [1919,1,18,'巴黎和会在法国凡尔赛宫开幕','《大英百科全书》'],
+    [1945,1,27,'苏联红军解放奥斯威辛集中营，此日后来被定为国际大屠杀纪念日','联合国'],
+    [1953,1,1,'中国开始执行发展国民经济第一个五年计划','中国政府网'],
+    [1964,1,27,'中国与法国正式建立外交关系，法国成为首个与中国建交的西方大国','外交部'],
+    [1973,1,27,'《巴黎和平协定》签署，越南战争实现停火','《大英百科全书》'],
+    [1979,1,1,'中华人民共和国与美利坚合众国正式建立外交关系','外交部'],
+    [1986,1,28,'美国挑战者号航天飞机升空后爆炸，7名宇航员遇难','NASA'],
+    [1992,1,1,'《中华人民共和国未成年人保护法》正式施行','中国人大网'],
+    [1995,1,1,'世界贸易组织（WTO）正式成立','WTO官网'],
+    [1999,1,1,'欧元正式诞生，作为记账货币在欧盟成员国启用','欧洲中央银行'],
+    [2002,1,1,'欧元纸币与硬币正式流通，成为欧元区法定货币','欧洲中央银行'],
+    [2005,1,14,'欧洲惠更斯号探测器成功登陆土卫六，完成人类首次外太阳系天体软着陆','ESA / NASA'],
+    [2006,1,1,'《农业税条例》废止，中国全面取消农业税','中国政府网'],
+    [2008,1,1,'《中华人民共和国劳动合同法》正式施行','中国人大网'],
+    [2009,1,20,'贝拉克·奥巴马就任美国第44任总统','美国白宫'],
+    [2017,1,20,'唐纳德·特朗普就任美国第45任总统','美国白宫'],
+    [2019,1,3,'嫦娥四号探测器成功着陆月球背面冯·卡门撞击坑，实现人类首次月背软着陆','国家航天局 / 新华社'],
+    [2020,1,23,'武汉开始实施离汉通道管控，抗击新冠疫情进入关键阶段','新华网'],
+    [2021,1,1,'《中华人民共和国民法典》正式施行','中国人大网'],
+    [2021,1,20,'乔·拜登就任美国第46任总统','美国白宫'],
+    [2022,1,1,'《区域全面经济伙伴关系协定》（RCEP）正式生效','中国政府网'],
+
+    // 2月
+    [1809,2,12,'查尔斯·达尔文与亚伯拉罕·林肯同日诞生','《大英百科全书》'],
+    [1904,2,8,'日军突袭旅顺口，日俄战争爆发','《大英百科全书》'],
+    [1912,2,12,'清帝溥仪颁布退位诏书，清朝统治结束','《中国近代史》'],
+    [1930,2,18,'天文学家克莱德·汤博发现冥王星','国际天文学联合会'],
+    [1945,2,4,'雅尔塔会议在苏联克里米亚开幕','《大英百科全书》'],
+    [1945,2,19,'美军开始登陆硫磺岛，硫磺岛战役打响','美国海军陆战队'],
+    [1946,2,14,'世界首台通用电子计算机 ENIAC 在美国宾夕法尼亚大学公开亮相','宾夕法尼亚大学'],
+    [1952,2,6,'伊丽莎白二世继位为英国女王','英国王室'],
+    [1956,2,14,'苏联共产党第二十次代表大会在莫斯科开幕','《大英百科全书》'],
+    [1962,2,20,'约翰·格伦乘友谊7号飞船完成美国首次载人绕地球飞行','NASA'],
+    [1972,2,21,'美国总统尼克松抵达北京，开始访华行程','外交部'],
+    [1972,2,28,'中美双方在上海发表《联合公报》（上海公报）','外交部'],
+    [1986,2,20,'苏联和平号空间站核心舱发射入轨','NASA'],
+    [1989,2,15,'苏联军队全部撤出阿富汗','《大英百科全书》'],
+    [1990,2,11,'纳尔逊·曼德拉结束27年牢狱生涯获释出狱','《大英百科全书》'],
+    [2003,2,1,'美国哥伦比亚号航天飞机返航途中解体，7名宇航员遇难','NASA'],
+    [2004,2,4,'社交网站 Facebook 正式上线','维基百科'],
+    [2008,2,29,'北京首都国际机场3号航站楼正式投入运营','新华社 / 首都国际机场'],
+    [2012,2,29,'世界最高自立式电视塔东京晴空塔竣工，高634米','维基百科 / 东武铁道'],
+    [2016,2,11,'LIGO 宣布首次直接探测到引力波，印证广义相对论预言','LIGO / 加州理工学院'],
+    [2016,2,29,'莱昂纳多·迪卡普里奥凭《荒野猎人》获奥斯卡最佳男主角','奥斯卡金像奖官网'],
+    [2021,2,10,'天问一号探测器成功进入火星停泊轨道','国家航天局'],
+    [2021,2,18,'美国毅力号火星车成功着陆火星耶泽罗撞击坑','NASA'],
+    [2022,2,4,'北京冬季奥林匹克运动会开幕','北京冬奥组委 / 新华社'],
+
+    // 3月
+    [1861,3,4,'亚伯拉罕·林肯就任美国第16任总统','美国白宫'],
+    [1871,3,18,'巴黎公社起义爆发，巴黎民众建立自治政权','《大英百科全书》'],
+    [1871,3,28,'巴黎公社正式宣告成立','《大英百科全书》'],
+    [1876,3,7,'亚历山大·贝尔获得电话发明专利','美国专利商标局'],
+    [1876,3,10,'贝尔拨通世界上第一通电话，说出“沃森先生，请过来”','美国国会图书馆'],
+    [1879,3,14,'阿尔伯特·爱因斯坦诞生','《大英百科全书》'],
+    [1883,3,14,'卡尔·马克思在伦敦逝世','《大英百科全书》'],
+    [1889,3,31,'埃菲尔铁塔在巴黎建成落成','维基百科'],
+    [1930,3,13,'洛厄尔天文台正式公布发现冥王星','维基百科'],
+    [1933,3,4,'富兰克林·罗斯福就任美国第32任总统','美国白宫'],
+    [1954,3,1,'美国在比基尼环礁进行氢弹试验（城堡行动）','美国能源部'],
+    [1957,3,25,'欧洲六国签署《罗马条约》，建立欧洲经济共同体','欧盟官网'],
+    [1965,3,18,'苏联宇航员列昂诺夫完成人类首次太空行走','NASA'],
+    [1968,3,27,'首位进入太空的人类宇航员加加林因飞机事故遇难','NASA'],
+    [1979,3,28,'美国三里岛核电站发生部分堆芯熔毁事故','美国核管理委员会'],
+    [2011,3,11,'日本发生9.0级东日本大地震并引发海啸与福岛核事故','日本气象厅 / 新华社'],
+    [2014,3,8,'马来西亚航空 MH370 航班失联','马来西亚交通部 / 新华社'],
+    [2019,3,10,'埃塞俄比亚航空 ET302 航班坠毁，波音737 MAX 随后全球停飞','新华社'],
+
+    // 4月
+    [1789,4,30,'乔治·华盛顿就任美国第一任总统','美国白宫'],
+    [1896,4,6,'首届现代奥林匹克运动会在希腊雅典开幕','国际奥委会'],
+    [1906,4,18,'美国旧金山发生里氏7.9级大地震并引发大火','美国地质调查局'],
+    [1912,4,15,'泰坦尼克号邮轮在北大西洋撞冰山沉没','英国贸易委员会调查报告'],
+    [1949,4,23,'中国人民解放军占领南京','《中国人民解放军战史》'],
+    [1953,4,25,'沃森和克里克在《自然》杂志发表 DNA 双螺旋结构论文','《自然》杂志'],
+    [1961,4,12,'尤里·加加林乘东方1号飞船成为首位进入太空的人类','NASA'],
+    [1970,4,24,'中国第一颗人造地球卫星“东方红一号”发射成功','国家航天局 / 新华社'],
+    [1981,4,12,'美国哥伦比亚号航天飞机首次发射升空','NASA'],
+    [1986,4,26,'苏联切尔诺贝利核电站发生严重爆炸泄漏事故','国际原子能机构'],
+    [1990,4,24,'哈勃空间望远镜由发现号航天飞机发射入轨','NASA'],
+    [1994,4,20,'中国实现与国际互联网全功能连接','中国互联网络信息中心（CNNIC）'],
+    [2003,4,14,'人类基因组计划宣布完成人类基因组序列测定','美国国家人类基因组研究所'],
+    [2010,4,14,'青海玉树发生7.1级强烈地震','中国地震台网 / 新华社'],
+    [2019,4,10,'事件视界望远镜公布人类首张黑洞照片','事件视界望远镜（EHT）合作组'],
+    [2021,4,29,'中国空间站天和核心舱发射成功','国家航天局 / 新华社'],
+    [2024,4,25,'神舟十八号载人飞船发射成功','中国载人航天工程办公室'],
+    [2025,4,24,'神舟二十号载人飞船发射成功','中国载人航天工程办公室'],
+
+    // 5月
+    [1869,5,10,'美国横贯大陆铁路在犹他州普罗蒙托里角接轨通车','美国国家公园管理局'],
+    [1927,5,20,'查尔斯·林白从纽约起飞，开始首次单人不停顿飞越大西洋','美国国家航空航天博物馆'],
+    [1937,5,6,'德国兴登堡号飞艇在美国新泽西州着陆时起火爆炸','《大英百科全书》'],
+    [1945,5,8,'德国无条件投降生效，欧洲战场第二次世界大战胜利结束','联合国'],
+    [1951,5,23,'中央人民政府与西藏地方政府签订《十七条协议》，西藏实现和平解放','中国政府网'],
+    [1953,5,29,'埃德蒙·希拉里与丹增·诺盖首次登顶珠穆朗玛峰','《大英百科全书》'],
+    [1961,5,5,'艾伦·谢泼德乘自由7号飞船成为首位进入太空的美国人','NASA'],
+    [1961,5,25,'美国总统肯尼迪提出在1970年前实现载人登月的国家目标','NASA'],
+    [2008,5,12,'四川汶川发生里氏8.0级特大地震','中国地震台网 / 新华社'],
+    [2010,5,1,'中国2010年上海世界博览会开幕','上海世博会组委会'],
+    [2021,5,15,'天问一号着陆巡视器成功着陆火星，祝融号火星车驶上火星表面','国家航天局'],
+    [2023,5,30,'神舟十六号载人飞船发射成功','中国载人航天工程办公室'],
+    [2024,5,3,'嫦娥六号探测器发射成功，开启人类首次月球背面采样返回任务','国家航天局'],
+
+    // 6月
+    [1942,6,4,'中途岛海战爆发，太平洋战争出现转折','美国海军历史与遗产司令部'],
+    [1963,6,16,'瓦莲京娜·捷列什科娃成为首位进入太空的女性','NASA'],
+    [1944,6,6,'盟军在法国诺曼底登陆，开辟欧洲第二战场','《大英百科全书》'],
+    [1965,6,3,'爱德华·怀特完成美国首次太空行走','NASA'],
+    [1967,6,17,'中国第一颗氢弹爆炸成功','中国政府网 / 新华社'],
+    [1983,6,18,'萨莉·莱德成为首位进入太空的美国女性','NASA'],
+    [2012,6,16,'神舟九号载人飞船发射，刘洋成为中国首位进入太空的女航天员','中国载人航天工程办公室'],
+    [2012,6,24,'蛟龙号载人潜水器在马里亚纳海沟下潜突破7000米深度','国家海洋局 / 新华社'],
+    [2013,6,11,'神舟十号载人飞船发射成功','中国载人航天工程办公室'],
+    [2020,6,23,'北斗三号最后一颗全球组网卫星发射成功，北斗全球系统完成组网','中国卫星导航系统管理办公室 / 新华社'],
+    [2021,6,17,'神舟十二号发射，航天员首次进驻中国空间站','中国载人航天工程办公室'],
+    [2022,6,5,'神舟十四号载人飞船发射成功','中国载人航天工程办公室'],
+    [2024,6,25,'嫦娥六号返回器携带月球背面样品在内蒙古安全着陆','国家航天局 / 新华社'],
+
+    // 7月
+    [1687,7,5,'艾萨克·牛顿《自然哲学的数学原理》出版','《大英百科全书》'],
+    [1776,7,4,'美国大陆会议通过《独立宣言》，宣布脱离英国独立','美国国家档案馆'],
+    [1789,7,14,'巴黎民众攻占巴士底狱，法国大革命爆发','《大英百科全书》'],
+    [1930,7,13,'首届国际足联世界杯在乌拉圭蒙得维的亚开幕','国际足联'],
+    [1937,7,7,'卢沟桥事变爆发，中国全民族抗战开始','中国人民抗日战争纪念馆'],
+    [1953,7,27,'朝鲜停战协定在板门店签署','中国政府网 /《大英百科全书》'],
+    [1969,7,20,'阿波罗11号登月，尼尔·阿姆斯特朗成为首位踏上月球的人类','NASA'],
+    [1976,7,20,'美国海盗1号探测器成功着陆火星','NASA'],
+    [1976,7,28,'河北唐山发生7.8级强烈地震','中国地震台网 / 新华社'],
+    [1984,7,29,'许海峰夺得中国奥运史上第一枚金牌','国际奥委会 / 中国奥委会'],
+    [1996,7,5,'克隆羊“多莉”在英国爱丁堡大学罗斯林研究所诞生','罗斯林研究所'],
+    [1997,7,1,'香港回归祖国，中华人民共和国香港特别行政区成立','中国政府网'],
+    [2001,7,13,'北京获得2008年夏季奥运会举办权','国际奥委会'],
+    [2006,7,1,'青藏铁路全线建成通车','中国政府网 / 新华社'],
+    [2012,7,27,'伦敦夏季奥林匹克运动会开幕','国际奥委会'],
+    [2015,7,14,'美国新视野号探测器飞掠冥王星，传回清晰近照','NASA'],
+    [2020,7,23,'中国首次火星探测任务“天问一号”探测器发射成功','国家航天局'],
+    [2021,7,23,'2020年东京奥运会开幕（因疫情延期至2021年举行）','国际奥委会'],
+    [2024,7,26,'巴黎夏季奥林匹克运动会开幕','国际奥委会'],
+
+    // 8月
+    [1883,8,27,'印度尼西亚喀拉喀托火山剧烈喷发','《大英百科全书》'],
+    [1945,8,6,'美国向日本广岛投下第一颗原子弹','美国能源部'],
+    [1945,8,9,'美国向日本长崎投下第二颗原子弹','美国能源部'],
+    [1945,8,15,'日本宣布无条件投降，抗日战争取得胜利','新华社 / 日本国立国会图书馆'],
+    [1975,8,20,'美国海盗1号火星探测器发射升空','NASA'],
+    [1977,8,20,'美国旅行者2号探测器发射升空','NASA'],
+    [1989,8,25,'旅行者2号飞掠海王星，传回海王星近距影像','NASA'],
+    [2006,8,24,'国际天文学联合会通过新定义，冥王星被划为矮行星','国际天文学联合会'],
+    [2008,8,8,'北京夏季奥林匹克运动会开幕','国际奥委会 / 北京奥组委'],
+    [2012,8,6,'美国好奇号火星车成功着陆火星盖尔撞击坑','NASA'],
+    [2016,8,5,'里约热内卢夏季奥运会开幕','国际奥委会'],
+    [2016,8,16,'中国墨子号量子科学实验卫星发射成功','中国科学院 / 新华社'],
+
+    // 9月
+    [1923,9,1,'日本关东大地震发生','日本气象厅'],
+    [1928,9,28,'亚历山大·弗莱明发现青霉素','《大英百科全书》'],
+    [1931,9,18,'九一八事变爆发，日本关东军侵占中国东北','《中国抗日战争史》'],
+    [1939,9,1,'德国入侵波兰，第二次世界大战全面爆发','《大英百科全书》'],
+    [1945,9,2,'日本正式签署投降书，第二次世界大战结束','联合国 / 美国国家档案馆'],
+    [1945,9,9,'中国战区受降仪式在南京举行','中国第二历史档案馆'],
+    [1954,9,20,'第一届全国人民代表大会第一次会议通过《中华人民共和国宪法》','中国人大网'],
+    [1972,9,29,'中日邦交正常化，两国签署《中日联合声明》','外交部'],
+    [1977,9,5,'美国旅行者1号探测器发射升空','NASA'],
+    [1990,9,22,'北京第十一届亚洲运动会开幕','北京亚运会组委会'],
+    [2008,9,25,'神舟七号载人飞船发射成功','中国载人航天工程办公室'],
+    [2008,9,27,'航天员翟志刚完成中国首次太空行走','中国载人航天工程办公室'],
+    [2011,9,29,'中国第一个目标飞行器天宫一号发射成功','中国载人航天工程办公室'],
+    [2016,9,15,'中国天宫二号空间实验室发射成功','中国载人航天工程办公室'],
+
+    // 10月
+    [1886,10,28,'美国自由女神像正式揭幕','美国国家公园管理局'],
+    [1911,10,10,'武昌起义爆发，辛亥革命拉开序幕','《中国近代史》'],
+    [1929,10,24,'纽约证券交易所股价暴跌，“黑色星期四”拉开大萧条序幕','《大英百科全书》'],
+    [1945,10,24,'《联合国宪章》生效，联合国正式成立','联合国'],
+    [1945,10,25,'中国战区台湾省受降仪式在台北举行，台湾光复','中国政府网'],
+    [1947,10,14,'查克·耶格尔驾驶 X-1 试验机首次突破音障','NASA'],
+    [1949,10,1,'中华人民共和国中央人民政府成立，开国大典在北京天安门广场举行','中国政府网'],
+    [1957,10,4,'苏联成功发射人类第一颗人造地球卫星“斯普特尼克1号”','NASA'],
+    [1964,10,16,'中国第一颗原子弹在罗布泊爆炸成功','中国政府网 / 新华社'],
+    [1966,10,27,'中国首次导弹核武器试验取得成功','中国政府网'],
+    [1971,10,25,'联合国大会第26届会议恢复中华人民共和国在联合国的一切合法权利','联合国'],
+    [2003,10,15,'神舟五号载人飞船发射成功，杨利伟成为中国首位航天员','中国载人航天工程办公室'],
+    [2005,10,12,'神舟六号载人飞船发射成功','中国载人航天工程办公室'],
+    [2007,10,24,'中国首颗探月卫星嫦娥一号发射成功','国家航天局'],
+    [2012,10,11,'莫言获得诺贝尔文学奖，成为首位获此奖的中国籍作家','瑞典学院'],
+    [2015,10,5,'屠呦呦获得诺贝尔生理学或医学奖，以表彰其发现青蒿素','瑞典卡罗林斯卡学院'],
+    [2016,10,17,'神舟十一号载人飞船发射成功','中国载人航天工程办公室'],
+    [2021,10,16,'神舟十三号载人飞船发射成功','中国载人航天工程办公室'],
+    [2023,10,26,'神舟十七号载人飞船发射成功','中国载人航天工程办公室'],
+    [2024,10,30,'神舟十九号载人飞船发射成功','中国载人航天工程办公室'],
+
+    // 11月
+    [1755,11,1,'葡萄牙里斯本发生强烈地震并引发海啸与大火','《大英百科全书》'],
+    [1783,11,21,'蒙哥尔菲兄弟完成人类首次热气球载人自由飞行','《大英百科全书》'],
+    [1859,11,24,'查尔斯·达尔文《物种起源》正式出版','《大英百科全书》'],
+    [1872,11,30,'英格兰与苏格兰举行首场国际足球比赛','国际足联'],
+    [1895,11,8,'威廉·伦琴发现 X 射线','《大英百科全书》'],
+    [1918,11,11,'第一次世界大战停战协定在法国贡比涅森林签署','《大英百科全书》'],
+    [1945,11,20,'纽伦堡国际军事法庭开庭，审判纳粹战犯','维基百科'],
+    [1956,11,22,'墨尔本奥运会开幕，奥运会首次在大洋洲举办','国际奥委会'],
+    [1969,11,19,'美国阿波罗12号任务登月，宇航员踏上月球表面','NASA'],
+    [1989,11,9,'柏林墙开放，两德统一进程启动','《大英百科全书》'],
+    [1999,11,20,'中国神舟一号无人试验飞船发射成功','中国载人航天工程办公室'],
+    [2020,11,24,'嫦娥五号探测器发射成功，执行月球采样返回任务','国家航天局'],
+    [2022,11,29,'神舟十五号载人飞船发射成功','中国载人航天工程办公室'],
+
+    // 12月
+    [1791,12,15,'美国《权利法案》正式获得批准生效','美国国家档案馆'],
+    [1895,12,28,'卢米埃尔兄弟在巴黎首次公开放映电影，电影由此诞生','法国电影资料馆'],
+    [1901,12,10,'第一届诺贝尔奖在瑞典斯德哥尔摩颁发','诺贝尔基金会'],
+    [1903,12,17,'莱特兄弟完成人类首次有动力、可操纵的持续飞行','NASA / 史密森尼学会'],
+    [1937,12,13,'侵华日军攻陷南京，南京大屠杀开始','侵华日军南京大屠杀遇难同胞纪念馆'],
+    [1941,12,7,'日本偷袭美国珍珠港海军基地，太平洋战争爆发','美国海军历史与遗产司令部'],
+    [1948,12,10,'联合国大会通过《世界人权宣言》','联合国'],
+    [1968,12,24,'阿波罗8号进入月球轨道，宇航员拍下著名照片《地出》','NASA'],
+    [1991,12,26,'苏联最高苏维埃宣布苏联停止存在','《大英百科全书》'],
+    [1999,12,20,'澳门回归祖国，中华人民共和国澳门特别行政区成立','中国政府网'],
+    [2001,12,11,'中国正式加入世界贸易组织（WTO）','商务部 / WTO官网'],
+    [2004,12,26,'印度洋发生9.1级大地震并引发特大海啸','美国地质调查局'],
+    [2013,12,14,'嫦娥三号探测器成功着陆月球虹湾地区','国家航天局'],
+    [2021,12,25,'詹姆斯·韦布空间望远镜发射升空','NASA / ESA']
+  ];
+
+  var WEEKDAYS = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+  var input = document.getElementById('dateInput');
+  var button = document.getElementById('queryBtn');
+  var result = document.getElementById('result');
+  var quick = document.getElementById('quick');
+  document.getElementById('eventCount').textContent = String(EVENTS.length);
+
+  function isLeap(y) {
+    return (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+  }
+
+  function daysInMonth(y, m) {
+    return [31, isLeap(y) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1];
+  }
+
+  function parseDate(raw) {
+    var s = String(raw || '').trim().replace(/\s+/g, '');
+    var m = s.match(/^(\d{4})[-/.年](\d{1,2})[-/.月](\d{1,2})日?$/);
+    if (!m) {
+      return { ok: false, msg: '请用「年-月-日」格式输入，例如 2024-02-29（也支持 2024/2/29、2024年2月29日）。' };
+    }
+    var y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+    if (y < 1000 || y > 9999) {
+      return { ok: false, msg: '年份请在 1000 至 9999 之间，例如 1949-10-01。' };
+    }
+    if (mo < 1 || mo > 12) {
+      return { ok: false, msg: mo + ' 月不存在哦，月份应在 1 至 12 之间。' };
+    }
+    if (d < 1) {
+      return { ok: false, msg: '日期从 1 日开始，请检查后重新输入。' };
+    }
+    var max = daysInMonth(y, mo);
+    if (d > max) {
+      if (mo === 2 && d === 29) {
+        return { ok: false, msg: y + ' 年不是闰年，2 月只有 28 天，没有 2 月 29 日。闰年需能被 4 整除且不能被 100 整除，或能被 400 整除。' };
+      }
+      return { ok: false, msg: y + ' 年 ' + mo + ' 月只有 ' + max + ' 天，没有 ' + d + ' 日，请核对后重填。' };
+    }
+    return { ok: true, y: y, m: mo, d: d };
+  }
+
+  function pad2(n) { return n < 10 ? '0' + n : String(n); }
+  function fmt(y, m, d) { return y + '年' + m + '月' + d + '日'; }
+  function fmtInput(y, m, d) { return y + '-' + pad2(m) + '-' + pad2(d); }
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  // 用本地 Date 构造函数避免 UTC 换算导致的日期与星期错位
+  function weekdayOf(y, m, d) {
+    return WEEKDAYS[new Date(y, m - 1, d).getDay()];
+  }
+
+  function dateHead(p) {
+    return '<div class="date-line"><span class="date-main">' + fmt(p.y, p.m, p.d) +
+      '</span><span class="weekday">' + weekdayOf(p.y, p.m, p.d) + '</span></div><div class="rule"></div>';
+  }
+
+  function showError(msg) {
+    result.className = 'result is-error';
+    result.innerHTML = '<div class="err-mark" aria-hidden="true">!</div>' +
+      '<div class="state-title">这个日期需要调整一下</div>' +
+      '<p class="state-desc">' + escapeHtml(msg) + '</p>';
+  }
+
+  function showExact(p, e) {
+    result.className = 'result is-exact';
+    result.innerHTML = dateHead(p) +
+      '<div class="section-label">那天的大事</div>' +
+      '<div class="event-year">' + e[0] + ' 年 · 当日发生</div>' +
+      '<p class="event-text">' + escapeHtml(e[3]) + '</p>' +
+      '<div class="source">来源：' + escapeHtml(e[4]) + '</div>';
+  }
+
+  function showFallback(p, e) {
+    result.className = 'result is-fallback';
+    result.innerHTML = dateHead(p) +
+      '<div class="notice">历史上的今天 · 非输入年份发生</div>' +
+      '<div class="section-label">同月日的一件大事</div>' +
+      '<div class="event-year">该事件发生于 ' + fmt(e[0], e[1], e[2]) + '</div>' +
+      '<p class="event-text">' + escapeHtml(e[3]) + '</p>' +
+      '<div class="source">来源：' + escapeHtml(e[4]) + '</div>' +
+      '<p class="hint">' + fmt(p.y, p.m, p.d) + ' 当天暂未收录专属大事；上方为 ' + p.m + ' 月 ' + p.d +
+      ' 日的历史事件，年份已如实标注，并非发生于你输入的年份。</p>';
+  }
+
+  function showEmpty(p) {
+    result.className = 'result is-empty';
+    result.innerHTML = dateHead(p) +
+      '<div class="empty-mark" aria-hidden="true">✦</div>' +
+      '<div class="state-title">暂无收录</div>' +
+      '<p class="state-desc">这一天还没有收录确切的历史大事，换个日期试试吧。</p>';
+  }
+
+  function query(raw) {
+    var p = parseDate(raw);
+    if (!p.ok) { showError(p.msg); return; }
+
+    var exact = null;
+    for (var i = 0; i < EVENTS.length; i++) {
+      var e = EVENTS[i];
+      if (e[0] === p.y && e[1] === p.m && e[2] === p.d) { exact = e; break; }
+    }
+    if (exact) { showExact(p, exact); return; }
+
+    var sameMD = [];
+    for (var j = 0; j < EVENTS.length; j++) {
+      var c = EVENTS[j];
+      if (c[1] === p.m && c[2] === p.d && c[0] !== p.y) sameMD.push(c);
+    }
+    if (sameMD.length) {
+      sameMD.sort(function (a, b) {
+        var pa = a[0] <= p.y ? 0 : 1, pb = b[0] <= p.y ? 0 : 1;
+        if (pa !== pb) return pa - pb;
+        return Math.abs(a[0] - p.y) - Math.abs(b[0] - p.y);
+      });
+      showFallback(p, sameMD[0]);
+      return;
+    }
+    showEmpty(p);
+  }
+
+  function fillToday() {
     var t = new Date();
-    var arr = [];
-    for (var i = 29; i >= 0; i--) arr.push(dateKey(addDays(t, -i)));
-    return arr;
-  }
-  function charLen(s){ return Array.from(s.trim()).length; }
-  function makeId(){
-    return 'h_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
-  }
-  function isPlainObject(v){ return !!v && typeof v === 'object' && !Array.isArray(v); }
-
-  function defaultState(){
-    return {
-      version: 1,
-      habits: DEFAULT_NAMES.map(function(name, i){ return { id: makeId(), name: name, order: i }; }),
-      records: {}
-    };
-  }
-  function cleanRecords(records, validIds){
-    var out = {};
-    if (!isPlainObject(records)) return out;
-    Object.keys(records).forEach(function(d){
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || !isPlainObject(records[d])) return;
-      var day = {};
-      Object.keys(records[d]).forEach(function(id){
-        if (records[d][id] === true && validIds[id]) day[id] = true;
-      });
-      if (Object.keys(day).length) out[d] = day;
-    });
-    return out;
-  }
-  function validateBackup(obj){
-    if (!isPlainObject(obj) || obj.version !== 1) return false;
-    if (!Array.isArray(obj.habits) || !isPlainObject(obj.records)) return false;
-    var ids = {}, names = {};
-    for (var i = 0; i < obj.habits.length; i++){
-      var h = obj.habits[i];
-      if (!isPlainObject(h)) return false;
-      if (typeof h.id !== 'string' || !h.id.trim()) return false;
-      if (typeof h.name !== 'string' || !h.name.trim() || charLen(h.name) > 20) return false;
-      var nm = h.name.trim();
-      if (ids[h.id] || names[nm]) return false;
-      ids[h.id] = true; names[nm] = true;
-    }
-    var days = Object.keys(obj.records);
-    for (var j = 0; j < days.length; j++){
-      var k = days[j], day = obj.records[k];
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(k) || !isPlainObject(day)) return false;
-      var hs = Object.keys(day);
-      for (var m = 0; m < hs.length; m++){
-        if (day[hs[m]] !== true) return false;
-      }
-    }
-    return true;
-  }
-  function loadState(){
-    var fallback = defaultState();
-    var raw;
-    try { raw = localStorage.getItem(KEY); } catch(e){ return fallback; }
-    var result = fallback;
-    if (raw){
-      try {
-        var obj = JSON.parse(raw);
-        if (validateBackup(obj)){
-          var validIds = {};
-          obj.habits.forEach(function(h){ validIds[h.id] = true; });
-          result = {
-            version: 1,
-            habits: obj.habits.map(function(h, i){
-              return { id: h.id, name: h.name.trim(), order: typeof h.order === 'number' ? h.order : i };
-            }),
-            records: cleanRecords(obj.records, validIds)
-          };
-        }
-      } catch(e){ result = fallback; }
-    }
-    try { localStorage.setItem(KEY, JSON.stringify(result)); } catch(e){}
-    return result;
-  }
-  function saveState(){
-    try { localStorage.setItem(KEY, JSON.stringify(state)); }
-    catch(e){ toast('保存失败，请检查浏览器存储权限'); }
+    input.value = fmtInput(t.getFullYear(), t.getMonth() + 1, t.getDate());
   }
 
-  var state = loadState();
-  var days = last30Keys();
-  var today = days[days.length - 1];
-  var yesterday = dateKey(addDays(new Date(), -1));
-  var $ = function(id){ return document.getElementById(id); };
-
-  var toastTimer = null;
-  function toast(msg){
-    var el = $('toast');
-    el.textContent = msg;
-    el.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 1900);
-  }
-
-  function dialog(title, message, okText, isAlert){
-    return new Promise(function(resolve){
-      var mask = $('modalMask');
-      $('modalTitle').textContent = title;
-      $('modalMsg').textContent = message;
-      $('modalOk').textContent = okText || '确定';
-      $('modalOk').className = 'btn ' + (isAlert ? 'primary' : 'danger solid');
-      $('modalCancel').hidden = !!isAlert;
-      mask.classList.add('show');
-      function finish(val){
-        mask.classList.remove('show');
-        $('modalOk').removeEventListener('click', onOk);
-        $('modalCancel').removeEventListener('click', onCancel);
-        mask.removeEventListener('click', onMask);
-        resolve(val);
-      }
-      function onOk(){ finish(true); }
-      function onCancel(){ finish(false); }
-      function onMask(e){ if (e.target === mask && !isAlert) finish(false); }
-      $('modalOk').addEventListener('click', onOk);
-      $('modalCancel').addEventListener('click', onCancel);
-      mask.addEventListener('click', onMask);
-    });
-  }
-
-  function sortedHabits(){
-    return state.habits.slice().sort(function(a, b){ return a.order - b.order; });
-  }
-  function checkedOn(day, id){
-    var rec = state.records[day];
-    return !!(rec && rec[id] === true);
-  }
-  function streakOf(id){
-    var start = null;
-    if (checkedOn(today, id)) start = today;
-    else if (checkedOn(yesterday, id)) start = yesterday;
-    else return 0;
-    var d = parseKey(start), n = 0;
-    while (checkedOn(dateKey(d), id)){
-      n++;
-      d = addDays(d, -1);
-    }
-    return n;
-  }
-  function habitRate(id){
-    var c = 0;
-    for (var i = 0; i < days.length; i++) if (checkedOn(days[i], id)) c++;
-    return Math.round(c / 30 * 100);
-  }
-  function totalRateNum(){
-    var n = state.habits.length;
-    if (!n) return 0;
-    var c = 0;
-    for (var i = 0; i < days.length; i++){
-      var rec = state.records[days[i]];
-      if (!rec) continue;
-      for (var j = 0; j < n; j++) if (rec[state.habits[j].id] === true) c++;
-    }
-    return Math.round(c / (n * 30) * 100);
-  }
-
-  function renderHabits(){
-    var list = $('habitList');
-    list.innerHTML = '';
-    var habits = sortedHabits();
-    $('emptyState').hidden = habits.length > 0;
-
-    habits.forEach(function(h){
-      var card = document.createElement('div');
-      card.className = 'habit-card';
-      card.dataset.id = h.id;
-
-      var top = document.createElement('div');
-      top.className = 'habit-top';
-      var name = document.createElement('div');
-      name.className = 'habit-name';
-      name.textContent = h.name;
-      var actions = document.createElement('div');
-      actions.className = 'habit-actions';
-
-      var editBtn = document.createElement('button');
-      editBtn.type = 'button';
-      editBtn.className = 'btn ghost';
-      editBtn.textContent = '改名';
-      editBtn.setAttribute('aria-label', '重命名 ' + h.name);
-      editBtn.addEventListener('click', function(){ startEdit(card, h); });
-
-      var delBtn = document.createElement('button');
-      delBtn.type = 'button';
-      delBtn.className = 'btn ghost';
-      delBtn.textContent = '删除';
-      delBtn.setAttribute('aria-label', '删除 ' + h.name);
-      delBtn.addEventListener('click', function(){ deleteHabit(h); });
-
-      actions.appendChild(editBtn);
-      actions.appendChild(delBtn);
-      top.appendChild(name);
-      top.appendChild(actions);
-      card.appendChild(top);
-
-      var editRow = document.createElement('div');
-      editRow.className = 'habit-edit-row';
-      var editInput = document.createElement('input');
-      editInput.type = 'text';
-      editInput.maxLength = 20;
-      editInput.value = h.name;
-      editInput.setAttribute('aria-label', '编辑习惯名称');
-      var saveBtn = document.createElement('button');
-      saveBtn.type = 'button';
-      saveBtn.className = 'btn primary';
-      saveBtn.textContent = '保存';
-      var cancelBtn = document.createElement('button');
-      cancelBtn.type = 'button';
-      cancelBtn.className = 'btn';
-      cancelBtn.textContent = '取消';
-      var editMsg = document.createElement('div');
-      editMsg.className = 'form-msg';
-      editMsg.style.flexBasis = '100%';
-      editMsg.style.marginTop = '0';
-      editRow.appendChild(editInput);
-      editRow.appendChild(saveBtn);
-      editRow.appendChild(cancelBtn);
-      editRow.appendChild(editMsg);
-      card.appendChild(editRow);
-
-      function closeEdit(){ card.classList.remove('editing'); editMsg.textContent = ''; }
-      cancelBtn.addEventListener('click', closeEdit);
-      saveBtn.addEventListener('click', function(){
-        var err = validateName(editInput.value, h.id);
-        if (err){ editMsg.textContent = err; return; }
-        h.name = editInput.value.trim();
-        saveState();
-        closeEdit();
-        renderHabits();
-        toast('已修改习惯名称');
-      });
-      editInput.addEventListener('keydown', function(e){
-        if (e.key === 'Enter'){ e.preventDefault(); saveBtn.click(); }
-        if (e.key === 'Escape') closeEdit();
-      });
-
-      var meta = document.createElement('div');
-      meta.className = 'habit-meta';
-      var streak = document.createElement('span');
-      streak.className = 'streak';
-      var rate = document.createElement('span');
-      rate.className = 'rate';
-      meta.appendChild(streak);
-      meta.appendChild(rate);
-      card.appendChild(meta);
-
-      var barWrap = document.createElement('div');
-      barWrap.className = 'bar-wrap';
-      var barFill = document.createElement('div');
-      barFill.className = 'bar-fill';
-      barWrap.appendChild(barFill);
-      card.appendChild(barWrap);
-
-      var grid = document.createElement('div');
-      grid.className = 'grid';
-      days.forEach(function(dk){
-        var d = parseKey(dk);
-        var cell = document.createElement('button');
-        cell.type = 'button';
-        cell.className = 'cell';
-        if (dk === today) cell.classList.add('today');
-        cell.dataset.date = dk;
-        cell.dataset.habit = h.id;
-        cell.setAttribute('aria-label', (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + h.name);
-        var label = document.createElement('span');
-        label.className = 'day-label';
-        label.textContent = dk === today ? '今天' : String(d.getDate());
-        var tick = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-        tick.setAttribute('class', 'tick');
-        tick.setAttribute('viewBox', '0 0 16 16');
-        tick.setAttribute('aria-hidden', 'true');
-        var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-        path.setAttribute('d', 'M3 8.4 L6.4 11.8 L13 4.6');
-        tick.appendChild(path);
-        cell.appendChild(label);
-        cell.appendChild(tick);
-        cell.addEventListener('click', function(){ toggle(dk, h.id, cell); });
-        grid.appendChild(cell);
-      });
-      card.appendChild(grid);
-      list.appendChild(card);
-    });
-    updateMetrics();
-  }
-
-  function updateMetrics(){
-    var habits = sortedHabits();
-    var doneToday = 0;
-    habits.forEach(function(h){ if (checkedOn(today, h.id)) doneToday++; });
-    $('todayStat').textContent = doneToday + ' / ' + habits.length;
-    var tr = totalRateNum();
-    $('totalRate').textContent = tr + '%';
-    $('totalBar').style.width = tr + '%';
-
-    habits.forEach(function(h){
-      var card = $('habitList').querySelector('.habit-card[data-id="' + h.id + '"]');
-      if (!card) return;
-      card.querySelector('.streak').textContent = '连续 ' + streakOf(h.id) + ' 天';
-      var r = habitRate(h.id);
-      card.querySelector('.rate').textContent = '完成率 ' + r + '%';
-      card.querySelector('.bar-fill').style.width = r + '%';
-      var cells = card.querySelectorAll('.cell');
-      for (var i = 0; i < cells.length; i++){
-        var c = cells[i];
-        var on = checkedOn(c.dataset.date, h.id);
-        c.classList.toggle('checked', on);
-        c.setAttribute('aria-pressed', on ? 'true' : 'false');
-      }
-    });
-  }
-
-  function toggle(dk, id, cell){
-    if (!state.records[dk]) state.records[dk] = {};
-    if (state.records[dk][id] === true){
-      delete state.records[dk][id];
-      if (!Object.keys(state.records[dk]).length) delete state.records[dk];
-      toast('已取消打卡');
-    } else {
-      state.records[dk][id] = true;
-      toast('打卡成功');
-    }
-    saveState();
-    updateMetrics();
-    cell.classList.remove('pop');
-    void cell.offsetWidth;
-    if (checkedOn(dk, id)) cell.classList.add('pop');
-  }
-
-  function validateName(value, excludeId){
-    var name = value.trim();
-    if (!name) return '习惯名称不能为空';
-    if (charLen(name) > 20) return '习惯名称不能超过 20 字';
-    for (var i = 0; i < state.habits.length; i++){
-      if (state.habits[i].id !== excludeId && state.habits[i].name === name) return '该习惯已存在，请勿重复添加';
-    }
-    return '';
-  }
-
-  $('addForm').addEventListener('submit', function(e){
-    e.preventDefault();
-    var input = $('habitInput');
-    var msg = $('formMsg');
-    var err = validateName(input.value, null);
-    if (err){ msg.textContent = err; return; }
-    var maxOrder = -1;
-    state.habits.forEach(function(h){ if (h.order > maxOrder) maxOrder = h.order; });
-    state.habits.push({ id: makeId(), name: input.value.trim(), order: maxOrder + 1 });
-    input.value = '';
-    msg.textContent = '';
-    saveState();
-    renderHabits();
-    toast('已添加习惯');
+  button.addEventListener('click', function () { query(input.value); });
+  input.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Enter') { ev.preventDefault(); query(input.value); }
   });
-  $('habitInput').addEventListener('input', function(){ $('formMsg').textContent = ''; });
-
-  function startEdit(card, h){
-    card.classList.add('editing');
-    var input = card.querySelector('.habit-edit-row input');
-    input.value = h.name;
-    card.querySelector('.form-msg').textContent = '';
-    input.focus();
-    input.select();
-  }
-
-  function deleteHabit(h){
-    dialog('删除习惯', '确定删除「' + h.name + '」吗？该习惯的全部打卡记录会一并删除，且无法恢复。', '删除', false)
-      .then(function(ok){
-        if (!ok) return;
-        state.habits = state.habits.filter(function(x){ return x.id !== h.id; });
-        Object.keys(state.records).forEach(function(dk){
-          delete state.records[dk][h.id];
-          if (!Object.keys(state.records[dk]).length) delete state.records[dk];
-        });
-        saveState();
-        renderHabits();
-        toast('已删除习惯');
-      });
-  }
-
-  $('exportBtn').addEventListener('click', function(){
-    var payload = {
-      version: 1,
-      habits: sortedHabits(),
-      records: state.records
-    };
-    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement('a');
-    a.href = url;
-    a.download = 'habit-backup-' + today + '.json';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
-    toast('备份已导出');
+  quick.addEventListener('click', function (ev) {
+    var btn = ev.target.closest('button[data-fill]');
+    if (!btn) return;
+    var v = btn.getAttribute('data-fill');
+    if (v === 'today') fillToday();
+    else input.value = v;
+    query(input.value);
+    input.blur();
   });
 
-  $('importBtn').addEventListener('click', function(){ $('importFile').click(); });
-  $('importFile').addEventListener('change', function(e){
-    var file = e.target.files && e.target.files[0];
-    e.target.value = '';
-    if (!file) return;
-    var reader = new FileReader();
-    reader.onload = function(){
-      var obj = null;
-      try { obj = JSON.parse(String(reader.result)); } catch(err){ obj = null; }
-      if (!validateBackup(obj)){
-        dialog('导入失败', '文件格式不正确，请选择本页面导出的备份文件', '知道了', true);
-        return;
-      }
-      dialog('导入备份', '导入备份将覆盖当前全部习惯和打卡数据，确定继续吗？', '覆盖导入', false)
-        .then(function(ok){
-          if (!ok) return;
-          var validIds = {};
-          obj.habits.forEach(function(h){ validIds[h.id] = true; });
-          state = {
-            version: 1,
-            habits: obj.habits.map(function(h, i){
-              return { id: h.id, name: h.name.trim(), order: typeof h.order === 'number' ? h.order : i };
-            }),
-            records: cleanRecords(obj.records, validIds)
-          };
-          saveState();
-          renderHabits();
-          toast('备份已恢复');
-        });
-    };
-    reader.onerror = function(){ dialog('导入失败', '文件格式不正确，请选择本页面导出的备份文件', '知道了', true); };
-    reader.readAsText(file, 'utf-8');
-  });
+  fillToday();
+  query(input.value);
 
-  $('clearBtn').addEventListener('click', function(){
-    dialog('清空全部数据', '将删除全部习惯和打卡数据，且无法恢复。清空前请先导出备份，确定要清空吗？', '清空全部', false)
-      .then(function(ok){
-        if (!ok) return;
-        state = { version: 1, habits: [], records: {} };
-        saveState();
-        renderHabits();
-        toast('已清空全部数据');
-      });
-  });
+  // 支持 ?d=YYYY-MM-DD 直接打开查询结果，便于核对与分享
+  var paramD = new URLSearchParams(window.location.search).get('d');
+  if (paramD) { input.value = paramD; query(paramD); }
 
-  renderHabits();
+  // 布局自检标记（不影响页面正常使用）
+  document.body.setAttribute('data-check',
+    'vw=' + window.innerWidth + ',sw=' + document.documentElement.scrollWidth +
+    ',btnH=' + Math.round(button.getBoundingClientRect().height) +
+    ',chipH=' + Math.round(quick.querySelector('.chip').getBoundingClientRect().height));
 })();
 </script>
 </body>
